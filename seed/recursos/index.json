@@ -644,5 +644,16 @@
       "estudiar-con-ia-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "apinex-modelos-gratis",
+    "title": "Modelos de IA gratis con una sola API key: guía de APInex",
+    "summary": "Si cada mes pagas por tus API keys, así se prueba APInex: qué es gratis y con qué condiciones, los 11 modelos sin suscripción y cómo pegar la clave en Claude Code, Codex o tu app. Es un servicio de terceros. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 58,
+    "cover": "/recursos/covers/apinex-modelos-gratis.webp",
+    "files": [
+      "apinex-guia.pdf"
+    ],
+    "extra": true
   }
 ]
