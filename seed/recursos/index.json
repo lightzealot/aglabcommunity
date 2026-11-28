@@ -633,5 +633,16 @@
       "sonido-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "estudiar-con-ia-gemini-notebook",
+    "title": "Estudia con IA y tus apuntes: guía de Gemini Notebook",
+    "summary": "Si estudias y aun así vas raspando, convierte tus apuntes en explicaciones, tarjetas y cuestionarios con resultado. Paso a paso con Gemini Notebook (antes NotebookLM), prompts para preguntas clave, exámenes de años anteriores y casos, y un plan de 5 días. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 57,
+    "cover": "/recursos/covers/estudiar-con-ia-gemini-notebook.webp",
+    "files": [
+      "estudiar-con-ia-guia.pdf"
+    ],
+    "extra": true
   }
 ]
