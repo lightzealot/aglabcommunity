@@ -1,3 +1,7 @@
+---
+title: "O que você faz no Claude fica num chat? Instale como app (+ 10 apps para pedir hoje)"
+summary: "Como instalar um artefato do Claude como app no Mac ou Windows: requisitos, passo a passo, permissões e 10 ideias de apps com o prompt de cada um. Leia o guia completo aqui; o PDF (em espanhol) é baixado com sua conta grátis."
+---
 Tudo o que você faz com o Claude fica perdido num chat? Agora dá para **instalar um artefato como app** no seu Mac ou Windows: ele ganha janela e ícone próprios e abre como qualquer outro programa. Aqui estão o link oficial, o passo a passo e **10 apps com o prompt** para pedir hoje.
 
 => [Central de ajuda do Claude: instalar um artefato como app](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)

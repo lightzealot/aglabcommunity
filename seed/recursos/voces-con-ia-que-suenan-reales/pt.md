@@ -1,3 +1,7 @@
+---
+title: "Sua voz com IA soa como robô? 3 ferramentas para vozes que parecem reais"
+summary: "MiniMax Audio, Google AI Studio (a voz do Gemini) e ElevenLabs: para que serve cada uma, o que é grátis e o passo a passo para criar sua voz, mais um prompt para o texto soar natural. Leia o guia completo aqui; o PDF (em espanhol) é baixado com sua conta grátis."
+---
 Sua voz com IA soa como um robô? Não é culpa sua: a maioria usa a voz padrão. Estas **3 ferramentas** fazem vozes que parecem reais, e eu fiz a voz do reel com uma delas. Aqui está o passo a passo de cada uma, grátis para começar.
 
 ## As 3, em uma tabela

@@ -1,3 +1,7 @@
+---
+title: "Stuck in a Claude chat? Install it as an app (+ 10 apps to ask for today)"
+summary: "How to install a Claude artifact as an app on Mac or Windows: requirements, step by step, permissions and 10 app ideas with their prompts. Read the full guide here; the PDF (in Spanish) downloads with your free account."
+---
 Does everything you make with Claude stay lost inside a chat? You can now **install an artifact as an app** on your Mac or Windows computer: it gets its own window and icon, and opens like any other program. Here are the official link, the step-by-step and **10 apps with their prompts** to ask for today.
 
 => [Claude Help Center: install an artifact as an app](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)

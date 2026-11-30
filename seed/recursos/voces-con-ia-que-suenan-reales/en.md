@@ -1,3 +1,7 @@
+---
+title: "Does your AI voice sound like a robot? 3 tools for voices that sound real"
+summary: "MiniMax Audio, Google AI Studio (the Gemini voice) and ElevenLabs: what each one is for, what is free and the step by step to create your voice, plus a prompt to make your text sound natural. Read the full guide here; the PDF (in Spanish) downloads with your free account."
+---
 Does your AI voice sound like a robot? It's not your fault: most people use the default voice. These **3 tools** make voices that sound real, and I made the voice in the reel with one of them. Here is the step-by-step for each one, free to start.
 
 ## The 3, in a table
