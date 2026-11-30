@@ -668,5 +668,17 @@
       "equipo36-agentes.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "human-writing-prompt",
+    "title": "Human Writing Prompt: que ChatGPT deje de sonar a ChatGPT",
+    "summary": "Si todo lo que escribes con ChatGPT se nota a kilómetros, este es el prompt del video: lo pegas una vez en tus instrucciones personalizadas y ChatGPT deja las muletillas que lo delatan en todos tus chats. Guía completa para leer aquí; el PDF y el .md se descargan con tu cuenta gratis.",
+    "position": 60,
+    "cover": "/recursos/covers/human-writing-prompt.webp",
+    "files": [
+      "human-writing-prompt-guia.pdf",
+      "human-writing-prompt.md"
+    ],
+    "extra": true
   }
 ]
