@@ -655,5 +655,18 @@
       "apinex-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "equipo-marketing-36-agentes",
+    "title": "Tu equipo de marketing con 36 agentes de IA en Claude Code",
+    "summary": "Si haces todo el marketing solo, aquí tienes los 36 agentes del video listos para copiar: investigan, crean, publican, responden y miden, y nada sale sin tu aprobación. Publicar y medir requiere conectar tus propias cuentas. Guía completa para leer aquí; el PDF, el .zip con los 36 archivos y el .md se descargan con tu cuenta gratis.",
+    "position": 59,
+    "cover": "/recursos/covers/equipo-marketing-36-agentes.webp",
+    "files": [
+      "equipo36-guia.pdf",
+      "equipo36-agentes.zip",
+      "equipo36-agentes.md"
+    ],
+    "extra": true
   }
 ]
