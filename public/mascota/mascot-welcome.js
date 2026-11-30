@@ -32,7 +32,7 @@ class CommunityMascot extends HTMLElement {
     </style><section class="panel" aria-label="Bienvenida a la comunidad"><div class="stage" data-state="welcome"><img class="pose" alt="" width="210" height="205" decoding="async"></div><button class="close" type="button" aria-label="Cerrar bienvenida">×</button><h2></h2><p></p><nav aria-label="Primeros pasos"><a class="start">Empieza aquí</a><a class="secondary resources">Explora los recursos</a></nav></section><div class="dock"><a class="chat" hidden aria-label="Abrir el chat de la comunidad"><i aria-hidden="true"></i><span>Chat en vivo</span></a><button class="launcher" hidden type="button" aria-label="Abrir ayuda de bienvenida" aria-expanded="false"><img alt="" width="32" height="32"><span>¿Te ayudo?</span></button></div>`;
     this._panel=root.querySelector('.panel');this._launcher=root.querySelector('.launcher');
     root.querySelector('h2').textContent=this._config.title;root.querySelector('p').textContent=this._config.message;
-    for(const [sel,key] of [['.start','startUrl'],['.resources','resourcesUrl'],['.chat','chatUrl']]) {const a=root.querySelector(sel),url=this._safeUrl(this._config[key]);if(url)a.href=url;else a.hidden=true;}
+    for(const [sel,key] of [['.start','startUrl'],['.resources','resourcesUrl'],['.chat','chatUrl']]) {const a=root.querySelector(sel),url=this._safeUrl(this._config[key]);if(url){a.href=url;a.hidden=false;}else a.hidden=true;}
     root.querySelector('nav').hidden=!this._config.startUrl&&!this._config.resourcesUrl;
     this._launcher.querySelector('img').src=this._asset('idle');
     root.querySelector('.close').addEventListener('click',()=>this.close());
