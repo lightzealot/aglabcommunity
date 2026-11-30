@@ -180,7 +180,7 @@ export function CommunityRoom({
     );
 
   return (
-    <div className="card flex h-[calc(100dvh-170px)] min-h-[28rem] overflow-hidden !p-0 md:h-[calc(100dvh-165px)]">
+    <div className="card flex h-[calc(100dvh-196px)] min-h-[28rem] overflow-hidden !p-0 md:h-[calc(100dvh-165px)]">
       {/* Canales */}
       <aside className="hidden w-56 shrink-0 flex-col border-r border-hairline bg-sidebar lg:flex">
         <p className="label border-b border-hairline px-4 py-4 !text-ash">Canales</p>
