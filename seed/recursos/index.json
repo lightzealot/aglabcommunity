@@ -680,5 +680,16 @@
       "human-writing-prompt.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "blinda-tu-servidor",
+    "title": "Blinda tu servidor: la checklist de VPS que los bots no quieren que veas",
+    "summary": "Los bots prueban un servidor nuevo en segundos. Esta es la checklist del video para blindar tu VPS (Ubuntu, nginx y Docker): llaves SSH, UFW, el .env y los puertos de Docker que se saltan el firewall. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 61,
+    "cover": "/recursos/covers/blinda-tu-servidor.webp",
+    "files": [
+      "blinda-tu-servidor-guia.pdf"
+    ],
+    "extra": true
   }
 ]
