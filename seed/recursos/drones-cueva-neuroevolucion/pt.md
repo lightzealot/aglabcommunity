@@ -4,7 +4,7 @@ summary: "Neuroevolução explicada com a rodada real do reel: 200 drones, uma r
 ---
 200 drones que **não sabem voar** e uma caverna com duas passagens estreitas. Ninguém ensina: a cada geração, os que chegam mais longe são copiados com pequenos erros. Aqui está como funciona, os números reais da rodada do reel e o **simulador em Python** para você vê-los aprender no seu computador.
 
-**Antes de começar:** é uma simulação feita para o reel, não um drone real. Os números vêm de uma rodada com semente fixa (a 12) em 27 de novembro de 2026; se você mudar a semente ou as regras, os resultados serão outros. Os scripts têm as opções e os comentários em espanhol.
+**Antes de começar:** é uma simulação feita para o reel, não um drone real. Os números vêm de uma rodada com semente fixa (a 12) em 27 de novembro de 2026; se você mudar a semente ou as regras, os resultados serão outros. Os comentários dos scripts estão em espanhol.
 
 ## O que acontece no reel
 

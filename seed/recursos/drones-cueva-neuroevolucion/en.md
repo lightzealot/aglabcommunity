@@ -4,7 +4,7 @@ summary: "Neuroevolution explained with the real run from the reel: 200 drones, 
 ---
 200 drones that **can't fly** and a cave with two narrow passages. Nobody teaches them: each generation, the ones that get furthest are copied with small mistakes. Here you get how it works, the real figures from the run in the reel and the **Python simulator** to watch them learn on your computer.
 
-**Before you start:** this is a simulation made for the reel, not a real drone. The figures come from a run with a fixed seed (12) on November 27, 2026; if you change the seed or the rules, you'll get different ones. The scripts have their options and comments in Spanish.
+**Before you start:** this is a simulation made for the reel, not a real drone. The figures come from a run with a fixed seed (12) on November 27, 2026; if you change the seed or the rules, you'll get different ones. The comments in the scripts are in Spanish.
 
 ## What happens in the reel
 
