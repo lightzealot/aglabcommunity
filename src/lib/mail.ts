@@ -58,7 +58,7 @@ export function emailLayout(
 ) {
   return `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0d0d0d">
   <h2 style="margin:0 0 16px">${esc(title)}</h2>
-  ${body ? `<p style="color:#5d5d5d;line-height:1.5">${esc(body)}</p>` : ""}
+  ${body ? `<p style="color:#5d5d5d;line-height:1.5;white-space:pre-line">${esc(body)}</p>` : ""}
   ${innerHtml}
   ${
     cta
