@@ -1,5 +1,6 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
 import Link from "next/link";
+import { ChatDock } from "@/components/chat-dock";
 import { CommunityMascot } from "@/components/community-mascot";
 import { BottomNav } from "@/components/bottom-nav";
 import { BellIcon, SearchIcon } from "@/components/icons";
@@ -10,6 +11,7 @@ import { UserMenu } from "@/components/user-menu";
 import { db, schema } from "@/db";
 import { unreadChatCount } from "@/lib/chat";
 import { touchPresence } from "@/lib/community";
+import { totalUnread, unreadByChannel } from "@/lib/community-chat";
 import { touchStreak } from "@/lib/streak";
 
 export type ShellUser = {
@@ -33,6 +35,7 @@ export async function AppShell({ user, children }: { user: ShellUser; children: 
     .where(and(eq(schema.notification.userId, user.id), isNull(schema.notification.readAt)));
 
   const chatUnread = await unreadChatCount(user.id);
+  const roomUnread = totalUnread(await unreadByChannel(user.id));
 
   return (
     <div className="min-h-screen">
@@ -118,6 +121,7 @@ export async function AppShell({ user, children }: { user: ShellUser; children: 
         right={{ href: "/perfil", label: "Mi perfil", image: user.image ?? null, name: user.name }}
       />
       <CommunityMascot startUrl="/classroom" resourcesUrl="/recursos" chatUrl="/chat" />
+      <ChatDock meId={user.id} initialUnread={roomUnread} />
     </div>
   );
 }

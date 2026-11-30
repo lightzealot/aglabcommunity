@@ -3,16 +3,25 @@
 import { and, eq, gte, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db";
+import { channelOf, CHANNELS } from "@/lib/chat-channels";
 import { requireMember } from "@/lib/session";
+import { saveImage } from "@/lib/uploads";
 
-export type RoomState = { error?: string; ok?: boolean; n?: number };
+export type RoomState = { error?: string; ok?: boolean };
 
-const bodySchema = z.string().trim().min(1, "Escribe un mensaje.").max(1000, "Máximo 1000 caracteres.");
+const channelSchema = z.enum(CHANNELS.map((c) => c.id) as [string, ...string[]]);
 
-export async function sendCommunityMessage(prev: RoomState, formData: FormData): Promise<RoomState> {
+export async function sendCommunityMessage(formData: FormData): Promise<RoomState> {
   const { user } = await requireMember();
-  const parsed = bodySchema.safeParse(formData.get("body"));
-  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const channel = channelSchema.safeParse(formData.get("channel"));
+  if (!channel.success) return { error: "Ese canal no existe." };
+  if (channelOf(channel.data).locked && user.role !== "admin") return { error: "En este canal solo publica el equipo." };
+
+  const body = String(formData.get("body") ?? "").trim();
+  if (body.length > 1000) return { error: "Máximo 1000 caracteres." };
+  const file = formData.get("image");
+  const hasImage = file instanceof File && file.size > 0;
+  if (!body && !hasImage) return { error: "Escribe un mensaje." };
 
   // Freno anti-spam: máximo 5 mensajes cada 30 segundos por persona.
   const [{ n }] = await db
@@ -26,8 +35,40 @@ export async function sendCommunityMessage(prev: RoomState, formData: FormData):
     );
   if (n >= 5) return { error: "Vas muy rápido. Espera unos segundos." };
 
-  await db.insert(schema.communityMessage).values({ authorId: user.id, body: parsed.data });
-  return { ok: true, n: (prev.n ?? 0) + 1 };
+  let imageUrl: string | null = null;
+  if (hasImage) {
+    try {
+      imageUrl = await saveImage(file);
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : "No pudimos subir la imagen." };
+    }
+  }
+
+  await db.insert(schema.communityMessage).values({ authorId: user.id, channel: channel.data, body, imageUrl });
+  return { ok: true };
+}
+
+/** Marca un canal como leído hasta ahora. */
+export async function markChannelRead(channel: string) {
+  const { user } = await requireMember();
+  if (!channelSchema.safeParse(channel).success) return;
+  await db
+    .insert(schema.communityChatSeen)
+    .values({ userId: user.id, channel, lastReadAt: sql`now()` })
+    .onConflictDoUpdate({
+      target: [schema.communityChatSeen.userId, schema.communityChatSeen.channel],
+      set: { lastReadAt: sql`now()` },
+    });
+}
+
+/** Fija o desfija un mensaje (solo admin). */
+export async function togglePinCommunityMessage(id: string) {
+  const { user } = await requireMember();
+  if (user.role !== "admin" || !z.uuid().safeParse(id).success) return;
+  await db
+    .update(schema.communityMessage)
+    .set({ pinnedAt: sql`case when ${schema.communityMessage.pinnedAt} is null then now() else null end` })
+    .where(eq(schema.communityMessage.id, id));
 }
 
 /** Borra un mensaje propio (o cualquiera si eres admin). */

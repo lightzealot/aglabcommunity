@@ -24,7 +24,7 @@ export function CommunityMascot({
     let el: MascotElement | null = null;
     (async () => {
       try {
-        const src = "/mascota/mascot-welcome.js?v=5"; // archivo estático de /public, no se empaqueta
+        const src = "/mascota/mascot-welcome.js?v=6"; // archivo estático de /public, no se empaqueta
         await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ src);
       } catch {
         return; // sin la mascota la página funciona igual
@@ -40,6 +40,7 @@ export function CommunityMascot({
         ...(resourcesUrl ? { resourcesUrl } : {}),
         ...(chatUrl ? { chatUrl } : {}),
       };
+      el.setAttribute("unread", String((window as unknown as { __chatUnread?: number }).__chatUnread ?? 0));
       document.body.append(el);
     })();
     return () => {

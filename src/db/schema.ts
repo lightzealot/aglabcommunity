@@ -417,10 +417,29 @@ export const communityMessage = pgTable(
     authorId: text("author_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
+    channel: text("channel").notNull().default("general"),
     body: text("body").notNull(),
+    imageUrl: text("image_url"),
+    pinnedAt: timestamp("pinned_at"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
   },
-  (t) => [index("community_message_created_idx").on(t.createdAt)],
+  (t) => [
+    index("community_message_created_idx").on(t.createdAt),
+    index("community_message_channel_idx").on(t.channel, t.createdAt),
+  ],
+);
+
+/** Hasta dónde leyó cada persona en cada canal. */
+export const communityChatSeen = pgTable(
+  "community_chat_seen",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    channel: text("channel").notNull(),
+    lastReadAt: timestamp("last_read_at").notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.channel] })],
 );
 
 // ---- Chat interno (mensajes directos entre miembros) ----

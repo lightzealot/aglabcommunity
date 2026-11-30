@@ -1,0 +1,181 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { markChannelRead, sendCommunityMessage } from "@/app/(app)/chat/actions";
+import { Avatar } from "@/components/avatar";
+import { DEFAULT_CHANNEL, type RoomData } from "@/lib/chat-channels";
+
+const hour = (iso: string) => new Date(iso).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
+
+/** Avisa al botón de Mobi cuántos mensajes sin leer hay. */
+const setBadge = (n: number) => {
+  (window as unknown as { __chatUnread?: number }).__chatUnread = n;
+  document.querySelector("community-mascot")?.setAttribute("unread", String(n));
+};
+
+/** Chat flotante: vista rápida del canal General para leer y escribir sin salir de la página. */
+export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread: number }) {
+  const pathname = usePathname();
+  const inChat = pathname.startsWith("/chat");
+  const [open, setOpen] = useState(false);
+  const [data, setData] = useState<RoomData | null>(null);
+  const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const box = useRef<HTMLDivElement>(null);
+
+  // El botón "Chat en vivo" de Mobi abre este panel en vez de cambiar de página.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      e.preventDefault();
+      setOpen((v) => !v);
+    };
+    document.addEventListener("mascot:chat", onOpen);
+    return () => document.removeEventListener("mascot:chat", onOpen);
+  }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => setBadge(initialUnread), [initialUnread]);
+
+  const load = useCallback(async () => {
+    try {
+      const res = await fetch(`/api/chat?channel=${DEFAULT_CHANNEL}&limit=30`, { cache: "no-store" });
+      if (res.ok) setData(await res.json());
+    } catch {
+      /* se reintenta en la próxima vuelta */
+    }
+  }, []);
+
+  // Abierto: refresca cada 5 s. Cerrado: solo revisa el contador cada 30 s.
+  useEffect(() => {
+    if (inChat) return;
+    const tick = async () => {
+      if (document.visibilityState !== "visible") return;
+      if (open) return void load();
+      try {
+        const res = await fetch("/api/chat?summary=1", { cache: "no-store" });
+        if (res.ok) setBadge((await res.json()).unread);
+      } catch {
+        /* sin conexión */
+      }
+    };
+    if (open) void load();
+    const t = setInterval(tick, open ? 5000 : 30000);
+    return () => clearInterval(t);
+  }, [open, inChat, load]);
+
+  const lastId = data?.messages.at(-1)?.id;
+  useEffect(() => {
+    if (!open) return;
+    if (box.current) box.current.scrollTop = box.current.scrollHeight;
+    if (!lastId) return;
+    void markChannelRead(DEFAULT_CHANNEL).then(() => {
+      const rest = Object.entries(data?.unread ?? {}).filter(([c]) => c !== DEFAULT_CHANNEL);
+      setBadge(rest.reduce((a, [, n]) => a + n, 0));
+    });
+    // Solo cuando llega un mensaje nuevo o se abre el panel.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, lastId]);
+
+  async function send() {
+    const body = text.trim();
+    if (!body || sending) return;
+    setSending(true);
+    setError("");
+    const fd = new FormData();
+    fd.set("channel", DEFAULT_CHANNEL);
+    fd.set("body", body);
+    try {
+      const res = await sendCommunityMessage(fd);
+      if (res.error) setError(res.error);
+      else {
+        setText("");
+        await load();
+      }
+    } catch {
+      setError("No se pudo enviar. Revisa tu conexión.");
+    }
+    setSending(false);
+  }
+
+  if (!open || inChat) return null;
+
+  return (
+    <section
+      role="dialog"
+      aria-label="Chat en vivo"
+      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      className="feed-in fixed right-3 bottom-[calc(134px+env(safe-area-inset-bottom))] left-3 z-[1100] flex h-[min(30rem,calc(100dvh-210px))] flex-col overflow-hidden rounded-2xl border border-hairline bg-paper shadow-2xl sm:left-auto sm:w-[23rem] md:right-[18px] md:bottom-[72px] md:h-[min(32rem,calc(100dvh-100px))]"
+    >
+      <header className="flex items-center gap-2 bg-accent px-4 py-3 text-white">
+        <span className="h-2 w-2 rounded-full bg-[#4ade80]" aria-hidden />
+        <div className="min-w-0 flex-1 leading-tight">
+          <p className="font-semibold">Chat en vivo · General</p>
+          <p className="text-xs text-white/80">{data ? `${data.online.length} en línea` : "Cargando…"}</p>
+        </div>
+        <Link href="/chat" className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold hover:bg-white/25">
+          Abrir completo ↗
+        </Link>
+        <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar chat" className="px-1 text-2xl leading-none">
+          ×
+        </button>
+      </header>
+
+      <div ref={box} className="flex flex-1 flex-col gap-2.5 overflow-y-auto p-3">
+        {data && data.messages.length === 0 && (
+          <p className="my-auto text-center text-sm text-ash">Aún no hay mensajes. Saluda a la comunidad 👋</p>
+        )}
+        {data?.messages.map((m) => {
+          const mine = m.authorId === meId;
+          return (
+            <div key={m.id} className={`flex items-end gap-2 ${mine ? "justify-end" : ""}`}>
+              {!mine && <Avatar name={m.name} image={m.image} size={28} />}
+              <div
+                className={`max-w-[80%] rounded-2xl px-3 py-1.5 text-sm break-words whitespace-pre-line ${
+                  mine ? "rounded-br-sm bg-accent text-white" : "rounded-bl-sm bg-veil"
+                }`}
+              >
+                {!mine && (
+                  <p className="text-[11px] font-semibold text-accent">
+                    {m.name}
+                    {m.admin && <span className="ml-1 rounded-full bg-accent px-1.5 text-[9px] text-white">Admin</span>}
+                  </p>
+                )}
+                {m.imageUrl && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={m.imageUrl} alt="Imagen compartida" className="my-1 max-h-40 rounded-lg" />
+                )}
+                {m.body}
+                <span className={`block text-right text-[10px] ${mine ? "text-white/70" : "text-hollow"}`}>{hour(m.at)}</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {error && <p className="px-3 pb-1 text-xs text-red-600">{error}</p>}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void send();
+        }}
+        className="flex items-center gap-2 border-t border-hairline p-2"
+      >
+        <input
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          maxLength={1000}
+          autoFocus
+          placeholder="Escribe a la comunidad…"
+          aria-label="Mensaje"
+          className="input !rounded-full !py-2"
+        />
+        <button className="btn btn-primary !rounded-full !px-4 !py-2" disabled={sending || !text.trim()}>
+          {sending ? "…" : "Enviar"}
+        </button>
+      </form>
+    </section>
+  );
+}

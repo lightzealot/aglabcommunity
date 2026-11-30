@@ -120,6 +120,13 @@
       "when": 1796004067216,
       "tag": "0016_community_chat",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796005781443,
+      "tag": "0017_chat_channels",
+      "breakpoints": true
     }
   ]
 }

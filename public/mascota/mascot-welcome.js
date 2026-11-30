@@ -1,6 +1,6 @@
 /** Autonomous, dependency-free welcome component. No AI calls or tracking. */
 class CommunityMascot extends HTMLElement {
-  static get observedAttributes() { return ['state']; }
+  static get observedAttributes() { return ['state','unread']; }
   connectedCallback() {
     if (this.shadowRoot) return;
     this._config = {assetBase: new URL('./assets/', import.meta.url).href, storageKey:'andy-mascot-welcome-v1', title:'¡Bienvenido a la comunidad!', message:'Aquí aprendemos a usar la IA y a convertir ideas en proyectos. ¿Por dónde quieres empezar?', startUrl:null, resourcesUrl:null, chatUrl:null, ...this._config};
@@ -20,6 +20,8 @@ class CommunityMascot extends HTMLElement {
       .launcher{display:flex;align-items:center;gap:5px;border:1px solid #dce4f1;border-radius:99px;padding:3px 11px 3px 3px;background:#fff;color:#17243e;box-shadow:0 6px 18px #17243e1c;font-weight:650;font-size:12.5px;line-height:1}.launcher img{height:32px;width:32px;object-fit:contain}
       .dock{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:8px}
       a.chat{display:flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:99px;background:var(--mascot-accent);color:#fff;font-weight:650;font-size:12.5px;line-height:1;box-shadow:0 6px 18px #155de94d}
+      a.chat b{position:absolute;top:-7px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:99px;background:#ef4444;color:#fff;border:2px solid #fff;font-size:11px;line-height:17px;text-align:center}
+      a.chat{position:relative}
       a.chat i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px #4ade8040}
       @keyframes panel-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
       @keyframes idle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}
@@ -29,23 +31,27 @@ class CommunityMascot extends HTMLElement {
       @media(max-width:480px){:host{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:none;display:flex;justify-content:flex-end}.panel{width:100%;max-width:360px;padding-top:146px}.stage{width:180px;height:180px;top:-48px}:host{flex-direction:column;align-items:flex-end}}
       @media(max-width:767px){:host{bottom:calc(80px + env(safe-area-inset-bottom))}}@media(max-height:500px){.stage{display:none}.panel{padding-top:22px;max-height:calc(100dvh - 28px);overflow:auto}}
       @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-    </style><section class="panel" aria-label="Bienvenida a la comunidad"><div class="stage" data-state="welcome"><img class="pose" alt="" width="210" height="205" decoding="async"></div><button class="close" type="button" aria-label="Cerrar bienvenida">×</button><h2></h2><p></p><nav aria-label="Primeros pasos"><a class="start">Empieza aquí</a><a class="secondary resources">Explora los recursos</a></nav></section><div class="dock"><a class="chat" hidden aria-label="Abrir el chat de la comunidad"><i aria-hidden="true"></i><span>Chat en vivo</span></a><button class="launcher" hidden type="button" aria-label="Abrir ayuda de bienvenida" aria-expanded="false"><img alt="" width="32" height="32"><span>¿Te ayudo?</span></button></div>`;
+    </style><section class="panel" aria-label="Bienvenida a la comunidad"><div class="stage" data-state="welcome"><img class="pose" alt="" width="210" height="205" decoding="async"></div><button class="close" type="button" aria-label="Cerrar bienvenida">×</button><h2></h2><p></p><nav aria-label="Primeros pasos"><a class="start">Empieza aquí</a><a class="secondary resources">Explora los recursos</a></nav></section><div class="dock"><a class="chat" hidden aria-label="Abrir el chat de la comunidad"><i aria-hidden="true"></i><span>Chat en vivo</span><b hidden></b></a><button class="launcher" hidden type="button" aria-label="Abrir ayuda de bienvenida" aria-expanded="false"><img alt="" width="32" height="32"><span>¿Te ayudo?</span></button></div>`;
     this._panel=root.querySelector('.panel');this._launcher=root.querySelector('.launcher');
     root.querySelector('h2').textContent=this._config.title;root.querySelector('p').textContent=this._config.message;
     for(const [sel,key] of [['.start','startUrl'],['.resources','resourcesUrl'],['.chat','chatUrl']]) {const a=root.querySelector(sel),url=this._safeUrl(this._config[key]);if(url){a.href=url;a.hidden=false;}else a.hidden=true;}
     root.querySelector('nav').hidden=!this._config.startUrl&&!this._config.resourcesUrl;
     this._launcher.querySelector('img').src=this._asset('idle');
+    // La app puede abrir el chat flotante; si nadie atiende el evento, el enlace navega a la página del chat.
+    root.querySelector('.chat').addEventListener('click',e=>{const ev=new CustomEvent('mascot:chat',{bubbles:true,composed:true,cancelable:true});if(!this.dispatchEvent(ev)){e.preventDefault();if(!this._panel.hidden)this.close();}});
+    this._badge(this.getAttribute('unread'));
     root.querySelector('.close').addEventListener('click',()=>this.close());
     this._launcher.addEventListener('click',()=>this.open());
     root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!this._panel.hidden)this.close();});
-    root.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{this._remember();this.dispatchEvent(new CustomEvent('mascot:navigate',{detail:{href:a.href},bubbles:true,composed:true}));}));
+    root.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{this._remember();this.dispatchEvent(new CustomEvent('mascot:navigate',{detail:{href:a.href},bubbles:true,composed:true}));}));
     root.querySelector('.pose').addEventListener('error',()=>{root.querySelector('.stage').hidden=true;});
     this.setState(this.getAttribute('state')||'welcome');
     let seen=false;try{seen=localStorage.getItem(this._config.storageKey)==='seen';}catch{}
     if(seen){this._panel.hidden=true;this._launcher.hidden=false;}else{this._remember();this._timer=setTimeout(()=>this.setState('idle'),2900);}
   }
   disconnectedCallback(){clearTimeout(this._timer);}
-  attributeChangedCallback(_name,oldValue,newValue){if(oldValue!==newValue&&this.shadowRoot)this.setState(newValue||'idle');}
+  attributeChangedCallback(name,oldValue,newValue){if(oldValue===newValue||!this.shadowRoot)return;if(name==='unread')this._badge(newValue);else this.setState(newValue||'idle');}
+  _badge(value){const b=this.shadowRoot.querySelector('.chat b');const n=Number(value)||0;b.textContent=n>99?'99+':String(n);b.hidden=n<1;this.shadowRoot.querySelector('.chat').setAttribute('aria-label',n>0?`Abrir el chat: ${n} mensajes nuevos`:'Abrir el chat de la comunidad');}
   set config(value){this._config={...this._config,...value};} // Set BEFORE appendChild / connectedCallback.
   _asset(pose){return `${this._config.assetBase.replace(/\/?$/,'/')}${pose}.webp`;}
   _safeUrl(raw){if(!raw)return null;try{const u=new URL(raw,location.href);return ['http:','https:'].includes(u.protocol)?u.href:null;}catch{return null;}}
