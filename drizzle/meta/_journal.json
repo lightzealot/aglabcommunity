@@ -113,6 +113,13 @@
       "when": 1795619435574,
       "tag": "0015_event_comments",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796004067216,
+      "tag": "0016_community_chat",
+      "breakpoints": true
     }
   ]
 }

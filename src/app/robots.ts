@@ -35,6 +35,7 @@ const PRIVATE = [
   "/miembros",
   "/ranking",
   "/calendario",
+  "/chat",
   "/evento/",
   "/perfil",
   "/notificaciones",

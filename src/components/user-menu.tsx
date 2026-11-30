@@ -51,6 +51,7 @@ export function UserMenu({ user }: { user: U }) {
         </div>
         <div className="py-1">
           <Link href="/perfil" className={item}>Mi perfil</Link>
+          <Link href="/chat" className={item}>Chat de la comunidad</Link>
           <Link href="/mensajes" className={item}>Mensajes</Link>
           <Link href="/notificaciones" className={item}>Notificaciones</Link>
         </div>

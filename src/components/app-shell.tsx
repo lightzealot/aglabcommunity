@@ -117,7 +117,7 @@ export async function AppShell({ user, children }: { user: ShellUser; children: 
         ]}
         right={{ href: "/perfil", label: "Mi perfil", image: user.image ?? null, name: user.name }}
       />
-      <CommunityMascot startUrl="/classroom" resourcesUrl="/recursos" />
+      <CommunityMascot startUrl="/classroom" resourcesUrl="/recursos" chatUrl="/chat" />
     </div>
   );
 }

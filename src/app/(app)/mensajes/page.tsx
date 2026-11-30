@@ -31,7 +31,16 @@ export default async function MensajesPage() {
         <Link href="/miembros" className="font-semibold text-accent">Miembros</Link>.
       </p>
 
-      <div className="card mt-6 divide-y divide-hairline">
+      <Link href="/chat" className="card mt-6 flex items-center gap-3 border-accent bg-accent-soft/40 p-4 transition-colors hover:bg-veil">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-lg text-white" aria-hidden>💬</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">Chat de la comunidad</span>
+          <span className="block text-sm text-ash">La conversación abierta de todos los miembros.</span>
+        </span>
+        <span className="text-accent" aria-hidden>→</span>
+      </Link>
+
+      <div className="card mt-4 divide-y divide-hairline">
         {convs.map((c) => (
           <Link
             key={c.otherId}

@@ -409,6 +409,20 @@ export const news = pgTable("news", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+// ---- Chat grupal de la comunidad (todos los miembros) ----
+export const communityMessage = pgTable(
+  "community_message",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    authorId: text("author_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    body: text("body").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [index("community_message_created_idx").on(t.createdAt)],
+);
+
 // ---- Chat interno (mensajes directos entre miembros) ----
 export const chatMessage = pgTable(
   "chat_message",
