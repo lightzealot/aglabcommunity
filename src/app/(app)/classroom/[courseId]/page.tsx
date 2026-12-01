@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MobiNote } from "@/components/mobi";
 import { db, schema } from "@/db";
 import { courseOutline, hasCourseAccess, UUID_RE } from "@/lib/courses";
 import { requireMember } from "@/lib/session";
@@ -30,6 +31,12 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
         {!course.published && <span className="label !text-ash">Borrador</span>}
       </div>
       <p className="mt-3 max-w-2xl text-ash whitespace-pre-line">{course.description}</p>
+
+      {access && total > 0 && done === total && (
+        <MobiNote pose="logro" title="¡Lo lograste!" size={110} className="mt-5">
+          Terminaste todas las lecciones de este curso.
+        </MobiNote>
+      )}
 
       {!access ? (
         <div className="card mt-6 p-6">

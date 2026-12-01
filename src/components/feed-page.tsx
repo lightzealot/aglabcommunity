@@ -1,6 +1,5 @@
 import { asc, eq, inArray } from "drizzle-orm";
 import Link from "next/link";
-import { CalendarIcon } from "@/components/icons";
 import { Composer } from "@/components/composer";
 import { FeedWelcome } from "@/components/feed-welcome";
 import { CommunityCard } from "@/components/community-card";
@@ -9,9 +8,10 @@ import { TopRankingCard } from "@/components/top-ranking-card";
 import { db, schema } from "@/db";
 import { getCommunity } from "@/lib/community";
 import { listEvents } from "@/lib/events";
-import { EmptyState } from "@/components/figure";
+import { EmptyState, Mobi } from "@/components/mobi";
 import { myBoardIds, queryPosts } from "@/lib/feed";
 import { getLeaderboards } from "@/lib/ranking";
+import { eventMoment } from "@/lib/event-moment";
 import { timeUntil } from "@/lib/time";
 
 export type FeedUser = { id: string; name: string; image?: string | null; points: number; role: string };
@@ -75,7 +75,7 @@ export async function FeedPage({ user, b }: { user: FeedUser; b?: string }) {
             href={`/calendario/${nextEvent.id}`}
             className="card flex items-center gap-3 border-accent bg-accent-soft/40 px-4 py-3 text-sm text-ash transition hover:shadow-md"
           >
-            <CalendarIcon size={16} />
+            <Mobi pose={eventMoment({ startsAt: nextEvent.startsAt, finished: false, going: false, attended: false }).live ? "envivo" : "evento"} size={56} />
             <span>
               <strong className="text-ink">{nextEvent.title}</strong> {timeUntil(nextEvent.startsAt)}
             </span>
@@ -100,7 +100,7 @@ export async function FeedPage({ user, b }: { user: FeedUser; b?: string }) {
 
         <div className="space-y-4">
           {posts.length === 0 ? (
-            <EmptyState figure="drawer">Aún no hay publicaciones aquí. ¡Sé el primero en escribir!</EmptyState>
+            <EmptyState pose="escribiendo">Aún no hay publicaciones aquí. ¡Sé el primero en escribir!</EmptyState>
           ) : (
             posts.map((p) => <PostCard key={p.id} p={p} />)
           )}

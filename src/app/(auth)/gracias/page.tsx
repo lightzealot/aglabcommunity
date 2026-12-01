@@ -2,6 +2,7 @@ import Link from "next/link";
 import { and, eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { Logo } from "@/components/logo";
+import { MobiNote } from "@/components/mobi";
 import { IntroForm } from "@/components/intro-form";
 import { CardTilt } from "@/components/card-tilt";
 import { MemberCard } from "@/components/member-card";
@@ -36,6 +37,9 @@ export default async function GraciasPage() {
       <h1 className="display text-center text-5xl">
         Gracias, {first}<span className="text-accent">.</span>
       </h1>
+      <MobiNote pose={approved ? "logro" : "gracias"} title={approved ? "¡Ya eres parte de la comunidad!" : "¡Qué bueno que llegaste!"} className="mt-5">
+        Soy Mobi. Esta es tu tarjeta de miembro: preséntate y compártela.
+      </MobiNote>
       <div className="mt-8">
         <CardTilt><MemberCard name={u.name} handle={u.handle} theme={u.cardTheme} image={u.image} number={number} since={u.createdAt} /></CardTilt>
       </div>

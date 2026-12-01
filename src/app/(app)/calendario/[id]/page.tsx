@@ -6,8 +6,10 @@ import { Avatar } from "@/components/avatar";
 import { EventCommentForm } from "@/components/event-comment-form";
 import { timeAgo } from "@/lib/time";
 import { LocalTime } from "@/components/local-time";
+import { EmptyState, Mobi, MobiNote } from "@/components/mobi";
 import { db, schema } from "@/db";
 import { UUID_RE } from "@/lib/courses";
+import { eventMoment } from "@/lib/event-moment";
 import { googleCalendarUrl, hasEnded } from "@/lib/events";
 import { requireMember } from "@/lib/session";
 import { deleteEventComment, toggleRsvp } from "../actions";
@@ -34,6 +36,7 @@ export default async function EventoPage({ params }: { params: Promise<{ id: str
     .where(eq(schema.eventRsvp.eventId, id));
 
   const finished = hasEnded(ev);
+  const moment = eventMoment({ startsAt: ev.startsAt, finished, going: !!rsvp, attended: !!att });
   const comments = await db
     .select({
       id: schema.eventComment.id,
@@ -60,7 +63,11 @@ export default async function EventoPage({ params }: { params: Promise<{ id: str
       </h1>
       {ev.description && <p className="mt-4 max-w-2xl break-words whitespace-pre-line text-ash">{ev.description}</p>}
 
-      <div className="card mt-6 flex flex-wrap items-center gap-3 p-4">
+      <MobiNote pose={moment.pose} title={moment.title} size={116} className="mt-6 max-w-2xl">
+        {moment.text}
+      </MobiNote>
+
+      <div className="card mt-4 flex flex-wrap items-center gap-3 p-4">
         {att ? (
           <span className="label">✓ Asististe · +10 pts</span>
         ) : finished ? (
@@ -88,7 +95,8 @@ export default async function EventoPage({ params }: { params: Promise<{ id: str
 
       {!finished && (
         <div className="card mt-4 flex flex-wrap items-center gap-3 p-4">
-          <div className="min-w-0 flex-1 text-sm">
+          <Mobi pose="invitacion" size={72} />
+          <div className="min-w-0 flex-1 basis-48 text-sm">
             <p className="font-semibold">Trae a alguien contigo</p>
             <p className="text-ash">
               Comparte la invitación: quien la reciba ve el evento, se une gratis a la comunidad y queda con su lugar confirmado.
@@ -127,7 +135,11 @@ export default async function EventoPage({ params }: { params: Promise<{ id: str
               </div>
             </li>
           ))}
-          {comments.length === 0 && <li className="text-sm text-ash">Sé el primero en comentar.</li>}
+          {comments.length === 0 && (
+            <li>
+              <EmptyState pose="leyendo" bare>Sé el primero en comentar.</EmptyState>
+            </li>
+          )}
         </ul>
       </section>
     </>

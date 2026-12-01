@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { markChannelRead, sendCommunityMessage } from "@/app/(app)/chat/actions";
 import { Avatar } from "@/components/avatar";
+import { Mobi } from "@/components/mobi";
 import { DEFAULT_CHANNEL, type RoomData } from "@/lib/chat-channels";
 
 const hour = (iso: string) => new Date(iso).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
@@ -125,7 +126,10 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
 
       <div ref={box} className="flex flex-1 flex-col gap-2.5 overflow-y-auto p-3">
         {data && data.messages.length === 0 && (
-          <p className="my-auto text-center text-sm text-ash">Aún no hay mensajes. Saluda a la comunidad 👋</p>
+          <div className="my-auto text-center text-sm text-ash">
+            <Mobi pose="respondiendo" size={110} className="mx-auto" />
+            <p>Aún no hay mensajes. Saluda a la comunidad 👋</p>
+          </div>
         )}
         {data?.messages.map((m) => {
           const mine = m.authorId === meId;

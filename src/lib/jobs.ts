@@ -51,10 +51,13 @@ export async function sendEventReminders(now = new Date()) {
         to: r.email,
         subject: `Hoy: ${ev.title}`,
         text: `${ev.title} empieza ${fmtDateTime(ev.startsAt)}. ${ev.link ?? url}`,
-        html: emailLayout(ev.title, `Empieza ${fmtDateTime(ev.startsAt)} (hora de ${TZ}).`, {
-          label: "Ver evento",
-          url,
-        }),
+        html: emailLayout(
+          ev.title,
+          `Empieza ${fmtDateTime(ev.startsAt)} (hora de ${TZ}).`,
+          { label: "Ver evento", url },
+          "",
+          "evento",
+        ),
       }).catch((e) => console.error("[jobs] recordatorio falló", r.email, e));
     }
   }
@@ -121,7 +124,7 @@ export async function sendWeeklyDigest(now = new Date()) {
         .join("")}</ul>`
     : "";
   const intro = newMembers > 0 ? `Esta semana se unieron ${newMembers} miembro${newMembers === 1 ? "" : "s"} nuevo${newMembers === 1 ? "" : "s"}.` : "";
-  const html = emailLayout("Tu resumen semanal", intro, { label: "Entrar a AG Lab", url: base() }, postsHtml + eventsHtml).replace(
+  const html = emailLayout("Tu resumen semanal", intro, { label: "Entrar a AG Lab", url: base() }, postsHtml + eventsHtml, "hola").replace(
     "AG Lab · comunidad.andresgomez.store",
     `AG Lab · <a href="${esc(base())}/perfil" style="color:#8f8f8f">Dejar de recibir estos correos</a>`,
   );

@@ -1,6 +1,7 @@
 import { desc, eq } from "drizzle-orm";
 import Link from "next/link";
 import { AutoArchive } from "@/components/auto-archive";
+import { EmptyState } from "@/components/mobi";
 import { db, schema } from "@/db";
 import { requireMember } from "@/lib/session";
 import { timeAgo } from "@/lib/time";
@@ -57,7 +58,7 @@ export default async function NotificacionesPage() {
       <h2 className="label mt-6 mb-2 !text-ash">Nuevas · {unread}</h2>
       <div className="card divide-y divide-hairline">
         {fresh.map(row)}
-        {fresh.length === 0 && <p className="p-8 text-center text-sm text-ash">Estás al día. No hay notificaciones nuevas.</p>}
+        {fresh.length === 0 && <EmptyState pose="gracias" bare>Estás al día. No hay notificaciones nuevas.</EmptyState>}
       </div>
 
       {archived.length > 0 && (

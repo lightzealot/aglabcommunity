@@ -3,7 +3,7 @@ class CommunityMascot extends HTMLElement {
   static get observedAttributes() { return ['state','unread']; }
   connectedCallback() {
     if (this.shadowRoot) return;
-    this._config = {assetBase: new URL('./assets/', import.meta.url).href, storageKey:'andy-mascot-welcome-v1', title:'¡Bienvenido a la comunidad!', message:'Aquí aprendemos a usar la IA y a convertir ideas en proyectos. ¿Por dónde quieres empezar?', startUrl:null, resourcesUrl:null, chatUrl:null, ...this._config};
+    this._config = {assetBase: new URL('./assets/', import.meta.url).href, storageKey:'aglab-community-welcome-v3', title:'¡Bienvenido a la comunidad!', message:'Aquí aprendemos a usar la IA y a convertir ideas en proyectos. ¿Por dónde quieres empezar?', startUrl:null, resourcesUrl:null, chatUrl:null, ...this._config};
     const root=this.attachShadow({mode:'open'});
     root.innerHTML=`<style>
       :host{--mascot-accent:#155de9;--mascot-ink:#17243e;position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:1000;font:15px/1.5 system-ui,sans-serif;color:var(--mascot-ink);max-width:calc(100vw - 36px)}
@@ -53,10 +53,10 @@ class CommunityMascot extends HTMLElement {
   attributeChangedCallback(name,oldValue,newValue){if(oldValue===newValue||!this.shadowRoot)return;if(name==='unread')this._badge(newValue);else this.setState(newValue||'idle');}
   _badge(value){const b=this.shadowRoot.querySelector('.chat b');const n=Number(value)||0;b.textContent=n>99?'99+':String(n);b.hidden=n<1;this.shadowRoot.querySelector('.chat').setAttribute('aria-label',n>0?`Abrir el chat: ${n} mensajes nuevos`:'Abrir el chat de la comunidad');}
   set config(value){this._config={...this._config,...value};} // Set BEFORE appendChild / connectedCallback.
-  _asset(pose){return `${this._config.assetBase.replace(/\/?$/,'/')}${pose}.webp`;}
+  _asset(state){const pose={idle:'hola',welcome:'bienvenido',point:'mira',done:'logro'}[state]||'hola';return `${this._config.assetBase.replace(/\/?$/,'/')}mobi-${pose}.webp?v=1`;}
   _safeUrl(raw){if(!raw)return null;try{const u=new URL(raw,location.href);return ['http:','https:'].includes(u.protocol)?u.href:null;}catch{return null;}}
   _remember(){try{localStorage.setItem(this._config.storageKey,'seen');}catch{}}
-  setState(state){if(!this.shadowRoot)return;clearTimeout(this._timer);const allowed=['idle','welcome','point','done'];if(!allowed.includes(state))state='idle';const pose=state==='done'?'welcome':state;const stage=this.shadowRoot.querySelector('.stage');stage.dataset.state=state;const img=stage.querySelector('img');img.src=this._asset(pose);this.dataset.state=state;}
+  setState(state){if(!this.shadowRoot)return;clearTimeout(this._timer);const allowed=['idle','welcome','point','done'];if(!allowed.includes(state))state='idle';const stage=this.shadowRoot.querySelector('.stage');stage.dataset.state=state;const img=stage.querySelector('img');img.src=this._asset(state);this.dataset.state=state;}
   open(){this._panel.hidden=false;this._launcher.hidden=true;this._launcher.setAttribute('aria-expanded','true');this.setState('welcome');this._timer=setTimeout(()=>this.setState('idle'),2900);this.shadowRoot.querySelector('.close').focus();}
   close(){this._panel.hidden=true;this._launcher.hidden=false;this._launcher.setAttribute('aria-expanded','false');this._remember();this.setState('idle');this._launcher.focus();}
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Mobi } from "@/components/mobi";
 import { LEVEL_THRESHOLDS, levelOf, pointsToNext } from "@/lib/levels";
 
 /** Saludo con el nivel y la barra de progreso hacia el siguiente. */
@@ -16,12 +17,15 @@ export function FeedWelcome({ name, points, online }: { name: string; points: nu
         aria-hidden
       />
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="label">Tu comunidad</p>
-          <h1 className="display mt-1 text-4xl sm:text-5xl">
-            Hola, {name.split(" ")[0]}
-            <span className="text-accent">.</span>
-          </h1>
+        <div className="flex min-w-0 items-center gap-3">
+          <Mobi pose="hola" size={76} />
+          <div className="min-w-0">
+            <p className="label">Tu comunidad</p>
+            <h1 className="display mt-1 text-4xl break-words sm:text-5xl">
+              Hola, {name.split(" ")[0]}
+              <span className="text-accent">.</span>
+            </h1>
+          </div>
         </div>
         {online > 0 && (
           <p className="flex items-center gap-2 text-sm text-ash">

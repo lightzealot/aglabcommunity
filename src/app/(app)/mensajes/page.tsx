@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { and, eq, ne } from "drizzle-orm";
 import { Avatar } from "@/components/avatar";
+import { Mobi } from "@/components/mobi";
 import { db, schema } from "@/db";
 import { listConversations } from "@/lib/chat";
 import { requireMember } from "@/lib/session";
@@ -70,6 +71,7 @@ export default async function MensajesPage() {
         ))}
         {convs.length === 0 && (
           <div className="p-8 text-center">
+            <Mobi pose="respondiendo" size={120} className="mx-auto" />
             <p className="text-sm text-ash">Aún no tienes conversaciones.</p>
             {admins.length > 0 && (
               <div className="mt-4 flex flex-wrap justify-center gap-2">

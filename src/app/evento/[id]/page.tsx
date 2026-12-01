@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { InviteCookie } from "@/components/invite-cookie";
 import { LocalTime } from "@/components/local-time";
+import { MobiNote } from "@/components/mobi";
 import { db, schema } from "@/db";
 import { UUID_RE } from "@/lib/courses";
 import { hasEnded } from "@/lib/events";
@@ -35,6 +36,13 @@ export default async function InvitacionEvento({ params, searchParams }: Props) 
   return (
     <main className="mx-auto max-w-xl px-4 py-10">
       <InviteCookie eventId={id} refId={ref} />
+      <MobiNote pose={finished ? "gracias" : "invitacion"} title="¡Hola, soy Mobi!" size={128} className="mb-6">
+        {finished
+          ? "Este evento ya pasó, pero te muestro lo que hay en la comunidad."
+          : first
+            ? `${first} te invitó y yo te recibo. Crea tu cuenta y te guardo un lugar.`
+            : "Te invitaron y yo te recibo. Crea tu cuenta y te guardo un lugar."}
+      </MobiNote>
       <p className="label">{first ? `${first} te invita a AG Lab` : "Te invitan a AG Lab"}</p>
       <h1 className="display mt-2 text-5xl">
         {ev.title}

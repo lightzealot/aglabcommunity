@@ -22,7 +22,7 @@ export default function RecuperarPage() {
   }
 
   return (
-    <AuthShell title="Recuperar" subtitle="Te enviaremos un enlace para crear una contraseña nueva.">
+    <AuthShell pose="pensando" title="Recuperar" subtitle="Te enviaremos un enlace para crear una contraseña nueva.">
       {sent ? (
         <p className="text-sm text-ash">
           Si el correo existe, recibirás un enlace en unos minutos. Revisa también spam.

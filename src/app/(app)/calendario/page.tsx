@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ChevronIcon, GridIcon, ListIcon } from "@/components/icons";
-import { EmptyState } from "@/components/figure";
+import { EmptyState, MobiNote } from "@/components/mobi";
 import { LocalTime } from "@/components/local-time";
 import { clock, monthGrid, parseMonth, shiftMonth, tzCity } from "@/lib/calendar";
+import { eventMoment } from "@/lib/event-moment";
 import { listEvents } from "@/lib/events";
 import { requireMember } from "@/lib/session";
 import { dateKey } from "@/lib/streak";
@@ -54,7 +55,7 @@ export default async function CalendarioPage({
     <div className="space-y-6">
       <div className="space-y-3">
         {upcoming.map((e) => card(e))}
-        {upcoming.length === 0 && <EmptyState figure="elevator">No hay eventos programados por ahora.</EmptyState>}
+        {upcoming.length === 0 && <EmptyState pose="pensando">No hay eventos programados por ahora.</EmptyState>}
       </div>
       {past.length > 0 && (
         <div>
@@ -65,8 +66,18 @@ export default async function CalendarioPage({
     </div>
   );
 
+  const next = upcoming[0];
+  const moment = next && eventMoment({ startsAt: next.startsAt, finished: false, going: next.going, attended: false });
+
   return (
     <div className="mx-auto max-w-5xl">
+      {next && moment && (
+        <Link href={`/calendario/${next.id}`} className="mb-4 block">
+          <MobiNote pose={moment.pose} title={next.title}>
+            <LocalTime iso={next.startsAt.toISOString()} /> · {moment.title}
+          </MobiNote>
+        </Link>
+      )}
       <div className="card overflow-hidden">
         <div className="flex flex-wrap items-center gap-3 border-b border-hairline p-3">
           {view === "month" ? (

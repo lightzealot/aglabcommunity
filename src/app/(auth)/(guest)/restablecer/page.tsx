@@ -38,7 +38,7 @@ function Form() {
 
 export default function RestablecerPage() {
   return (
-    <AuthShell title="Nueva clave">
+    <AuthShell pose="escribiendo" title="Nueva clave">
       <Suspense>
         <Form />
       </Suspense>

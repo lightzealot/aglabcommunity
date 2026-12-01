@@ -14,7 +14,7 @@ export function CommunityMascot({
   chatUrl,
   title = "¡Hola, soy Mobi! Bienvenido a la comunidad",
   message = "Te acompaño en tus primeros pasos. Aquí aprendemos a usar la IA y a convertir ideas en proyectos. ¿Por dónde quieres empezar?",
-  storageKey = "aglab-community-welcome-v2",
+  storageKey = "aglab-community-welcome-v3",
 }: Props) {
   // En el chat se oculta: en el celular taparía el botón de enviar.
   const hidden = usePathname().startsWith("/chat");
@@ -24,7 +24,7 @@ export function CommunityMascot({
     let el: MascotElement | null = null;
     (async () => {
       try {
-        const src = "/mascota/mascot-welcome.js?v=6"; // archivo estático de /public, no se empaqueta
+        const src = "/mascota/mascot-welcome.js?v=7"; // archivo estático de /public, no se empaqueta
         await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ src);
       } catch {
         return; // sin la mascota la página funciona igual

@@ -36,7 +36,7 @@ export function LoginForm({
   }
 
   return (
-    <AuthShell title="Entrar" subtitle="Accede a tu espacio en AG Lab.">
+    <AuthShell pose="hola" title="Entrar" subtitle="Accede a tu espacio en AG Lab.">
       {googleEnabled && <GoogleButton callbackURL={next} />}
       <form onSubmit={onSubmit} className="space-y-3">
         <input name="email" type="email" required placeholder="Correo" className="input" autoComplete="email" />

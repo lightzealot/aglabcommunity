@@ -34,9 +34,12 @@ export async function approveUser(target: { id: string; email: string; status: s
     to: target.email,
     subject: "Ya tienes acceso a AG Lab",
     text: `Tu solicitud fue aprobada. Entra aquí: ${url}`,
-    html: emailLayout("Ya tienes acceso", "Tu solicitud fue aprobada. Te esperamos dentro.", {
-      label: "Entrar a AG Lab",
-      url,
-    }),
+    html: emailLayout(
+      "Ya tienes acceso",
+      "¡Hola! Soy Mobi. Tu solicitud fue aprobada. Te esperamos dentro.",
+      { label: "Entrar a AG Lab", url },
+      "",
+      "logro",
+    ),
   }).catch((e) => console.error("[mail] aviso de aprobación falló", e));
 }

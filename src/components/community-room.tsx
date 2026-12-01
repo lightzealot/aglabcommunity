@@ -9,6 +9,7 @@ import {
   togglePinCommunityMessage,
 } from "@/app/(app)/chat/actions";
 import { Avatar } from "@/components/avatar";
+import { EmptyState } from "@/components/mobi";
 import { CHANNELS, channelOf, type CommunityMsg, type OnlinePerson, type RoomData } from "@/lib/chat-channels";
 
 const hour = (iso: string) => new Date(iso).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
@@ -336,9 +337,11 @@ export function CommunityRoom({
             </div>
           )}
           {shown.length === 0 && (
-            <p className="py-16 text-center text-sm text-ash">
-              {q ? "No hay mensajes que coincidan." : canWrite ? (channel.empty ?? "Aún no hay mensajes. Saluda a la comunidad 👋") : "Pronto habrá novedades aquí."}
-            </p>
+            <div className="py-8">
+              <EmptyState pose={q ? "pensando" : canWrite ? "respondiendo" : "leyendo"} bare>
+                {q ? "No hay mensajes que coincidan." : canWrite ? (channel.empty ?? "Aún no hay mensajes. Saluda a la comunidad 👋") : "Pronto habrá novedades aquí."}
+              </EmptyState>
+            </div>
           )}
           {shown.map((m: CommunityMsg, i) => {
             const prev = shown[i - 1];

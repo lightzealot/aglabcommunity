@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { Figure, type FigureName } from "@/components/figure";
+import { Mobi, type MobiPose } from "@/components/mobi";
 import { Logo } from "@/components/logo";
 
 export function AuthShell({
   title,
   subtitle,
-  figure = "hub",
+  pose = "bienvenido",
   children,
 }: {
   title: string;
   subtitle?: string;
-  figure?: FigureName;
+  pose?: MobiPose;
   children: React.ReactNode;
 }) {
   return (
@@ -22,8 +22,8 @@ export function AuthShell({
           </Link>
         </div>
         <div className="card p-8">
-          <div className="mb-4 hidden sm:block">
-            <Figure name={figure} width={150} play />
+          <div className="-mt-2 mb-3 flex justify-center">
+            <Mobi pose={pose} size={132} />
           </div>
           <p className="label mb-2">Comunidad</p>
           <h1 className="display text-5xl">

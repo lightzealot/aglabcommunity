@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth-shell";
 import { Logo } from "@/components/logo";
+import { MobiNote } from "@/components/mobi";
 import { CardTilt } from "@/components/card-tilt";
 import { MemberCard } from "@/components/member-card";
 import { ShareButton } from "@/components/share-button";
@@ -23,7 +24,7 @@ export default async function PendientePage() {
   if (session.user.status === "banned") {
     return (
       <AuthShell
-        figure="padlock"
+        pose="pensando"
         title="Sin acceso"
         subtitle="Tu cuenta no tiene acceso a la comunidad. Escríbenos a hello@andresgomez.store si crees que es un error."
       >
@@ -46,6 +47,9 @@ export default async function PendientePage() {
       <h1 className="display text-center text-5xl">
         Gracias, {first}<span className="text-accent">.</span>
       </h1>
+      <MobiNote pose="gracias" title="¡Qué bueno que llegaste!" className="mt-5">
+        Soy Mobi. Mientras revisamos tu solicitud, esta es tu tarjeta de miembro.
+      </MobiNote>
       <div className="mt-8">
         <CardTilt><MemberCard
           name={u.name}

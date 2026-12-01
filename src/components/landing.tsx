@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRightIcon, CalendarIcon, CommentIcon, FileIcon, UserIcon } from "@/components/icons";
 import { LocalTime } from "@/components/local-time";
+import { MobiNote } from "@/components/mobi";
 import { SHOW_MEMBERS_FROM, type LandingData } from "@/lib/landing";
 import type { Viewer } from "@/lib/resources";
 
@@ -75,6 +76,9 @@ export function Landing({ data, viewer }: { data: LandingData; viewer: Viewer })
         </div>
 
         <div className="card p-5 shadow-sm sm:p-6">
+          <MobiNote pose="bienvenido" title="¡Hola, soy Mobi!" className="mb-5">
+            Te doy la bienvenida y te muestro cómo empezar.
+          </MobiNote>
           <p className="label !text-ash">Cómo funciona · 3 pasos</p>
           <ol className="mt-4">
             {STEPS.map((s, i) => (

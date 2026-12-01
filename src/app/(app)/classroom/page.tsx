@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LockIcon } from "@/components/icons";
+import { EmptyState } from "@/components/mobi";
 import { listCourses } from "@/lib/courses";
 import { requireMember } from "@/lib/session";
 
@@ -12,7 +13,7 @@ export default async function ClassroomPage() {
   return (
     <>
       {courses.length === 0 ? (
-        <p className="card p-10 text-center text-sm text-ash">Pronto habrá cursos disponibles.</p>
+        <EmptyState pose="leyendo">Pronto habrá cursos disponibles.</EmptyState>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {courses.map((c) => {

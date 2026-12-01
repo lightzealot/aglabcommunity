@@ -163,10 +163,12 @@ body {
   to { transform: scaleX(1); }
 }
 .feed-in { animation: feed-in 0.35s ease-out both; }
+@keyframes mobi-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+.mobi-float { animation: mobi-float 4s ease-in-out infinite; object-fit: contain; }
 .like-pop { animation: like-pop 0.35s ease-out; }
 .level-bar { transform-origin: left; animation: level-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) {
-  .feed-in, .like-pop, .level-bar { animation: none; }
+  .feed-in, .like-pop, .level-bar, .mobi-float { animation: none; }
 }
 
 /* Tarjeta de miembro en 3D: se inclina con el dedo o el cursor y brilla. */
