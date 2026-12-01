@@ -691,5 +691,16 @@
       "blinda-tu-servidor-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "borra-tus-datos-de-internet",
+    "title": "Tus datos están en sitios que ni conoces: 4 prompts para que Claude los borre",
+    "summary": "Tu dirección y tu teléfono están publicados en buscadores de personas. Estos son los 4 prompts del video para que Claude los encuentre, pida el borrado por ti con Claude in Chrome y lo revise cada semana. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 62,
+    "cover": "/recursos/covers/borra-tus-datos-de-internet.webp",
+    "files": [
+      "borra-tus-datos-guia.pdf"
+    ],
+    "extra": true
   }
 ]
