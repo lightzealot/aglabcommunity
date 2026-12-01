@@ -7,6 +7,9 @@ export type Channel = {
   icon: string;
   /** Solo el admin puede publicar. */
   locked?: boolean;
+  /** Textos del cuadro de escritura y del canal vacío, para las salas en otro idioma. */
+  placeholder?: string;
+  empty?: string;
 };
 
 export const CHANNELS: Channel[] = [
@@ -15,6 +18,9 @@ export const CHANNELS: Channel[] = [
   { id: "general", group: "Conversación", name: "General", description: "Charla abierta de toda la comunidad.", icon: "#" },
   { id: "dudas", group: "Conversación", name: "Dudas", description: "Pregunta lo que necesites sobre IA.", icon: "#" },
   { id: "logros", group: "Conversación", name: "Logros", description: "Comparte lo que creaste o conseguiste.", icon: "🏆" },
+  // Salas por idioma. Sin emojis de bandera: Windows no los dibuja.
+  { id: "english", group: "Idiomas", name: "English", description: "Chat in English. Everyone is welcome.", icon: "EN", placeholder: "Write in English…", empty: "No messages yet. Say hi 👋" },
+  { id: "portugues", group: "Idiomas", name: "Português", description: "Converse em português. Todos são bem-vindos.", icon: "PT", placeholder: "Escreva em português…", empty: "Ainda não há mensagens. Diga oi 👋" },
 ];
 
 export const DEFAULT_CHANNEL = "general";

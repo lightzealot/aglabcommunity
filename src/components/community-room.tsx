@@ -90,6 +90,13 @@ export function CommunityRoom({
   const box = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const stick = useRef(true);
+  const chip = useRef<HTMLAnchorElement>(null);
+
+  // En el celular los canales van en una fila deslizable: deja a la vista el que está abierto.
+  useEffect(() => {
+    const el = chip.current;
+    if (el?.parentElement) el.parentElement.scrollLeft = el.offsetLeft - 48;
+  }, [channel.id]);
 
   // "Nuevos": primer mensaje ajeno posterior a lo último que leí al entrar (se calcula una sola vez).
   const [firstNew] = useState(() => {
@@ -271,6 +278,7 @@ export function CommunityRoom({
           {CHANNELS.map((c) => (
             <Link
               key={c.id}
+              ref={c.id === channel.id ? chip : undefined}
               href={`/chat?canal=${c.id}`}
               className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
                 c.id === channel.id ? "border-accent bg-accent text-white" : "border-hairline text-ash"
@@ -329,7 +337,7 @@ export function CommunityRoom({
           )}
           {shown.length === 0 && (
             <p className="py-16 text-center text-sm text-ash">
-              {q ? "No hay mensajes que coincidan." : canWrite ? "Aún no hay mensajes. Saluda a la comunidad 👋" : "Pronto habrá novedades aquí."}
+              {q ? "No hay mensajes que coincidan." : canWrite ? (channel.empty ?? "Aún no hay mensajes. Saluda a la comunidad 👋") : "Pronto habrá novedades aquí."}
             </p>
           )}
           {shown.map((m: CommunityMsg, i) => {
@@ -441,7 +449,7 @@ export function CommunityRoom({
                 onChange={(e) => setText(e.target.value)}
                 rows={1}
                 maxLength={1000}
-                placeholder={`Escribe en ${channel.name}…`}
+                placeholder={channel.placeholder ?? `Escribe en ${channel.name}…`}
                 aria-label="Mensaje"
                 className="max-h-32 min-h-9 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-[0.9375rem] outline-none"
                 onKeyDown={(e) => {
