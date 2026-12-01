@@ -2,7 +2,6 @@ import { and, eq, isNull, sql } from "drizzle-orm";
 import Link from "next/link";
 import { ChatDock } from "@/components/chat-dock";
 import { CommunityMascot } from "@/components/community-mascot";
-import { BottomNav } from "@/components/bottom-nav";
 import { BellIcon, SearchIcon } from "@/components/icons";
 import { Logo } from "@/components/logo";
 import { NavTabs } from "@/components/nav-tabs";
@@ -111,15 +110,6 @@ export async function AppShell({ user, children }: { user: ShellUser; children: 
         )}
         {children}
       </main>
-      <BottomNav
-        items={[
-          { href: "/", label: "Comunidad", icon: "home", also: ["/post"] },
-          { href: "/classroom", label: "Cursos", icon: "course" },
-          { href: "/recursos", label: "Recursos", icon: "file" },
-          { href: "/noticias", label: "Noticias", icon: "news" },
-        ]}
-        right={{ href: "/perfil", label: "Mi perfil", image: user.image ?? null, name: user.name }}
-      />
       <CommunityMascot startUrl="/classroom" resourcesUrl="/recursos" chatUrl="/chat" />
       <ChatDock meId={user.id} initialUnread={roomUnread} />
     </div>

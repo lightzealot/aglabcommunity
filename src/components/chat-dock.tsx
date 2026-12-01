@@ -38,6 +38,10 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
+  // Con el chat abierto se esconde el botón de Mobi: Mobi pasa a la cabecera del chat.
+  useEffect(() => {
+    document.querySelector("community-mascot")?.toggleAttribute("chat-open", open && !inChat);
+  }, [open, inChat]);
   useEffect(() => setBadge(initialUnread), [initialUnread]);
 
   const load = useCallback(async () => {
@@ -108,16 +112,21 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
       role="dialog"
       aria-label="Chat en vivo"
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-      className="feed-in fixed right-3 bottom-[calc(134px+env(safe-area-inset-bottom))] left-3 z-[1100] flex h-[min(30rem,calc(100dvh-210px))] flex-col overflow-hidden rounded-2xl border border-hairline bg-paper shadow-2xl sm:left-auto sm:w-[23rem] md:right-[18px] md:bottom-[72px] md:h-[min(32rem,calc(100dvh-100px))]"
+      className="feed-in fixed right-3 bottom-[calc(12px+env(safe-area-inset-bottom))] left-3 z-[1100] flex h-[min(34rem,calc(100dvh-100px))] flex-col overflow-hidden rounded-2xl border border-hairline bg-paper shadow-2xl sm:left-auto sm:w-[23rem] md:right-[18px] md:bottom-[18px]"
     >
       <header className="flex items-center gap-2 bg-accent px-4 py-3 text-white">
-        <span className="h-2 w-2 rounded-full bg-[#4ade80]" aria-hidden />
+        <span className="-my-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white">
+          <Mobi pose={sending ? "escribiendo" : "hola"} size={44} />
+        </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="font-semibold">Chat en vivo · General</p>
-          <p className="text-xs text-white/80">{data ? `${data.online.length} en línea` : "Cargando…"}</p>
+          <p className="truncate font-semibold">Chat con Mobi</p>
+          <p className="flex items-center gap-1.5 text-xs text-white/80">
+            <span className="h-2 w-2 rounded-full bg-[#4ade80]" aria-hidden />
+            <span className="truncate">General · {data ? `${data.online.length} en línea` : "cargando…"}</span>
+          </p>
         </div>
         <Link href="/chat" className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold hover:bg-white/25">
-          Abrir completo ↗
+          Ver todo ↗
         </Link>
         <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar chat" className="px-1 text-2xl leading-none">
           ×
