@@ -702,5 +702,16 @@
       "borra-tus-datos-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "celular-viejo-phonebox",
+    "title": "Tu celular viejo lleva años en un cajón: ponlo a trabajar gratis con PhoneBox",
+    "summary": "Convierte un Android viejo en un panel de escritorio para tu PC: temperatura y memoria en vivo, cierra apps congeladas con un toque, avisos de Claude Code con botón Allow y reloj de noche. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 63,
+    "cover": "/recursos/covers/celular-viejo-phonebox.webp",
+    "files": [
+      "celular-viejo-phonebox-guia.pdf"
+    ],
+    "extra": true
   }
 ]
