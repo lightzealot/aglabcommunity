@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 // "/" muestra el feed a los miembros y la página de inicio a todos los demás.
-export default async function Home({ searchParams }: { searchParams: Promise<{ b?: string }> }) {
+export default async function Home({ searchParams }: { searchParams: Promise<{ b?: string; p?: string }> }) {
   const viewer = await getViewer();
 
   if (viewer.kind === "member") {
-    const { b } = await searchParams;
+    const { b, p } = await searchParams;
     return (
       <AppShell user={viewer.user}>
-        <FeedPage user={viewer.user} b={b} />
+        <FeedPage user={viewer.user} b={b} p={p} />
       </AppShell>
     );
   }

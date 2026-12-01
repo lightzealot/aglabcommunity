@@ -3,7 +3,7 @@ import { db, schema } from "@/db";
 import type { FeedPost } from "@/components/post-card";
 
 /** Posts publicados con autor, board, contadores y quién comentó. */
-export async function queryPosts(opts: { me: string; where?: SQL; limit?: number }): Promise<FeedPost[]> {
+export async function queryPosts(opts: { me: string; where?: SQL; limit?: number; offset?: number }): Promise<FeedPost[]> {
   const { post, user, board } = schema;
   return db
     .select({
@@ -45,6 +45,7 @@ export async function queryPosts(opts: { me: string; where?: SQL; limit?: number
     .where(and(eq(post.status, "published"), opts.where))
     .orderBy(desc(post.pinned), desc(post.createdAt))
     .limit(opts.limit ?? 30)
+    .offset(opts.offset ?? 0)
     .then((rows) =>
       rows.map((r) => ({
         ...r,
@@ -52,6 +53,15 @@ export async function queryPosts(opts: { me: string; where?: SQL; limit?: number
         commenters: r.commenters ?? [],
       })),
     );
+}
+
+/** Cuántas publicaciones visibles hay con ese filtro (para paginar el feed). */
+export async function countPosts(where?: SQL) {
+  const [{ n }] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(schema.post)
+    .where(and(eq(schema.post.status, "published"), where));
+  return n;
 }
 
 export async function myBoardIds(userId: string) {

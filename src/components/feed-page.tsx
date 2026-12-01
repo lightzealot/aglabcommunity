@@ -9,15 +9,19 @@ import { db, schema } from "@/db";
 import { getCommunity } from "@/lib/community";
 import { listEvents } from "@/lib/events";
 import { EmptyState, Mobi } from "@/components/mobi";
-import { myBoardIds, queryPosts } from "@/lib/feed";
+import { countPosts, myBoardIds, queryPosts } from "@/lib/feed";
 import { getLeaderboards } from "@/lib/ranking";
 import { eventMoment } from "@/lib/event-moment";
 import { timeUntil } from "@/lib/time";
 
+/** Con más de PAGINATE_OVER publicaciones, el feed se reparte en páginas de PAGE_SIZE. */
+const PAGINATE_OVER = 10;
+const PAGE_SIZE = 6;
+
 export type FeedUser = { id: string; name: string; image?: string | null; points: number; role: string };
 
 /** Feed de la comunidad (para miembros aprobados). `b` es el filtro de board de la URL. */
-export async function FeedPage({ user, b }: { user: FeedUser; b?: string }) {
+export async function FeedPage({ user, b, p }: { user: FeedUser; b?: string; p?: string }) {
 
   const [boards, mine, [nextEvent], community, boardsRank] = await Promise.all([
     db.select().from(schema.board).orderBy(asc(schema.board.position)),
@@ -37,7 +41,20 @@ export async function FeedPage({ user, b }: { user: FeedUser; b?: string }) {
         ? inArray(schema.post.boardId, mine)
         : eq(schema.post.boardId, filter);
 
-  const posts = await queryPosts({ me: user.id, where });
+  const total = await countPosts(where);
+  const paged = total > PAGINATE_OVER;
+  const pages = paged ? Math.ceil(total / PAGE_SIZE) : 1;
+  const page = Math.min(pages, Math.max(1, Math.trunc(Number(p)) || 1));
+  const posts = await queryPosts({
+    me: user.id,
+    where,
+    limit: paged ? PAGE_SIZE : PAGINATE_OVER,
+    offset: (page - 1) * PAGE_SIZE,
+  });
+  const pageHref = (n: number) => {
+    const q = new URLSearchParams({ ...(filter !== "all" ? { b: filter } : {}), ...(n > 1 ? { p: String(n) } : {}) }).toString();
+    return `/${q ? `?${q}` : ""}#publicaciones`;
+  };
 
   // Solo 3 boards a la vista (más el que estés viendo); el resto va en "Más boards".
   const MAX_BOARDS = 3;
@@ -98,16 +115,42 @@ export async function FeedPage({ user, b }: { user: FeedUser; b?: string }) {
           )}
         </div>
 
-        <div className="space-y-4">
+        <div id="publicaciones" className="scroll-mt-32 space-y-4">
           {posts.length === 0 ? (
             <EmptyState pose="escribiendo">Aún no hay publicaciones aquí. ¡Sé el primero en escribir!</EmptyState>
           ) : (
             posts.map((p) => <PostCard key={p.id} p={p} />)
           )}
         </div>
+
+        {paged && (
+          <nav aria-label="Páginas de publicaciones" className="flex items-center justify-between gap-2">
+            {page > 1 ? (
+              <Link href={pageHref(page - 1)} className="btn btn-ghost !py-2">
+                ← Anterior
+              </Link>
+            ) : (
+              <span className="btn btn-ghost !py-2 pointer-events-none opacity-40" aria-hidden>
+                ← Anterior
+              </span>
+            )}
+            <span className="text-sm text-ash">
+              Página {page} de {pages}
+            </span>
+            {page < pages ? (
+              <Link href={pageHref(page + 1)} className="btn btn-primary !py-2">
+                Siguiente →
+              </Link>
+            ) : (
+              <span className="btn btn-ghost !py-2 pointer-events-none opacity-40" aria-hidden>
+                Siguiente →
+              </span>
+            )}
+          </nav>
+        )}
       </div>
 
-      <aside className="space-y-4 lg:sticky lg:top-32 lg:self-start">
+      <aside className="hidden space-y-4 lg:sticky lg:top-32 lg:block lg:self-start">
         <CommunityCard c={community} isAdmin={user.role === "admin"} />
         <TopRankingCard entries={boardsRank.d30} />
       </aside>
