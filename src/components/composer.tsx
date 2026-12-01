@@ -62,6 +62,7 @@ export function Composer({ boards, defaultBoard, me }: { boards: Board[]; defaul
 
   return (
     <form ref={formRef} action={action} className="card feed-in space-y-3 p-4 shadow-sm">
+      {starter === STARTERS[0] && <input type="hidden" name="intro" value="1" />}
       <div className="flex items-center gap-3">
         <Avatar name={me.name} image={me.image} points={me.points} size={40} />
         <p className="text-sm font-semibold">{me.name}</p>

@@ -43,6 +43,25 @@ export async function createPost(_prev: FormState, formData: FormData): Promise<
     }
   }
 
+  // "Preséntate" completa la tarjeta de nuevo miembro si todavía no tiene mensaje.
+  if (formData.get("intro") === "1" && !imageUrl) {
+    const [card] = await db
+      .select({ id: schema.post.id })
+      .from(schema.post)
+      .where(and(eq(schema.post.authorId, user.id), eq(schema.post.kind, "intro"), eq(schema.post.body, "")));
+    if (card) {
+      await db.transaction(async (tx) => {
+        await tx
+          .update(schema.post)
+          .set({ body: parsed.data.body, status: "published", createdAt: new Date() })
+          .where(eq(schema.post.id, card.id));
+        await award(tx, user.id, "post", card.id);
+      });
+      revalidatePath("/", "layout");
+      return { ok: true };
+    }
+  }
+
   await db.transaction(async (tx) => {
     const [created] = await tx
       .insert(schema.post)

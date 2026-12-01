@@ -111,7 +111,7 @@ export async function sendWeeklyDigest(now = new Date()) {
     ? `<h3 style="margin:24px 0 8px">Lo más activo de la semana</h3><ul style="padding-left:18px;line-height:1.6">${topPosts
         .map(
           (p) =>
-            `<li><a href="${esc(base())}/post/${p.id}" style="color:#1961d5">${esc(p.title || snippet(p.body))}</a> <span style="color:#8f8f8f">· ${esc(p.author)}</span></li>`,
+            `<li><a href="${esc(base())}/post/${p.id}" style="color:#1961d5">${esc(p.title || snippet(p.body) || `${p.author} se unió a la comunidad`)}</a> <span style="color:#8f8f8f">· ${esc(p.author)}</span></li>`,
         )
         .join("")}</ul>`
     : "";

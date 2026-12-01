@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { CommentIcon, PinIcon } from "@/components/icons";
 import { LikeButton, SharePost } from "@/components/like-button";
+import { Mobi } from "@/components/mobi";
 import { PostBody } from "@/components/post-body";
 import { timeAgo, timeShort } from "@/lib/time";
 
@@ -70,11 +71,22 @@ function IntroCard({ p }: { p: FeedPost }) {
 
         <p className="mt-4 text-sm font-semibold">
           <span className="wave inline-block">👋</span>{" "}
-          {isNew ? `${first} se unió y le dejó unas palabras a la comunidad` : `${first} se presentó a la comunidad`}
+          {!p.body
+            ? `${first} se unió a la comunidad`
+            : isNew
+              ? `${first} se unió y le dejó unas palabras a la comunidad`
+              : `${first} se presentó a la comunidad`}
         </p>
-        <blockquote className={`mt-2 rounded-lg border-l-4 ${isNew ? "border-[#e0aa2c]" : "border-[#7c5cff]"} bg-veil px-4 py-3`}>
-          <PostBody text={p.body} />
-        </blockquote>
+        {p.body ? (
+          <blockquote className={`mt-2 rounded-lg border-l-4 ${isNew ? "border-[#e0aa2c]" : "border-[#7c5cff]"} bg-veil px-4 py-3`}>
+            <PostBody text={p.body} />
+          </blockquote>
+        ) : (
+          <div className="mt-2 flex items-center gap-2 rounded-lg bg-veil px-3 py-1.5 text-sm text-ash">
+            <Mobi pose="bienvenido" size={56} />
+            <p>{isNew ? "¡Dale la bienvenida!" : "Salúdale cuando quieras."}</p>
+          </div>
+        )}
 
         <footer className="mt-4 flex flex-wrap items-center gap-2">
           <Link href={`/post/${p.id}`} className={`btn ${isNew ? "btn-primary" : "btn-ghost"} !rounded-full !py-2`}>
@@ -135,9 +147,11 @@ export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
             ))}
           <div className="mt-1">
             {full ? (
-              <p className="text-[0.9375rem] break-words whitespace-pre-line">{p.body}</p>
+              <p className="text-[0.9375rem] break-words whitespace-pre-line">
+                {p.body || (p.kind === "intro" ? "Se unió a la comunidad. ¡Dale la bienvenida! 👋" : "")}
+              </p>
             ) : (
-              <PostBody text={p.body} />
+              <PostBody text={p.body || (p.kind === "intro" ? "Se unió a la comunidad. ¡Dale la bienvenida! 👋" : "")} />
             )}
           </div>
         </div>

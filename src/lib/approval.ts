@@ -1,5 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
+import { ensureJoinCard } from "@/lib/join-card";
 import { emailLayout, sendMail } from "@/lib/mail";
 import { notify } from "@/lib/notify";
 
@@ -23,10 +24,11 @@ export async function approveUser(target: { id: string; email: string; status: s
     );
 
   if (target.status !== "pending") return;
+  await ensureJoinCard(target.id, "published");
   await notify(target.id, {
     type: "welcome",
     title: "¡Bienvenido a AG Lab!",
-    body: "Tu cuenta fue aprobada. Tu presentación ya está en el feed.",
+    body: "Tu cuenta fue aprobada. Tu tarjeta ya está en el feed.",
     href: "/",
   });
   const url = process.env.BETTER_AUTH_URL ?? "";

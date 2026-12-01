@@ -8,6 +8,7 @@ import { notify } from "@/lib/notify";
 import { getRequireApproval } from "@/lib/settings";
 import { sourceFromHeaders } from "@/lib/signup-source";
 import { inviteFromHeaders } from "@/lib/invite";
+import { ensureJoinCard } from "@/lib/join-card";
 import { emailLayout, sendMail } from "@/lib/mail";
 
 const adminEmails = (process.env.ADMIN_EMAIL ?? "")
@@ -101,6 +102,11 @@ export const auth = betterAuth({
             .from(schema.user)
             .where(eq(schema.user.id, user.id));
           const joined = row?.status === "approved";
+
+          // Todo miembro nuevo tiene su tarjeta en el feed, escriba o no un mensaje.
+          await ensureJoinCard(user.id, joined ? "published" : "pending").catch((e) =>
+            console.error("[tarjeta] no se pudo crear", e),
+          );
 
           if (joined) {
             await notify(user.id, {

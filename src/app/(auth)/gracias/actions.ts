@@ -18,11 +18,14 @@ export async function saveIntro(_prev: IntroState, fd: FormData): Promise<IntroS
 
   const userId = session.user.id;
   const [existing] = await db
-    .select({ id: schema.post.id })
+    .select({ id: schema.post.id, body: schema.post.body })
     .from(schema.post)
     .where(and(eq(schema.post.authorId, userId), eq(schema.post.kind, "intro")));
   if (existing) {
-    await db.update(schema.post).set({ body }).where(eq(schema.post.id, existing.id));
+    await db
+      .update(schema.post)
+      .set({ body, ...(existing.body ? {} : { createdAt: new Date() }) })
+      .where(eq(schema.post.id, existing.id));
   } else {
     await db.insert(schema.post).values({
       authorId: userId,
