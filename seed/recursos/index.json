@@ -713,5 +713,17 @@
       "celular-viejo-phonebox-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "landing-premium-20-senales",
+    "title": "Todos saben que tu landing la hizo ChatGPT: las 20 señales de IA y los 6 pasos para hacerla premium",
+    "summary": "La lista completa de las 20 señales de diseño que delatan una landing hecha con IA, cómo quitarlas y el prompt con los 6 pasos para que se vea premium. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+    "position": 64,
+    "cover": "/recursos/covers/landing-premium-20-senales.webp",
+    "files": [
+      "landing-premium-20-senales-guia.pdf",
+      "prompt.md"
+    ],
+    "extra": true
   }
 ]
