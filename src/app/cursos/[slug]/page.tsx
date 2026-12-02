@@ -70,7 +70,7 @@ export default async function CursoPreviewPage({ params }: Props) {
       {isAdmin && (
         <p className="label mt-3 !text-ash">
           Vista de administrador{course.published ? "" : " · borrador (solo lo ves tú)"} ·{" "}
-          <Link href={`/classroom/${course.id}`} className="underline">ver como alumno</Link>
+          <Link href={`/classroom/${course.id}?vista=alumno`} className="underline">ver como alumno</Link>
         </p>
       )}
 

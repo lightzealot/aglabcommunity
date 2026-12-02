@@ -6,15 +6,24 @@ import { db, schema } from "@/db";
 import { courseOutline, hasCourseAccess, UUID_RE } from "@/lib/courses";
 import { requireMember } from "@/lib/session";
 
-export default async function CoursePage({ params }: { params: Promise<{ courseId: string }> }) {
+export default async function CoursePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ courseId: string }>;
+  searchParams: Promise<{ vista?: string }>;
+}) {
   const { user } = await requireMember();
+  const { vista } = await searchParams;
+  // Vista previa para el admin: la página tal como la ve un miembro sin acceso asignado.
+  const asStudent = user.role === "admin" && vista === "alumno";
   const { courseId } = await params;
   if (!UUID_RE.test(courseId)) notFound();
 
   const [course] = await db.select().from(schema.course).where(eq(schema.course.id, courseId));
   if (!course || (!course.published && user.role !== "admin")) notFound();
 
-  const access = await hasCourseAccess(user, course);
+  const access = asStudent ? !course.isPaid : await hasCourseAccess(user, course);
   const { outline, flat, total, done } = await courseOutline(course.id, user.id);
   const next = flat.find((l) => !l.done) ?? flat[0];
   const pct = total ? Math.round((done / total) * 100) : 0;
@@ -22,6 +31,19 @@ export default async function CoursePage({ params }: { params: Promise<{ courseI
   return (
     <div className="mx-auto w-full max-w-3xl">
       <Link href="/classroom" className="text-sm text-ash hover:text-ink">← Classroom</Link>
+      {asStudent && (
+        <p className="card mt-3 border-accent bg-accent-soft/40 px-4 py-3 text-sm">
+          <strong>Estás viendo como alumno.</strong>{" "}
+          {!course.published
+            ? "Hoy un miembro no ve este curso porque es un borrador."
+            : course.isPaid
+              ? "Así lo ve un miembro al que no le has dado acceso."
+              : "Así lo ve cualquier miembro."}{" "}
+          <Link href={`/admin/cursos/${course.id}`} className="font-semibold text-accent underline">
+            Volver a editar
+          </Link>
+        </p>
+      )}
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <h1 className="display text-5xl">
           {course.title}

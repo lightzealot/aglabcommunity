@@ -51,7 +51,7 @@ export default async function AdminCursoPage({ params }: { params: Promise<{ id:
         <span className="text-accent">.</span>
       </h1>
       <p className="mt-1 text-sm">
-        <Link href={`/classroom/${course.id}`} className="text-accent underline">Ver como alumno</Link>
+        <Link href={`/classroom/${course.id}?vista=alumno`} className="text-accent underline">Ver como alumno</Link>
         {course.slug && (
           <>
             {" · "}

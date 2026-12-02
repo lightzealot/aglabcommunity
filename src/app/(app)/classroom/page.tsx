@@ -33,7 +33,7 @@ export default async function ClassroomPage() {
                       <span className="display text-6xl text-accent">{c.title.slice(0, 1)}</span>
                     </div>
                   )}
-                  {c.isPaid && !c.hasAccess && (
+                  {c.isPaid && (user.role === "admin" || !c.hasAccess) && (
                     <span className="absolute top-2 right-2 flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">
                       <LockIcon size={13} /> De pago
                     </span>

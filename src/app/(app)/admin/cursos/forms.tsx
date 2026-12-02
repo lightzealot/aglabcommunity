@@ -16,6 +16,7 @@ type Course = {
 
 export function CourseForm({ course }: { course: Course }) {
   const [state, action, pending] = useActionState<CourseState, FormData>(saveCourse, {});
+  const saveNow = (e: React.ChangeEvent<HTMLInputElement>) => e.currentTarget.form?.requestSubmit();
   return (
     <form action={action} className="card space-y-3 p-5">
       <input type="hidden" name="id" value={course.id} />
@@ -23,11 +24,11 @@ export function CourseForm({ course }: { course: Course }) {
       <textarea name="description" rows={3} defaultValue={course.description} placeholder="Descripción del curso" className="input" />
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
         <label className="flex items-center gap-2">
-          <input type="checkbox" name="published" defaultChecked={course.published} className="accent-[#1961d5]" />
+          <input type="checkbox" name="published" defaultChecked={course.published} onChange={saveNow} className="accent-[#1961d5]" />
           Publicado
         </label>
         <label className="flex items-center gap-2">
-          <input type="checkbox" name="isPaid" defaultChecked={course.isPaid} className="accent-[#1961d5]" />
+          <input type="checkbox" name="isPaid" defaultChecked={course.isPaid} onChange={saveNow} className="accent-[#1961d5]" />
           De pago (acceso manual)
         </label>
         <label className="flex items-center gap-2">
@@ -35,6 +36,16 @@ export function CourseForm({ course }: { course: Course }) {
           <input name="position" type="number" min={0} defaultValue={course.position} className="input !w-20 !py-1.5" />
         </label>
       </div>
+      <p className="rounded-lg bg-accent-soft px-3 py-2 text-sm" aria-live="polite">
+        <strong>{pending ? "Guardando…" : "Un miembro hoy: "}</strong>
+        {!pending &&
+          (!course.published
+            ? "no ve este curso (es un borrador, solo lo ves tú)."
+            : course.isPaid
+              ? "lo ve con candado y solo entra si le das acceso abajo, en «Acceso»."
+              : "lo ve y puede entrar a todas las lecciones.")}
+        <span className="block text-xs text-ash">Las dos casillas se guardan al marcarlas. Como administrador, tú siempre puedes entrar.</span>
+      </p>
       <div className="flex flex-wrap items-center gap-3 text-sm">
         {course.coverUrl && (
           // eslint-disable-next-line @next/next/no-img-element
