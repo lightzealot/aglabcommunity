@@ -725,5 +725,16 @@
       "prompt.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "amazon-ergo",
+    "title": "¿Sigues pagando caro por la IA? Amazon Ergo: qué es, cuánto cuesta y 3 formas de probarlo hoy",
+    "summary": "El primer modelo de pesos abiertos de Amazon (1,1 billones de parámetros): datos verificados, precio en Bedrock y 3 formas de probarlo (chat en Hugging Face, API en AWS Bedrock o en tus servidores). Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 65,
+    "cover": "/recursos/covers/amazon-ergo.webp",
+    "files": [
+      "amazon-ergo-guia.pdf"
+    ],
+    "extra": true
   }
 ]
