@@ -33,10 +33,12 @@ try {
     }
     const claimed = await client.query("insert into job_log (key) values ($1) on conflict do nothing returning key", [key]);
     if (!claimed.rowCount) continue;
+    // `first`: el curso entra de primero y los demás bajan un puesto, sin cambiar su orden entre sí.
+    if (c.first) await client.query("update course set position = position + 1");
     const created = await client.query(
       `insert into course (slug, title, description, cover_url, is_paid, published, position)
        values ((select case when exists(select 1 from course where slug = $1::text) then null else $1::text end), $2, $3, $4, false, true, $5) returning id`,
-      [c.slug, c.title, c.description, c.cover, ++position],
+      [c.slug, c.title, c.description, c.cover, c.first ? (position++, 0) : ++position],
     );
     createdCourses++;
     let mPos = 0;

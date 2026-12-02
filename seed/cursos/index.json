@@ -414,6 +414,96 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "ia-desde-cero",
+   "title": "IA desde cero",
+   "description": "La inteligencia artificial explicada para personas sin ningún conocimiento: qué es, los términos fáciles y tu primera conversación, paso a paso.\n\nEmpieza aquí si nunca la has usado. Lecciones cortas, con ejemplos de la vida diaria, un glosario y prácticas para hacer desde el celular.",
+   "cover": "/cursos/covers/ia-desde-cero.webp",
+   "position": 0,
+   "first": true,
+   "modules": [
+    {
+     "title": "Empieza aquí",
+     "lessons": [
+      {
+       "title": "Antes de empezar: no necesitas saber nada",
+       "body": "Este curso es para ti si escuchas hablar de inteligencia artificial y sientes que todos entienden menos tú. No necesitas saber de programación, ni de computadores, ni de inglés.\n\n## Lo que vas a lograr\n\n- Entender qué es la inteligencia artificial, sin palabras raras.\n- Reconocer los términos que más se repiten.\n- Hacer tu primera conversación con una IA.\n- Usarla sin poner en riesgo tu información.\n\n## Cómo avanzar\n\nUna lección a la vez. Cada una es corta y termina con una práctica. Cuando la hagas, marca la lección como completada.\n\n## Práctica\n\nEscribe en una hoja o en las notas del celular **una cosa** en la que te gustaría que alguien te ayudara esta semana. La vas a usar más adelante.",
+       "resources": []
+      },
+      {
+       "title": "¿Qué es la inteligencia artificial?",
+       "body": "La **inteligencia artificial (IA)** son programas de computador capaces de hacer tareas que antes solo hacía una persona: entender lo que escribes, responderte, reconocer una cara en una foto o traducir un texto.\n\n## Ya la usas sin darte cuenta\n\n- El celular que se desbloquea con tu cara.\n- Las recomendaciones de series, música o videos.\n- El teclado que adivina la siguiente palabra.\n- El mapa que calcula la mejor ruta según el tráfico.\n- El correo que manda mensajes a la carpeta de spam.\n\n## Cómo aprende, en palabras sencillas\n\nImagina un niño que ve miles de fotos de perros hasta que reconoce un perro que nunca había visto. La IA hace algo parecido: revisa muchísimos ejemplos y encuentra patrones.\n\n**Importante:** no piensa ni siente como tú. Calcula cuál es la respuesta más probable según lo que aprendió.\n\n## Práctica\n\nAnota tres momentos de hoy en los que usaste algo con inteligencia artificial.",
+       "resources": []
+      },
+      {
+       "title": "Lo que puede y lo que no puede hacer",
+       "body": "## Te puede ayudar a\n\n- Escribir mensajes, correos y publicaciones.\n- Explicar un tema difícil con ejemplos sencillos.\n- Resumir un texto largo.\n- Traducir.\n- Dar ideas: recetas, regalos, nombres, planes.\n- Crear imágenes a partir de una descripción (en algunas herramientas).\n\n## No esperes que\n\n- Siempre diga la verdad: puede equivocarse y sonar muy segura.\n- Sepa lo que pasa en tu vida si no se lo cuentas.\n- Reemplace a un médico, un abogado o un contador.\n- Decida por ti.\n\n**Regla de oro:** la IA propone, tú decides.\n\n## Práctica\n\nMira lo que anotaste en la primera lección. ¿En cuál de las cosas de la lista de arriba encaja?",
+       "resources": []
+      }
+     ]
+    },
+    {
+     "title": "El idioma de la IA, explicado fácil",
+     "lessons": [
+      {
+       "title": "Los términos que escucharás primero",
+       "body": "No tienes que memorizarlos. Vuelve a esta lección cuando los necesites.\n\n| Término | Qué significa | Ejemplo |\n|---|---|---|\n| IA (inteligencia artificial) | Programas que hacen tareas que parecían solo de personas | Reconocer tu voz |\n| Chatbot | Programa con el que conversas escribiendo o hablando | Un asistente de atención al cliente |\n| Modelo | El \"cerebro\" entrenado que genera las respuestas | El motor que hay detrás de un chatbot |\n| Prompt | Lo que le escribes o le pides a la IA | \"Dame una receta con arroz y huevo\" |\n| Datos | La información con la que trabaja o aprendió | Textos, fotos, audios |\n| Entrenamiento | El proceso en el que el modelo aprende de muchos ejemplos | Como estudiar antes de un examen |\n\n## Una comparación para recordarlos\n\nEl **modelo** es el motor, el **chatbot** es el carro que manejas y el **prompt** es la dirección que le das.\n\n## Práctica\n\nExplícale a alguien de tu casa, con tus palabras, qué es un prompt.",
+       "resources": []
+      },
+      {
+       "title": "Más términos que conviene conocer",
+       "body": "| Término | Qué significa | Ejemplo |\n|---|---|---|\n| IA generativa | IA que crea contenido nuevo | Escribe un poema o crea una imagen |\n| LLM (modelo de lenguaje) | Modelo especializado en entender y escribir texto | Lo que hay detrás de ChatGPT o Claude |\n| Alucinación | Cuando la IA inventa un dato y lo presenta como cierto | Citar un libro que no existe |\n| Contexto | Lo que la IA tiene en cuenta en la conversación | Tu mensaje, lo anterior y tus archivos |\n| Token | Pedacito de texto que la IA procesa; una palabra puede ser uno o varios | Por eso hay límites de longitud |\n| Multimodal | Que entiende más que texto: imágenes, audio, video | Mandar una foto y preguntar qué es |\n\n## Práctica\n\nLa próxima vez que veas una noticia sobre IA, busca uno de estos términos y comprueba si ahora la entiendes mejor.",
+       "resources": []
+      },
+      {
+       "title": "Las herramientas más conocidas",
+       "body": "Son como distintos asistentes: todos conversan contigo, cada uno con su estilo.\n\n| Herramienta | La hace | Dirección |\n|---|---|---|\n| ChatGPT | OpenAI | https://chatgpt.com |\n| Claude | Anthropic | https://claude.ai |\n| Gemini | Google | https://gemini.google.com |\n| Copilot | Microsoft | https://copilot.microsoft.com |\n\n## ¿Cuál elegir?\n\nPara empezar, **cualquiera sirve**. Elige una, úsala una semana y después prueba otra. Todas suelen tener una versión sin costo con límites.\n\n**Cuidado:** entra siempre por la dirección oficial o la tienda de aplicaciones. Hay copias falsas que piden pagos o datos.\n\n## Práctica\n\nElige una herramienta de la tabla. Solo una.\n\n> Las herramientas de IA cambian con frecuencia. Si algo no aparece igual en tu pantalla, busca la función con un nombre parecido en su menú o ayuda.",
+       "resources": []
+      }
+     ]
+    },
+    {
+     "title": "Tu primera conversación",
+     "lessons": [
+      {
+       "title": "Abre tu cuenta y haz tu primera pregunta",
+       "body": "## Paso a paso\n\n1. Abre la dirección oficial de la herramienta que elegiste.\n2. Crea tu cuenta con tu correo y sigue las instrucciones.\n3. Busca el cuadro donde dice algo como \"Escribe un mensaje\".\n4. Escribe como le hablarías a una persona y envía.\n\n## Tu primer mensaje\n\nCopia y pega esto:\n\n```\nHola. Soy nuevo usando inteligencia artificial. Explícame en 5 líneas, con palabras muy sencillas, en qué me puedes ayudar.\n```\n\nDespués responde con otra pregunta. Es una conversación: puedes pedirle que sea más corta, que dé un ejemplo o que lo explique de nuevo.\n\n## Práctica\n\nPídele: `Explícalo como si tuviera 10 años`.",
+       "resources": []
+      },
+      {
+       "title": "Cómo pedir para que te responda mejor",
+       "body": "La IA responde según lo que le cuentas. Si pides poco, adivina.\n\n## La fórmula: quién, qué, para qué y cómo\n\n1. **Quién eres:** \"Vendo postres desde mi casa\".\n2. **Qué necesitas:** \"Un mensaje para mis clientes\".\n3. **Para qué:** \"Para avisar que ahora hago entregas\".\n4. **Cómo lo quieres:** \"Corto, amable y con un emoji\".\n\n## Compara\n\nPedido pobre:\n\n```\nHazme un mensaje de ventas.\n```\n\nPedido claro:\n\n```\nVendo postres desde mi casa. Escribe un mensaje de WhatsApp para avisar a mis clientes que ahora hago entregas los sábados. Corto, amable y con un emoji.\n```\n\nSi no te gusta, no empieces de cero: di qué cambiar. \"Más corto\", \"menos formal\", \"dame 3 opciones\".\n\n## Práctica\n\nEscribe tu propio pedido con la fórmula, usando la necesidad que anotaste en la primera lección.",
+       "resources": []
+      },
+      {
+       "title": "10 cosas que puedes probar hoy",
+       "body": "Copia, pega y cambia lo que está entre corchetes.\n\n1. `Explícame [tema] con un ejemplo de la vida diaria.`\n2. `Corrige la ortografía de este texto: [tu texto]`\n3. `Escribe un correo amable para pedir [lo que necesitas].`\n4. `Dame 5 ideas de cena con [ingredientes que tienes].`\n5. `Resume esto en 3 puntos: [texto]`\n6. `Traduce al inglés: [frase]`\n7. `Hazme un plan de estudio de 7 días para aprender [tema].`\n8. `Ayúdame a prepararme para una entrevista de [cargo]. Hazme una pregunta a la vez.`\n9. `Dame ideas de regalo para [persona] con un presupuesto de [valor].`\n10. `Revisa este mensaje y dime si suena grosero: [mensaje]`\n\n## Práctica\n\nPrueba tres y quédate con la que más tiempo te ahorre.",
+       "resources": []
+      }
+     ]
+    },
+    {
+     "title": "Úsala con cuidado y sigue aprendiendo",
+     "lessons": [
+      {
+       "title": "Privacidad: lo que nunca debes escribir",
+       "body": "Trata el chat como un lugar donde no pondrías tus secretos.\n\n## No escribas ni subas\n\n- Contraseñas o códigos que te llegan al celular.\n- Números de tarjeta o de cuenta bancaria.\n- Tu documento de identidad.\n- Historias médicas con nombres.\n- Información privada de tu trabajo o de otras personas sin permiso.\n\n## Haz esto\n\n- Cambia los datos reales por inventados: \"Cliente A\".\n- Revisa en la configuración si tus conversaciones se usan para mejorar el servicio y elige lo que prefieras.\n- Desconfía de audios, videos o mensajes urgentes que piden dinero: hoy se pueden falsificar con IA. Llama a la persona.\n\n## Práctica\n\nAcuerda con tu familia una palabra secreta para confirmar que una llamada o un audio es real.",
+       "resources": []
+      },
+      {
+       "title": "No te creas todo: cómo verificar",
+       "body": "La IA puede **alucinar**: inventar un dato con mucha seguridad.\n\n## Antes de usar una respuesta importante\n\n1. Pregunta: `¿De dónde sale este dato? ¿Qué tan seguro estás?`\n2. Búscalo en una fuente confiable: la página oficial o un medio serio.\n3. Si es de salud, dinero o leyes, consulta a un profesional.\n4. Revisa números, fechas, nombres y citas.\n\n## Práctica\n\nPregúntale algo de lo que sepas mucho (tu barrio, tu oficio) y revisa en qué acierta y en qué falla.",
+       "resources": []
+      },
+      {
+       "title": "Glosario y siguientes pasos",
+       "body": "## Glosario rápido\n\n| Término | En una frase |\n|---|---|\n| IA | Programas que hacen tareas que parecían solo de personas |\n| IA generativa | IA que crea texto, imágenes, audio o video |\n| Modelo | El motor entrenado que produce las respuestas |\n| LLM | Modelo especializado en lenguaje |\n| Chatbot | Programa con el que conversas |\n| Prompt | Lo que le pides a la IA |\n| Contexto | Lo que tiene en cuenta para responderte |\n| Token | Pedacito de texto que procesa |\n| Entrenamiento | Cuando aprende de muchos ejemplos |\n| Alucinación | Un dato inventado que suena real |\n| Sesgo | Cuando repite prejuicios que había en sus ejemplos |\n| Multimodal | Entiende texto, imágenes, audio o video |\n| Agente | IA que hace varios pasos de una tarea por ti, con permisos que tú le das |\n| Automatización | Hacer que una tarea repetitiva se haga sola |\n| API | La puerta para que un programa hable con otro |\n\n## Sigue aprendiendo\n\n- Claude básico: https://comunidad.andresgomez.store/cursos/claude-basico\n- ChatGPT básico: https://comunidad.andresgomez.store/cursos/chatgpt-basico\n\n## Práctica\n\nCuenta en la comunidad qué fue lo primero que lograste con la IA.\n\n> Las herramientas de IA cambian con frecuencia. Si algo no aparece igual en tu pantalla, busca la función con un nombre parecido en su menú o ayuda.",
+       "resources": []
+      }
+     ]
+    }
+   ]
   }
  ]
 }
