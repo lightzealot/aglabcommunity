@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { LockIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
+import { PaidTag } from "@/components/paid-lock";
 import { getCoursePreview } from "@/lib/courses";
 import { getViewer } from "@/lib/resources";
 import { abs, orgRef, siteUrl } from "@/lib/site";
@@ -79,6 +80,7 @@ export default async function CursoPreviewPage({ params }: Props) {
         <img src={course.coverUrl} alt={course.title} className="mt-4 aspect-[16/9] w-full rounded-lg border border-hairline object-cover" />
       )}
 
+      {course.isPaid && <PaidTag className="mt-6" />}
       <p className="label mt-6">{course.isPaid ? "Curso" : "Curso gratis"} · {outline.length} {outline.length === 1 ? "módulo" : "módulos"} · {total} lecciones</p>
       <h1 className="display mt-1 text-5xl sm:text-6xl">
         {course.title}

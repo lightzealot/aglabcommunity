@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LockIcon } from "@/components/icons";
+import { PaidOverlay, PaidTag } from "@/components/paid-lock";
 import { EmptyState } from "@/components/mobi";
 import { listCourses } from "@/lib/courses";
 import { requireMember } from "@/lib/session";
@@ -33,13 +33,14 @@ export default async function ClassroomPage() {
                       <span className="display text-6xl text-accent">{c.title.slice(0, 1)}</span>
                     </div>
                   )}
-                  {c.isPaid && (user.role === "admin" || !c.hasAccess) && (
-                    <span className="absolute top-2 right-2 flex items-center gap-1 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">
-                      <LockIcon size={13} /> De pago
-                    </span>
-                  )}
+                  {c.isPaid &&
+                    (user.role === "admin" || !c.hasAccess ? (
+                      <PaidOverlay />
+                    ) : (
+                      <PaidTag className="absolute top-2 right-2">Tienes acceso</PaidTag>
+                    ))}
                   {!c.published && (
-                    <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-ash">
+                    <span className="absolute top-2 left-2 z-10 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-ash">
                       Borrador
                     </span>
                   )}

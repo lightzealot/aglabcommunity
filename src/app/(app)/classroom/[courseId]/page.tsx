@@ -1,7 +1,9 @@
 import { eq } from "drizzle-orm";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LockIcon } from "@/components/icons";
 import { MobiNote } from "@/components/mobi";
+import { PaidTag } from "@/components/paid-lock";
 import { db, schema } from "@/db";
 import { courseOutline, hasCourseAccess, UUID_RE } from "@/lib/courses";
 import { requireMember } from "@/lib/session";
@@ -49,7 +51,7 @@ export default async function CoursePage({
           {course.title}
           <span className="text-accent">.</span>
         </h1>
-        {course.isPaid && <span className="label">{access ? "De pago · activo" : "🔒 De pago"}</span>}
+        {course.isPaid && <PaidTag>{access ? "De pago · activo" : "De pago"}</PaidTag>}
         {!course.published && <span className="label !text-ash">Borrador</span>}
       </div>
       <p className="mt-3 max-w-2xl text-ash whitespace-pre-line">{course.description}</p>
@@ -61,13 +63,18 @@ export default async function CoursePage({
       )}
 
       {!access ? (
-        <div className="card mt-6 p-6">
-          <p className="font-semibold">Este curso es de pago.</p>
-          <p className="mt-1 text-sm text-ash">
-            Escríbenos a{" "}
-            <a className="text-accent underline" href="mailto:hello@andresgomez.store">hello@andresgomez.store</a>{" "}
-            y te damos acceso en cuanto confirmemos tu pago.
-          </p>
+        <div className="card mt-6 flex flex-col items-center gap-4 !border-2 !border-[#f2b824] p-6 text-center sm:flex-row sm:text-left">
+          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#f2b824] text-[#2b1d00] shadow-lg">
+            <LockIcon size={42} />
+          </span>
+          <div>
+            <p className="text-xl font-bold">Este curso es de pago.</p>
+            <p className="mt-1 text-sm text-ash">
+              Las lecciones están cerradas. Escríbenos a{" "}
+              <a className="text-accent underline" href="mailto:hello@andresgomez.store">hello@andresgomez.store</a>{" "}
+              y te damos acceso en cuanto confirmemos tu pago.
+            </p>
+          </div>
         </div>
       ) : (
         <>
@@ -106,7 +113,7 @@ export default async function CoursePage({
                     </Link>
                   ) : (
                     <span className="flex items-center gap-3 px-4 py-3 text-sm text-hollow">
-                      <span>🔒</span>
+                      <LockIcon size={20} className="shrink-0 text-[#d99a06]" />
                       {l.title}
                     </span>
                   )}
