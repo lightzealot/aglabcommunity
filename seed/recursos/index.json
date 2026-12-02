@@ -736,5 +736,16 @@
       "amazon-ergo-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "ecc-claude-code-equipo",
+    "title": "¿Tu Claude Code trabaja solo? Instala ECC: 72 agentes, 328 skills y 99 comandos",
+    "summary": "El setup gratis y de código abierto para Claude Code con más estrellas en GitHub que el propio Claude Code: qué es y cómo instalarlo paso a paso, con datos revisados el 2 de diciembre de 2026. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 66,
+    "cover": "/recursos/covers/ecc-claude-code-equipo.webp",
+    "files": [
+      "ecc-claude-code-equipo-guia.pdf"
+    ],
+    "extra": true
   }
 ]
