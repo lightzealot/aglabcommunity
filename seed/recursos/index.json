@@ -747,5 +747,16 @@
       "ecc-claude-code-equipo-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "selfie-chatgpt",
+    "title": "¿Nunca le has visto la cara a ChatGPT? El prompt para que se tome una selfie",
+    "summary": "El prompt exacto para que ChatGPT se tome una foto a sí mismo, cómo usarlo en 3 pasos, variaciones y lo que me salió (5 de 5: un gato). Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 67,
+    "cover": "/recursos/covers/selfie-chatgpt.webp",
+    "files": [
+      "selfie-chatgpt-guia.pdf"
+    ],
+    "extra": true
   }
 ]
