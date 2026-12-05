@@ -758,5 +758,16 @@
       "selfie-chatgpt-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "chatgpt-dots",
+    "title": "ChatGPT sacó Dots: cómo crear tu primer Dot (ya en el plan Plus de 20 dólares)",
+    "summary": "Qué es un Dot, quién lo tiene, cómo crearlo en 4 pasos, cómo ponerle límites y 5 objetivos para copiar. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 68,
+    "cover": "/recursos/covers/chatgpt-dots.webp",
+    "files": [
+      "chatgpt-dots-guia.pdf"
+    ],
+    "extra": true
   }
 ]
