@@ -769,5 +769,16 @@
       "chatgpt-dots-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "checklist-poscuantico",
+    "title": "Checklist poscuántico: blinda tu banco, tus mensajes y tus contraseñas",
+    "summary": "Qué pidió la NSA el 2 de diciembre de 2026, qué está en riesgo de verdad y un checklist de 8 pasos para proteger hoy tu banco, tus mensajes y tus contraseñas. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 69,
+    "cover": "/recursos/covers/checklist-poscuantico.webp",
+    "files": [
+      "checklist-poscuantico-guia.pdf"
+    ],
+    "extra": true
   }
 ]
