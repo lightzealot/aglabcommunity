@@ -780,5 +780,16 @@
       "checklist-poscuantico-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "off-grid-ia-sin-internet",
+    "title": "IA sin censura en tu móvil y sin internet: Off Grid paso a paso",
+    "summary": "Instala Off Grid (código abierto y gratis) y corre modelos de IA dentro de tu móvil: chat, imágenes, PDF y cámara en modo avión, sin cuenta y sin API key. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 70,
+    "cover": "/recursos/covers/off-grid-ia-sin-internet.webp",
+    "files": [
+      "off-grid-ia-sin-internet-guia.pdf"
+    ],
+    "extra": true
   }
 ]
