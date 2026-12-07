@@ -791,5 +791,17 @@
       "off-grid-ia-sin-internet-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "personaje-vacio-chatgpt",
+    "title": "ChatGPT sabe cómo eres y nunca lo has visto: el personaje vacío que se transforma en ti",
+    "summary": "La imagen del personaje vacío, el prompt exacto para que ChatGPT lo convierta en ti usando solo tus conversaciones (sin fotos), cómo usarlo en 3 pasos, trucos si sale flojo y lo que me salió. Guía completa para leer aquí; el PDF y la imagen se descargan con tu cuenta gratis.",
+    "position": 71,
+    "cover": "/recursos/covers/personaje-vacio-chatgpt.webp",
+    "files": [
+      "personaje-vacio-chatgpt-guia.pdf",
+      "personaje-vacio.png"
+    ],
+    "extra": true
   }
 ]
