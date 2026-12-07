@@ -803,5 +803,16 @@
       "personaje-vacio.png"
     ],
     "extra": true
+  },
+  {
+    "slug": "enjambre-neon-claude-code",
+    "title": "Un enjambre de Gemini 4 Neon dentro de Claude Code, con Opus 5.5 de jefe",
+    "summary": "Cómo Claude Opus 5.5 reparte tu tarea entre agentes Gemini 4 Neon que corren en paralelo con la Antigravity CLI de Google: qué necesitas, el prompt swarm-neon listo para pegar, los 3 pasos, los precios oficiales y sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 72,
+    "cover": "/recursos/covers/enjambre-neon-claude-code.webp",
+    "files": [
+      "enjambre-neon-guia.pdf"
+    ],
+    "extra": true
   }
 ]

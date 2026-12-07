@@ -162,5 +162,13 @@
       "CAR PLAY",
       "CARPLAY"
     ]
+  },
+  "enjambre-neon-claude-code": {
+    "palabras": [
+      "NEON",
+      "ENJAMBRE",
+      "SWARM"
+    ],
+    "gancho": "Tu plan de Claude se acaba a media tarea porque Opus lo hace todo solo: hay otra forma, un enjambre de Gemini 4 Neon dentro de Claude Code."
   }
 }
