@@ -1,0 +1,166 @@
+{
+  "11-certificados-gratis": {
+    "palabras": [
+      "GRATIS"
+    ]
+  },
+  "6-repos-que-puedes-vender": {
+    "palabras": [
+      "NEGOCIO",
+      "NEGOCIOS"
+    ]
+  },
+  "amazon-ergo": {
+    "palabras": [
+      "ERGO"
+    ]
+  },
+  "blinda-tu-servidor": {
+    "palabras": [
+      "SERVIDOR",
+      "SERVIDORES"
+    ]
+  },
+  "borra-tus-datos-de-internet": {
+    "palabras": [
+      "BORRAR",
+      "BORRA"
+    ]
+  },
+  "celular-viejo-phonebox": {
+    "palabras": [
+      "CELULAR",
+      "CEL"
+    ]
+  },
+  "chatgpt-dots": {
+    "palabras": [
+      "DOTS",
+      "DOT"
+    ],
+    "gancho": "ChatGPT sacó Dots: un empleado de IA que trabaja mientras duermes, ahora en el plan de 20 dólares."
+  },
+  "checklist-poscuantico": {
+    "palabras": [
+      "CANDADO",
+      "CANDADOS"
+    ],
+    "gancho": "La NSA lanzó una alerta y 8 gigantes tecnológicas firmaron juntas: tu cifrado tiene fecha de caducidad."
+  },
+  "claude-como-tu-agente": {
+    "palabras": [
+      "AGENTE",
+      "AGENTES"
+    ]
+  },
+  "claude-solidcraft-cad": {
+    "palabras": [
+      "CAD"
+    ]
+  },
+  "ecc-claude-code-equipo": {
+    "palabras": [
+      "EQUIPO",
+      "EQUIPOS"
+    ]
+  },
+  "equipo-marketing-36-agentes": {
+    "palabras": [
+      "EQUIPO",
+      "EQUIPOS"
+    ]
+  },
+  "estudiar-con-ia-gemini-notebook": {
+    "palabras": [
+      "EXAMEN",
+      "EXAMENES"
+    ]
+  },
+  "find-skills-claude-code": {
+    "palabras": [
+      "FIND-SKILLS",
+      "SKILL",
+      "SKILLS"
+    ]
+  },
+  "github-trucos-url": {
+    "palabras": [
+      "REPO",
+      "REPOS"
+    ]
+  },
+  "human-writing-prompt": {
+    "palabras": [
+      "PROMPT",
+      "PROMPTS",
+      "PROMT"
+    ]
+  },
+  "landing-premium-20-senales": {
+    "palabras": [
+      "PREMIUM"
+    ]
+  },
+  "llm-council-claude": {
+    "palabras": [
+      "LLM COUNCIL",
+      "CONSEJO"
+    ]
+  },
+  "off-grid-ia-sin-internet": {
+    "palabras": [
+      "IA"
+    ],
+    "gancho": "Pagas una IA que te censura y no funciona sin wifi 📵"
+  },
+  "personaje-vacio-chatgpt": {
+    "palabras": [
+      "PERSONAJE",
+      "PERSONAJES"
+    ],
+    "gancho": "Le has contado tu vida a ChatGPT y nunca has visto cómo te imagina."
+  },
+  "que-es-una-api-explicado-facil": {
+    "palabras": [
+      "API",
+      "APIS"
+    ]
+  },
+  "raea-render-gpu": {
+    "palabras": [
+      "RAEA"
+    ]
+  },
+  "selfie-chatgpt": {
+    "palabras": [
+      "SELFIE",
+      "SELFI",
+      "SELFIES"
+    ]
+  },
+  "sonido-claude-earshot": {
+    "palabras": [
+      "SONIDO",
+      "SONIDOS"
+    ]
+  },
+  "voces-con-ia-que-suenan-reales": {
+    "palabras": [
+      "VOZ",
+      "VOCES",
+      "VOS"
+    ]
+  },
+  "wifi-lento-claude": {
+    "palabras": [
+      "WIFI"
+    ]
+  },
+  "youdash-youtube-carplay": {
+    "palabras": [
+      "YOUDASH",
+      "CAR PLAY",
+      "CARPLAY"
+    ]
+  }
+}

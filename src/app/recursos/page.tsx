@@ -9,8 +9,9 @@ import { viewCounts } from "@/lib/resource-views";
 import { getViewer, listPublishedResources } from "@/lib/resources";
 import { getResourceTr, LANGS, langOf, langQuery, UI } from "@/lib/resource-i18n";
 import { abs, orgRef, siteUrl } from "@/lib/site";
+import { getResourceVideo, matches } from "@/lib/resource-video";
 
-type Props = { searchParams: Promise<{ lang?: string; nivel?: string; p?: string }> };
+type Props = { searchParams: Promise<{ lang?: string; nivel?: string; p?: string; q?: string }> };
 
 /** Recursos por página de la lista. */
 const PAGE_SIZE = 12;
@@ -43,17 +44,28 @@ export default async function RecursosPage({ searchParams }: Props) {
   const viewer = await getViewer();
   const views = await viewCounts();
   const all = await listPublishedResources();
-  const filtered = all.filter((r) => !nivel || r.level === nivel);
+  const query = (sp.q ?? "").slice(0, 80).trim();
+  // El buscador mira el título y el resumen en los tres idiomas, la palabra del CTA y el gancho del reel.
+  const filtered = all.filter((r) => {
+    if (nivel && r.level !== nivel) return false;
+    if (!query) return true;
+    const v = getResourceVideo(r.slug);
+    const tr = [getResourceTr(r.slug, "en"), getResourceTr(r.slug, "pt")].map((x) => (x ? `${x.title} ${x.summary}` : ""));
+    return matches([r.title, r.summary, r.slug.replace(/-/g, " "), ...tr, ...(v?.palabras ?? []), v?.gancho ?? ""].join(" "), query);
+  });
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(pages, Math.max(1, Math.trunc(Number(sp.p)) || 1));
   const resources = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((r) => {
     const tr = getResourceTr(r.slug, lang);
-    return tr ? { ...r, title: tr.title, summary: tr.summary || r.summary } : r;
+    const video = getResourceVideo(r.slug);
+    return { ...(tr ? { ...r, title: tr.title, summary: tr.summary || r.summary } : r), video };
   });
   const pageHref = (n: number) => {
-    const qs = [lang !== "es" ? `lang=${lang}` : "", nivel ? `nivel=${nivel}` : "", n > 1 ? `p=${n}` : ""].filter(Boolean).join("&");
+    const qs = [lang !== "es" ? `lang=${lang}` : "", nivel ? `nivel=${nivel}` : "", query ? `q=${encodeURIComponent(query)}` : "", n > 1 ? `p=${n}` : ""].filter(Boolean).join("&");
     return `/recursos${qs ? `?${qs}` : ""}#lista`;
   };
+
+  const dateFmt = new Intl.DateTimeFormat({ es: "es-CO", en: "en-US", pt: "pt-BR" }[lang], { day: "numeric", month: "short", year: "numeric", timeZone: "America/Bogota" });
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -106,10 +118,54 @@ export default async function RecursosPage({ searchParams }: Props) {
         </div>
       )}
 
+      <form action="/recursos" method="get" role="search" className="mx-auto mb-6 max-w-2xl">
+        {lang !== "es" && <input type="hidden" name="lang" value={lang} />}
+        {nivel && <input type="hidden" name="nivel" value={nivel} />}
+        <label htmlFor="buscar" className="sr-only">
+          {pick({ es: "Buscar un recurso", en: "Search a resource", pt: "Buscar um recurso" })}
+        </label>
+        <div className="flex items-center gap-2 rounded-full border-2 border-hairline bg-paper p-1.5 pl-5 shadow-sm focus-within:border-accent">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-ash" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="buscar"
+            name="q"
+            type="search"
+            defaultValue={query}
+            maxLength={80}
+            autoComplete="off"
+            placeholder={pick({
+              es: "Palabra del video",
+              en: "Word from the video",
+              pt: "Palavra do vídeo",
+            })}
+            className="min-w-0 flex-1 bg-transparent py-2.5 text-base outline-none placeholder:text-hollow"
+          />
+          <button type="submit" className="btn btn-primary !py-2.5">
+            {pick({ es: "Buscar", en: "Search", pt: "Buscar" })}
+          </button>
+        </div>
+        {query && (
+          <p className="mt-3 text-center text-sm text-ash">
+            {pick({
+              es: `${filtered.length} ${filtered.length === 1 ? "resultado" : "resultados"} para «${query}»`,
+              en: `${filtered.length} ${filtered.length === 1 ? "result" : "results"} for “${query}”`,
+              pt: `${filtered.length} ${filtered.length === 1 ? "resultado" : "resultados"} para «${query}»`,
+            })}
+            {" · "}
+            <Link href={`/recursos${q}`} className="font-semibold text-accent hover:underline">
+              {pick({ es: "Ver todos", en: "See all", pt: "Ver todos" })}
+            </Link>
+          </p>
+        )}
+      </form>
+
       <div className="mb-5 flex flex-wrap items-center gap-2 text-sm">
         <span className="label !text-ash">{pick({ es: "Nivel", en: "Level", pt: "Nível" })}</span>
         {[null, ...LEVELS].map((l) => {
-          const href = `/recursos${[lang !== "es" ? `lang=${lang}` : "", l ? `nivel=${l}` : ""].filter(Boolean).map((x, i) => (i ? "&" : "?") + x).join("")}`;
+          const href = `/recursos${[lang !== "es" ? `lang=${lang}` : "", l ? `nivel=${l}` : "", query ? `q=${encodeURIComponent(query)}` : ""].filter(Boolean).map((x, i) => (i ? "&" : "?") + x).join("")}`;
           return (
             <Link
               key={l ?? "all"}
@@ -127,7 +183,9 @@ export default async function RecursosPage({ searchParams }: Props) {
       </div>
 
       {resources.length === 0 ? (
-        <p className="card p-10 text-center text-sm text-ash">{pick({ es: "Pronto publicaremos los primeros recursos.", en: "The first resources are coming soon.", pt: "Em breve publicaremos os primeiros recursos." })}</p>
+        <p className="card p-10 text-center text-sm text-ash">{query
+            ? pick({ es: "No encontré ese recurso. Prueba con otra palabra o mira todos.", en: "No resource found. Try another word or see them all.", pt: "Não encontrei esse recurso. Tente outra palavra ou veja todos." })
+            : pick({ es: "Pronto publicaremos los primeros recursos.", en: "The first resources are coming soon.", pt: "Em breve publicaremos os primeiros recursos." })}</p>
       ) : (
         <div id="lista" className="grid scroll-mt-32 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {resources.map((r) => (
@@ -147,7 +205,18 @@ export default async function RecursosPage({ searchParams }: Props) {
                 )}
               </div>
               <div className="flex flex-1 flex-col p-4">
-                <LevelBadge level={r.level} lang={lang} className="mb-2 self-start" />
+                <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                  <LevelBadge level={r.level} lang={lang} />
+                  {r.video?.palabras[0] && (
+                    <span className="rounded-full bg-accent-soft px-2.5 py-0.5 font-bold tracking-wide text-accent">{r.video.palabras[0]}</span>
+                  )}
+                  <time dateTime={r.createdAt.toISOString()} className="ml-auto text-hollow">
+                    {dateFmt.format(r.createdAt)}
+                  </time>
+                </div>
+                {r.video?.gancho && lang === "es" && (
+                  <p className="mb-1 line-clamp-2 text-sm text-ink/80 italic">«{r.video.gancho}»</p>
+                )}
                 <h2 className="text-lg leading-snug font-bold group-hover:text-accent">{r.title}</h2>
                 <p className="mt-1 line-clamp-3 text-sm text-ash">{r.summary}</p>
                 <div className="mt-auto flex items-center justify-between pt-3 text-xs">
