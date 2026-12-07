@@ -10,6 +10,7 @@ import {
 } from "@/app/(app)/chat/actions";
 import { Avatar } from "@/components/avatar";
 import { EmptyState } from "@/components/mobi";
+import { MentionList, MentionText, useMentions, useResourceIndex, type ResourceRef } from "@/components/resource-mentions";
 import { CHANNELS, channelOf, type CommunityMsg, type OnlinePerson, type RoomData } from "@/lib/chat-channels";
 
 const hour = (iso: string) => new Date(iso).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
@@ -18,14 +19,14 @@ const EMOJIS = ["👍", "❤️", "😂", "🔥", "🎉", "👏", "🙌", "🤔"
 const groups = [...new Set(CHANNELS.map((c) => c.group))];
 
 /** Convierte los enlaces del texto en enlaces clicables. */
-const rich = (text: string, mine: boolean) =>
+const rich = (text: string, mine: boolean, index: ResourceRef[]) =>
   text.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
     i % 2 ? (
       <a key={i} href={part} target="_blank" rel="noopener noreferrer nofollow" className={`break-all underline ${mine ? "" : "text-accent"}`}>
         {part}
       </a>
     ) : (
-      <Fragment key={i}>{part}</Fragment>
+      <MentionText key={i} text={part} index={index} mine={mine} />
     ),
   );
 
@@ -88,6 +89,9 @@ export function CommunityRoom({
   const [showPeople, setShowPeople] = useState(false);
   const [showEmojis, setShowEmojis] = useState(false);
   const [away, setAway] = useState(false);
+  const resourceIndex = useResourceIndex();
+  const field = useRef<HTMLTextAreaElement>(null);
+  const mentions = useMentions(text, setText, field, resourceIndex);
   const box = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const stick = useRef(true);
@@ -380,7 +384,7 @@ export function CommunityRoom({
                         <img src={m.imageUrl} alt="Imagen compartida" loading="lazy" className="mt-1 max-h-72 max-w-full rounded-lg border border-hairline" />
                       </a>
                     )}
-                    {m.body && <p className="text-[0.9375rem] break-words whitespace-pre-line">{rich(m.body, false)}</p>}
+                    {m.body && <p className="text-[0.9375rem] break-words whitespace-pre-line">{rich(m.body, false, resourceIndex)}</p>}
                   </div>
                   {(isAdmin || m.authorId === meId) && (
                     <div className="flex shrink-0 items-start gap-2 text-xs text-hollow opacity-60 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
@@ -436,7 +440,7 @@ export function CommunityRoom({
                 e.preventDefault();
                 void send();
               }}
-              className="flex items-end gap-1 rounded-xl bg-veil p-1.5"
+              className="relative flex items-end gap-1 rounded-xl bg-veil p-1.5"
             >
               <input ref={fileInput} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
               <button type="button" onClick={() => fileInput.current?.click()} aria-label="Adjuntar imagen" className="rounded-lg p-2 text-ash hover:text-ink">
@@ -447,15 +451,22 @@ export function CommunityRoom({
               <button type="button" onClick={() => setShowEmojis((v) => !v)} aria-label="Emojis" aria-expanded={showEmojis} className="rounded-lg p-1.5 text-lg">
                 😊
               </button>
+              <MentionList m={mentions} />
               <textarea
+                ref={field}
                 value={text}
-                onChange={(e) => setText(e.target.value)}
+                onChange={(e) => {
+                  setText(e.target.value);
+                  mentions.track(e.currentTarget);
+                }}
+                onSelect={(e) => mentions.track(e.currentTarget)}
                 rows={1}
                 maxLength={1000}
-                placeholder={channel.placeholder ?? `Escribe en ${channel.name}…`}
+                placeholder={channel.placeholder ?? `Escribe en ${channel.name}… (# para citar un recurso)`}
                 aria-label="Mensaje"
                 className="max-h-32 min-h-9 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-[0.9375rem] outline-none"
                 onKeyDown={(e) => {
+                  if (mentions.onKeyDown(e)) return;
                   if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                     e.preventDefault();
                     void send();

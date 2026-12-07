@@ -10,19 +10,24 @@ import { getViewer, listPublishedResources } from "@/lib/resources";
 import { getResourceTr, LANGS, langOf, langQuery, UI } from "@/lib/resource-i18n";
 import { abs, orgRef, siteUrl } from "@/lib/site";
 
-type Props = { searchParams: Promise<{ lang?: string; nivel?: string }> };
+type Props = { searchParams: Promise<{ lang?: string; nivel?: string; p?: string }> };
+
+/** Recursos por página de la lista. */
+const PAGE_SIZE = 12;
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
-  const lang = langOf((await searchParams).lang);
+  const sp = await searchParams;
+  const lang = langOf(sp.lang);
+  const page = Math.max(1, Math.trunc(Number(sp.p)) || 1);
   return {
-    title: { es: "Recursos gratuitos", en: "Free AI resources", pt: "Recursos gratuitos de IA" }[lang],
+    title: { es: "Recursos gratuitos", en: "Free AI resources", pt: "Recursos gratuitos de IA" }[lang] + (page > 1 ? ` · ${page}` : ""),
     description: {
       es: "Guías, prompts y plantillas gratis para usar la inteligencia artificial y crear contenido, fotos y marca.",
       en: "Free guides, prompts and templates to use artificial intelligence to create content, photos and brand.",
       pt: "Guias, prompts e modelos grátis para usar inteligência artificial e criar conteúdo, fotos e marca.",
     }[lang],
     alternates: {
-      canonical: `/recursos${langQuery(lang)}`,
+      canonical: `/recursos${page > 1 ? `?${new URLSearchParams({ ...(lang !== "es" ? { lang } : {}), p: String(page) })}` : langQuery(lang)}`,
       languages: { ...Object.fromEntries(LANGS.map((l) => [l, `/recursos${langQuery(l)}`])), "x-default": "/recursos" },
     },
   };
@@ -38,10 +43,17 @@ export default async function RecursosPage({ searchParams }: Props) {
   const viewer = await getViewer();
   const views = await viewCounts();
   const all = await listPublishedResources();
-  const resources = all.filter((r) => !nivel || r.level === nivel).map((r) => {
+  const filtered = all.filter((r) => !nivel || r.level === nivel);
+  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const page = Math.min(pages, Math.max(1, Math.trunc(Number(sp.p)) || 1));
+  const resources = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((r) => {
     const tr = getResourceTr(r.slug, lang);
     return tr ? { ...r, title: tr.title, summary: tr.summary || r.summary } : r;
   });
+  const pageHref = (n: number) => {
+    const qs = [lang !== "es" ? `lang=${lang}` : "", nivel ? `nivel=${nivel}` : "", n > 1 ? `p=${n}` : ""].filter(Boolean).join("&");
+    return `/recursos${qs ? `?${qs}` : ""}#lista`;
+  };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -55,7 +67,7 @@ export default async function RecursosPage({ searchParams }: Props) {
       "@type": "ItemList",
       itemListElement: resources.map((r, i) => ({
         "@type": "ListItem",
-        position: i + 1,
+        position: (page - 1) * PAGE_SIZE + i + 1,
         url: abs(`/recursos/${r.slug}${q}`),
         name: r.title,
       })),
@@ -117,7 +129,7 @@ export default async function RecursosPage({ searchParams }: Props) {
       {resources.length === 0 ? (
         <p className="card p-10 text-center text-sm text-ash">{pick({ es: "Pronto publicaremos los primeros recursos.", en: "The first resources are coming soon.", pt: "Em breve publicaremos os primeiros recursos." })}</p>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div id="lista" className="grid scroll-mt-32 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {resources.map((r) => (
             <Link
               key={r.id}
@@ -146,6 +158,33 @@ export default async function RecursosPage({ searchParams }: Props) {
             </Link>
           ))}
         </div>
+      )}
+
+      {pages > 1 && (
+        <nav aria-label={pick({ es: "Páginas de recursos", en: "Resource pages", pt: "Páginas de recursos" })} className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          {page > 1 && (
+            <Link href={pageHref(page - 1)} rel="prev" className="btn btn-ghost !py-2">
+              ← {pick({ es: "Anterior", en: "Previous", pt: "Anterior" })}
+            </Link>
+          )}
+          {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+            <Link
+              key={n}
+              href={pageHref(n)}
+              aria-current={n === page ? "page" : undefined}
+              className={`flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-sm font-semibold ${
+                n === page ? "border-accent bg-accent text-white" : "border-hairline text-ash hover:text-ink"
+              }`}
+            >
+              {n}
+            </Link>
+          ))}
+          {page < pages && (
+            <Link href={pageHref(page + 1)} rel="next" className="btn btn-primary !py-2">
+              {pick({ es: "Siguiente", en: "Next", pt: "Próxima" })} →
+            </Link>
+          )}
+        </nav>
       )}
     </>
   );

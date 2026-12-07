@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { markChannelRead, sendCommunityMessage } from "@/app/(app)/chat/actions";
 import { Avatar } from "@/components/avatar";
 import { Mobi } from "@/components/mobi";
+import { MentionList, MentionText, useMentions, useResourceIndex } from "@/components/resource-mentions";
 import { DEFAULT_CHANNEL, type RoomData } from "@/lib/chat-channels";
 
 const hour = (iso: string) => new Date(iso).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
@@ -26,6 +27,9 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const box = useRef<HTMLDivElement>(null);
+  const field = useRef<HTMLInputElement>(null);
+  const resourceIndex = useResourceIndex();
+  const mentions = useMentions(text, setText, field, resourceIndex);
 
   // El botón "Chat en vivo" de Mobi abre este panel en vez de cambiar de página.
   useEffect(() => {
@@ -160,7 +164,7 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={m.imageUrl} alt="Imagen compartida" className="my-1 max-h-40 rounded-lg" />
                 )}
-                {m.body}
+                <MentionText text={m.body} index={resourceIndex} mine={mine} />
                 <span className={`block text-right text-[10px] ${mine ? "text-white/70" : "text-hollow"}`}>{hour(m.at)}</span>
               </div>
             </div>
@@ -174,14 +178,23 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
           e.preventDefault();
           void send();
         }}
-        className="flex items-center gap-2 border-t border-hairline p-2"
+        className="relative flex items-center gap-2 border-t border-hairline p-2"
       >
+        <MentionList m={mentions} />
         <input
+          ref={field}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => {
+            setText(e.target.value);
+            mentions.track(e.currentTarget);
+          }}
+          onSelect={(e) => mentions.track(e.currentTarget)}
+          onKeyDown={(e) => {
+            mentions.onKeyDown(e);
+          }}
           maxLength={1000}
           autoFocus
-          placeholder="Escribe a la comunidad…"
+          placeholder="Escribe… (# para citar un recurso)"
           aria-label="Mensaje"
           className="input !rounded-full !py-2"
         />

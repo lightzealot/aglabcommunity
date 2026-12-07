@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db, schema } from "@/db";
 import { courseOutline, UUID_RE } from "@/lib/courses";
+import { courseProgress } from "@/lib/course-progress";
+import { timeAgo } from "@/lib/time";
 import { requireAdmin } from "@/lib/session";
 import {
   addLesson,
@@ -24,6 +26,8 @@ export default async function AdminCursoPage({ params }: { params: Promise<{ id:
   if (!course) notFound();
 
   const { outline } = await courseOutline(id, user.id);
+  const progress = await courseProgress(id);
+  const finishedCount = progress.members.filter((m) => m.finished).length;
 
   const granted = await db
     .select({ id: schema.user.id, name: schema.user.name, email: schema.user.email })
@@ -65,6 +69,50 @@ export default async function AdminCursoPage({ params }: { params: Promise<{ id:
         <CourseForm course={course} />
       </div>
 
+      <h2 className="display mt-10 mb-3 text-3xl">Avance de los miembros<span className="text-accent">.</span></h2>
+      <div className="card p-4">
+        <dl className="grid grid-cols-3 divide-x divide-hairline text-center">
+          <div>
+            <dd className="text-2xl font-semibold">{progress.members.length}</dd>
+            <dt className="text-xs text-hollow">Lo empezaron</dt>
+          </div>
+          <div>
+            <dd className="text-2xl font-semibold text-accent">{finishedCount}</dd>
+            <dt className="text-xs text-hollow">Lo terminaron</dt>
+          </div>
+          <div>
+            <dd className="text-2xl font-semibold">{progress.total}</dd>
+            <dt className="text-xs text-hollow">Lecciones</dt>
+          </div>
+        </dl>
+        <ul className="mt-4 divide-y divide-hairline">
+          {progress.members.map((m) => {
+            const pct = progress.total ? Math.round((m.done / progress.total) * 100) : 0;
+            return (
+              <li key={m.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 text-sm">
+                <span className="min-w-40 flex-1">
+                  <Link href={`/u/${m.id}`} className="font-semibold hover:text-accent">{m.name}</Link>
+                  <span className="block truncate text-xs text-hollow">{m.email}</span>
+                </span>
+                <span className="w-44 shrink-0">
+                  <span className="block h-2 overflow-hidden rounded-full bg-veil">
+                    <span className={`block h-full ${m.finished ? "bg-emerald-500" : "bg-accent"}`} style={{ width: `${pct}%` }} />
+                  </span>
+                  <span className="mt-1 block text-xs text-ash">
+                    {m.done}/{progress.total} lecciones · {pct}%
+                  </span>
+                </span>
+                <span className="w-36 shrink-0 text-right text-xs text-ash">
+                  {m.finished ? <span className="label !text-emerald-600">✓ Terminó</span> : "En curso"}
+                  <span className="block text-hollow">{timeAgo(m.last)}</span>
+                </span>
+              </li>
+            );
+          })}
+          {progress.members.length === 0 && <li className="py-3 text-sm text-ash">Nadie ha completado lecciones todavía.</li>}
+        </ul>
+      </div>
+
       <h2 className="display mt-10 mb-3 text-3xl">Contenido<span className="text-accent">.</span></h2>
       <div className="space-y-4">
         {outline.map((m) => (
@@ -86,7 +134,10 @@ export default async function AdminCursoPage({ params }: { params: Promise<{ id:
                 <li key={l.id}>
                   <Link href={`/admin/cursos/${course.id}/leccion/${l.id}`} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-veil">
                     <span className="label !text-hollow w-6">{l.position}</span>
-                    {l.title}
+                    <span className="flex-1">{l.title}</span>
+                    <span className="text-xs text-hollow" title="Miembros que la completaron">
+                      {progress.lessonCounts.get(l.id) ?? 0} ✓
+                    </span>
                   </Link>
                 </li>
               ))}
