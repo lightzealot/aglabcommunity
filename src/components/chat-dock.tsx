@@ -48,7 +48,7 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
-  // Con el chat abierto se esconde el botón de Mobi: Mobi pasa a la cabecera del chat.
+  // Con el chat abierto se esconde el botón de Mobi para que no tape los mensajes.
   useEffect(() => {
     document.querySelector("community-mascot")?.toggleAttribute("chat-open", open && !inChat);
   }, [open, inChat]);
@@ -127,14 +127,17 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
       className="feed-in fixed right-3 bottom-[calc(12px+env(safe-area-inset-bottom))] left-3 z-[1100] flex h-[min(34rem,calc(100dvh-100px))] flex-col overflow-hidden rounded-2xl border border-hairline bg-paper shadow-2xl sm:left-auto sm:w-[23rem] md:right-[18px] md:bottom-[18px]"
     >
       <header className="flex items-center gap-2 bg-accent px-4 py-3 text-white">
-        <span className="-my-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white">
-          <Mobi pose={sending ? "escribiendo" : "hola"} size={44} />
+        {/* Un grupo y no la mascota: aquí se habla con otros miembros, no con Mobi. */}
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-accent" aria-hidden>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 11a3.2 3.2 0 1 0 0-6.4A3.2 3.2 0 0 0 9 11zM3 19c.5-3 3-4.8 6-4.8s5.500 1.8 6 4.8M16 5.2a3.2 3.2 0 0 1 0 5.800M17.500 14.500c2 .5 3.300 2 3.600 4.500" />
+          </svg>
         </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <p className="truncate font-semibold">Chat con Mobi</p>
+          <p className="truncate font-semibold">Chat comunidad</p>
           <p className="flex items-center gap-1.5 text-xs text-white/80">
             <span className="h-2 w-2 rounded-full bg-[#4ade80]" aria-hidden />
-            <span className="truncate">General · {data ? `${data.online.length} en línea` : "cargando…"}</span>
+            <span className="truncate">{data ? `${data.online.length} en línea` : "Cargando…"}</span>
           </p>
         </div>
         <Link href="/chat" className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold hover:bg-white/25">
