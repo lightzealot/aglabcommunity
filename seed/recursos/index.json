@@ -836,5 +836,16 @@
       "locally-uncensored-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "herdr-equipo-de-agentes",
+    "title": "Herdr: tu primer equipo de agentes con Claude Code y Codex",
+    "summary": "Herdr es una app gratis y de código abierto que corre Claude Code, Codex o cualquier agente de terminal en tu propio computador. Cómo instalarla, ver qué agente te necesita, hacer que uno lance a otro para revisar su trabajo y dejarlos corriendo aunque cierres la ventana. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 75,
+    "cover": "/recursos/covers/herdr-equipo-de-agentes.webp",
+    "files": [
+      "herdr-equipo-guia.pdf"
+    ],
+    "extra": true
   }
 ]

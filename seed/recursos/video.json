@@ -186,5 +186,13 @@
       "UNCENSORED"
     ],
     "gancho": "¿Tu IA te dice «lo siento, no puedo ayudarte con eso» y encima te cobra cada mes? Locally Uncensored corre la IA en tu PC, gratis y sin internet."
+  },
+  "herdr-equipo-de-agentes": {
+    "palabras": [
+      "EQUIPO",
+      "HERDR",
+      "AGENTES"
+    ],
+    "gancho": "¿Tienes Claude Code en una terminal, Codex en otra, Cursor en otra… y no sabes cuál te está esperando? Herdr los pone a todos en un solo panel, gratis."
   }
 }
