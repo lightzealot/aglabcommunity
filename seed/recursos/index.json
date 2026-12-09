@@ -814,5 +814,16 @@
       "enjambre-neon-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "sculta-blender-ia",
+    "title": "Sculta: un Blender gratis de 1,7 MB para tu IA, listo en un minuto",
+    "summary": "Sculta (antes Forma) es un motor 3D gratis y de código abierto hecho para agentes de IA: ~1,7 MB contra los 953 MB de Blender y 77× más rápido. La línea de instalación para Claude Code, los 3 pasos, las cifras reales y sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 73,
+    "cover": "/recursos/covers/sculta-blender-ia.webp",
+    "files": [
+      "sculta-guia.pdf"
+    ],
+    "extra": true
   }
 ]

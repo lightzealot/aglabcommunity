@@ -170,5 +170,13 @@
       "SWARM"
     ],
     "gancho": "Tu plan de Claude se acaba a media tarea porque Opus lo hace todo solo: hay otra forma, un enjambre de Gemini 4 Neon dentro de Claude Code."
+  },
+  "sculta-blender-ia": {
+    "palabras": [
+      "BLENDER",
+      "SCULTA",
+      "FORMA"
+    ],
+    "gancho": "Alguien acaba de reemplazar Blender con un archivo de 1,7 megas: Sculta, un Blender gratis hecho para agentes de IA."
   }
 }
