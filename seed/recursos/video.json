@@ -178,5 +178,13 @@
       "FORMA"
     ],
     "gancho": "Alguien acaba de reemplazar Blender con un archivo de 1,7 megas: Sculta, un Blender gratis hecho para agentes de IA."
+  },
+  "locally-uncensored-ia-local": {
+    "palabras": [
+      "LOCAL",
+      "LOCALLY",
+      "UNCENSORED"
+    ],
+    "gancho": "¿Tu IA te dice «lo siento, no puedo ayudarte con eso» y encima te cobra cada mes? Locally Uncensored corre la IA en tu PC, gratis y sin internet."
   }
 }

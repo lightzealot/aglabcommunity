@@ -825,5 +825,16 @@
       "sculta-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "locally-uncensored-ia-local",
+    "title": "Locally Uncensored: tu estudio de IA en tu PC, sin censura y sin internet",
+    "summary": "Locally Uncensored es una app gratis y de código abierto para usar IA en tu ordenador: chat, imágenes, video, edición de fotos y un agente de código, sin Docker ni terminal. Cómo instalarla, elegir un modelo que aguante tu PC, aprovechar Ollama o LM Studio y usarla sin conexión, con sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 74,
+    "cover": "/recursos/covers/locally-uncensored-ia-local.webp",
+    "files": [
+      "locally-uncensored-guia.pdf"
+    ],
+    "extra": true
   }
 ]
