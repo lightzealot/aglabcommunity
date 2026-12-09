@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { markChannelRead, sendCommunityMessage } from "@/app/(app)/chat/actions";
 import { Avatar } from "@/components/avatar";
+import { jumpTo, onReplyContext, Quote, ReplyBar } from "@/components/chat-reply";
 import { Mobi } from "@/components/mobi";
 import { MentionList, MentionText, useMentions, useResourceIndex } from "@/components/resource-mentions";
-import { DEFAULT_CHANNEL, type RoomData } from "@/lib/chat-channels";
+import { DEFAULT_CHANNEL, type CommunityMsg, type RoomData } from "@/lib/chat-channels";
 
 const hour = (iso: string) => new Date(iso).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
 
@@ -30,6 +31,11 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
   const field = useRef<HTMLInputElement>(null);
   const resourceIndex = useResourceIndex();
   const mentions = useMentions(text, setText, field, resourceIndex);
+  const [replyTo, setReplyTo] = useState<CommunityMsg | null>(null);
+  const reply = (m: CommunityMsg) => {
+    setReplyTo(m);
+    field.current?.focus();
+  };
 
   // El botón "Chat en vivo" de Mobi abre este panel en vez de cambiar de página.
   useEffect(() => {
@@ -96,11 +102,13 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
     const fd = new FormData();
     fd.set("channel", DEFAULT_CHANNEL);
     fd.set("body", body);
+    if (replyTo) fd.set("replyTo", replyTo.id);
     try {
       const res = await sendCommunityMessage(fd);
       if (res.error) setError(res.error);
       else {
         setText("");
+        setReplyTo(null);
         await load();
       }
     } catch {
@@ -147,7 +155,12 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
         {data?.messages.map((m) => {
           const mine = m.authorId === meId;
           return (
-            <div key={m.id} className={`flex items-end gap-2 ${mine ? "justify-end" : ""}`}>
+            <div
+              key={m.id}
+              id={`dock-${m.id}`}
+              onContextMenu={(e) => onReplyContext(e, () => reply(m))}
+              className={`flex items-end gap-2 rounded-lg ${mine ? "flex-row-reverse" : ""}`}
+            >
               {!mine && <Avatar name={m.name} image={m.image} size={28} />}
               <div
                 className={`max-w-[80%] rounded-2xl px-3 py-1.5 text-sm break-words whitespace-pre-line ${
@@ -160,6 +173,7 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
                     {m.admin && <span className="ml-1 rounded-full bg-accent px-1.5 text-[9px] text-white">Admin</span>}
                   </p>
                 )}
+                {m.reply && <Quote reply={m.reply} meId={meId} mine={mine} onClick={() => jumpTo(`dock-${m.reply!.id}`)} />}
                 {m.imageUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={m.imageUrl} alt="Imagen compartida" className="my-1 max-h-40 rounded-lg" />
@@ -167,12 +181,26 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
                 <MentionText text={m.body} index={resourceIndex} mine={mine} />
                 <span className={`block text-right text-[10px] ${mine ? "text-white/70" : "text-hollow"}`}>{hour(m.at)}</span>
               </div>
+              <button
+                type="button"
+                onClick={() => reply(m)}
+                aria-label={`Responder a ${m.name}`}
+                title="Responder (o clic derecho)"
+                className="shrink-0 self-center rounded-full p-1 text-sm text-hollow hover:bg-veil hover:text-accent"
+              >
+                ↩
+              </button>
             </div>
           );
         })}
       </div>
 
       {error && <p className="px-3 pb-1 text-xs text-red-600">{error}</p>}
+      {replyTo && (
+        <div className="px-2">
+          <ReplyBar to={replyTo} meId={meId} onCancel={() => setReplyTo(null)} />
+        </div>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();

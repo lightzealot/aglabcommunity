@@ -1,11 +1,20 @@
 import { and, asc, desc, eq, gt, isNotNull, sql } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
 import { db, schema } from "@/db";
 import { CHANNELS, type CommunityMsg, type OnlinePerson, type RoomData } from "@/lib/chat-channels";
 import { onlineSince } from "@/lib/community";
 
 const { communityMessage: m, communityChatSeen: seen, user } = schema;
 
+const original = alias(schema.communityMessage, "original");
+const originalAuthor = alias(schema.user, "original_author");
+
 const columns = {
+  replyId: original.id,
+  replyAuthorId: original.authorId,
+  replyName: originalAuthor.name,
+  replyBody: original.body,
+  replyImage: original.imageUrl,
   id: m.id,
   authorId: m.authorId,
   body: m.body,
@@ -24,6 +33,11 @@ type Row = {
   imageUrl: string | null;
   pinnedAt: Date | null;
   createdAt: Date;
+  replyId: string | null;
+  replyAuthorId: string | null;
+  replyName: string | null;
+  replyBody: string | null;
+  replyImage: string | null;
   name: string;
   image: string | null;
   role: "admin" | "member";
@@ -39,14 +53,23 @@ const toMsg = (r: Row): CommunityMsg => ({
   imageUrl: r.imageUrl,
   pinned: !!r.pinnedAt,
   at: r.createdAt.toISOString(),
+  reply: r.replyId
+    ? { id: r.replyId, authorId: r.replyAuthorId!, name: r.replyName ?? "", text: r.replyBody?.slice(0, 140) || (r.replyImage ? "📷 Imagen" : "") }
+    : null,
 });
 
-/** Los últimos mensajes de un canal, del más antiguo al más nuevo. */
-export async function listCommunityMessages(channel: string, limit = 60) {
-  const rows = await db
+/** Mensajes con su autor y, si responden a otro, el original. */
+const selectMessages = () =>
+  db
     .select(columns)
     .from(m)
     .innerJoin(user, eq(user.id, m.authorId))
+    .leftJoin(original, eq(original.id, m.replyToId))
+    .leftJoin(originalAuthor, eq(originalAuthor.id, original.authorId));
+
+/** Los últimos mensajes de un canal, del más antiguo al más nuevo. */
+export async function listCommunityMessages(channel: string, limit = 60) {
+  const rows = await selectMessages()
     .where(eq(m.channel, channel))
     .orderBy(desc(m.createdAt))
     .limit(limit + 1);
@@ -54,10 +77,7 @@ export async function listCommunityMessages(channel: string, limit = 60) {
 }
 
 async function pinnedMessage(channel: string) {
-  const [r] = await db
-    .select(columns)
-    .from(m)
-    .innerJoin(user, eq(user.id, m.authorId))
+  const [r] = await selectMessages()
     .where(and(eq(m.channel, channel), isNotNull(m.pinnedAt)))
     .orderBy(desc(m.pinnedAt))
     .limit(1);

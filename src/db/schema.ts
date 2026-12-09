@@ -1,4 +1,5 @@
 import {
+  type AnyPgColumn,
   boolean,
   date,
   index,
@@ -421,6 +422,8 @@ export const communityMessage = pgTable(
     body: text("body").notNull(),
     imageUrl: text("image_url"),
     pinnedAt: timestamp("pinned_at"),
+    // Mensaje al que responde (la cita). Si se borra el original, la respuesta queda sin cita.
+    replyToId: uuid("reply_to_id").references((): AnyPgColumn => communityMessage.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at").notNull().defaultNow(),
   },
   (t) => [

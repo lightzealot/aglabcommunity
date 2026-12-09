@@ -4,6 +4,7 @@ import { and, eq, gte, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db";
 import { channelOf, CHANNELS } from "@/lib/chat-channels";
+import { notify } from "@/lib/notify";
 import { requireMember } from "@/lib/session";
 import { saveImage } from "@/lib/uploads";
 
@@ -44,7 +45,25 @@ export async function sendCommunityMessage(formData: FormData): Promise<RoomStat
     }
   }
 
-  await db.insert(schema.communityMessage).values({ authorId: user.id, channel: channel.data, body, imageUrl });
+  // La respuesta solo puede citar un mensaje de este mismo canal.
+  const replyTo = z.uuid().safeParse(formData.get("replyTo"));
+  const [original] = replyTo.success
+    ? await db
+        .select({ id: schema.communityMessage.id, authorId: schema.communityMessage.authorId })
+        .from(schema.communityMessage)
+        .where(and(eq(schema.communityMessage.id, replyTo.data), eq(schema.communityMessage.channel, channel.data)))
+    : [];
+
+  await db.insert(schema.communityMessage).values({ authorId: user.id, channel: channel.data, body, imageUrl, replyToId: original?.id ?? null });
+
+  if (original && original.authorId !== user.id) {
+    await notify(original.authorId, {
+      type: "chat_reply",
+      title: `${user.name} te respondió en el chat`,
+      body: body.slice(0, 200) || "📷 Imagen",
+      href: `/chat?canal=${channel.data}`,
+    });
+  }
   return { ok: true };
 }
 

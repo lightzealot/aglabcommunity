@@ -27,6 +27,8 @@ export const DEFAULT_CHANNEL = "general";
 export const channelOf = (v: unknown): Channel =>
   CHANNELS.find((c) => c.id === v) ?? CHANNELS.find((c) => c.id === DEFAULT_CHANNEL)!;
 
+export type MsgReply = { id: string; authorId: string; name: string; text: string };
+
 export type CommunityMsg = {
   id: string;
   authorId: string;
@@ -37,6 +39,7 @@ export type CommunityMsg = {
   imageUrl: string | null;
   pinned: boolean;
   at: string;
+  reply: MsgReply | null;
 };
 
 export type OnlinePerson = { id: string; name: string; image: string | null; admin: boolean };

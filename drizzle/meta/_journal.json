@@ -134,6 +134,13 @@
       "when": 1796145748758,
       "tag": "0018_join_cards",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796844201300,
+      "tag": "0019_chat_replies",
+      "breakpoints": true
     }
   ]
 }

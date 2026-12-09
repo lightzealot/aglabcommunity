@@ -1,0 +1,2 @@
+ALTER TABLE "community_message" ADD COLUMN "reply_to_id" uuid;--> statement-breakpoint
+ALTER TABLE "community_message" ADD CONSTRAINT "community_message_reply_to_id_community_message_id_fk" FOREIGN KEY ("reply_to_id") REFERENCES "public"."community_message"("id") ON DELETE set null ON UPDATE no action;

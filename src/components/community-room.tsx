@@ -9,6 +9,7 @@ import {
   togglePinCommunityMessage,
 } from "@/app/(app)/chat/actions";
 import { Avatar } from "@/components/avatar";
+import { jumpTo, onReplyContext, Quote, ReplyBar } from "@/components/chat-reply";
 import { EmptyState } from "@/components/mobi";
 import { MentionList, MentionText, useMentions, useResourceIndex, type ResourceRef } from "@/components/resource-mentions";
 import { CHANNELS, channelOf, type CommunityMsg, type OnlinePerson, type RoomData } from "@/lib/chat-channels";
@@ -92,6 +93,12 @@ export function CommunityRoom({
   const resourceIndex = useResourceIndex();
   const field = useRef<HTMLTextAreaElement>(null);
   const mentions = useMentions(text, setText, field, resourceIndex);
+  const [replyTo, setReplyTo] = useState<CommunityMsg | null>(null);
+  const reply = (m: CommunityMsg) => {
+    if (!canWrite) return;
+    setReplyTo(m);
+    field.current?.focus();
+  };
   const box = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const stick = useRef(true);
@@ -153,6 +160,7 @@ export function CommunityRoom({
     const fd = new FormData();
     fd.set("channel", channel.id);
     fd.set("body", body);
+    if (replyTo) fd.set("replyTo", replyTo.id);
     if (file) fd.set("image", file);
     try {
       const res = await sendCommunityMessage(fd);
@@ -160,6 +168,7 @@ export function CommunityRoom({
       else {
         setText("");
         setFile(null);
+        setReplyTo(null);
         if (fileInput.current) fileInput.current.value = "";
         stick.current = true;
         await load();
@@ -362,7 +371,11 @@ export function CommunityRoom({
                     <span className="h-px flex-1 bg-red-300" />
                   </div>
                 )}
-                <div className={`group flex gap-3 rounded-lg px-1 py-0.5 hover:bg-veil ${head ? "mt-2.5" : ""}`}>
+                <div
+                  id={`msg-${m.id}`}
+                  onContextMenu={canWrite ? (e) => onReplyContext(e, () => reply(m)) : undefined}
+                  className={`group flex gap-3 rounded-lg px-1 py-0.5 hover:bg-veil ${head ? "mt-2.5" : ""} ${m.reply?.authorId === meId && m.authorId !== meId ? "bg-accent-soft/60" : ""}`}
+                >
                   <div className="w-9 shrink-0">
                     {head && (
                       <Link href={`/u/${m.authorId}`} aria-label={m.name}>
@@ -378,6 +391,7 @@ export function CommunityRoom({
                         <span className="text-xs text-hollow">{hour(m.at)}</span>
                       </p>
                     )}
+                    {m.reply && <Quote reply={m.reply} meId={meId} onClick={() => jumpTo(`msg-${m.reply!.id}`)} />}
                     {m.imageUrl && (
                       <a href={m.imageUrl} target="_blank" rel="noopener noreferrer">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -386,14 +400,22 @@ export function CommunityRoom({
                     )}
                     {m.body && <p className="text-[0.9375rem] break-words whitespace-pre-line">{rich(m.body, false, resourceIndex)}</p>}
                   </div>
-                  {(isAdmin || m.authorId === meId) && (
+                  {(canWrite || isAdmin || m.authorId === meId) && (
                     <div className="flex shrink-0 items-start gap-2 text-xs text-hollow opacity-60 md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
+                      {canWrite && (
+                        <button type="button" onClick={() => reply(m)} title="Responder (o clic derecho)" className="font-semibold hover:text-accent">
+                          ↩ <span className="hidden sm:inline">Responder</span>
+                          <span className="sr-only sm:hidden">Responder</span>
+                        </button>
+                      )}
                       {isAdmin && (
                         <button type="button" onClick={() => pin(m.id)} title={m.pinned ? "Quitar fijado" : "Fijar"} aria-label={m.pinned ? "Quitar fijado" : "Fijar mensaje"}>
                           📌
                         </button>
                       )}
-                      <button type="button" onClick={() => remove(m.id)} className="hover:text-red-600">Borrar</button>
+                      {(isAdmin || m.authorId === meId) && (
+                        <button type="button" onClick={() => remove(m.id)} className="hover:text-red-600">Borrar</button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -410,6 +432,7 @@ export function CommunityRoom({
 
         <div className="border-t border-hairline p-2 sm:p-3">
           {error && <p className="mb-1.5 text-sm text-red-600">{error}</p>}
+          {replyTo && <ReplyBar to={replyTo} meId={meId} onCancel={() => setReplyTo(null)} />}
           {file && (
             <p className="mb-1.5 flex items-center gap-2 text-sm text-ash">
               🖼 <span className="truncate">{file.name}</span>
@@ -467,6 +490,7 @@ export function CommunityRoom({
                 className="max-h-32 min-h-9 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-[0.9375rem] outline-none"
                 onKeyDown={(e) => {
                   if (mentions.onKeyDown(e)) return;
+                  if (e.key === "Escape") setReplyTo(null);
                   if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                     e.preventDefault();
                     void send();
