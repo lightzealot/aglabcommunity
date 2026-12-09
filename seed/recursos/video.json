@@ -194,5 +194,13 @@
       "AGENTES"
     ],
     "gancho": "¿Tienes Claude Code en una terminal, Codex en otra, Cursor en otra… y no sabes cuál te está esperando? Herdr los pone a todos en un solo panel, gratis."
+  },
+  "gafas-meta-claude-code": {
+    "palabras": [
+      "GAFAS",
+      "VISIONCLAUDE",
+      "VISION"
+    ],
+    "gancho": "¿Tus gafas Meta solo te sirven para tomar fotos? Conéctalas a Claude Code con VisionClaude: ve lo que tú ves y te responde con voz."
   }
 }
