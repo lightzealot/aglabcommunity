@@ -847,5 +847,16 @@
       "herdr-equipo-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "gafas-meta-claude-code",
+    "title": "Ray-Ban Meta + Claude Code: conecta tus gafas con VisionClaude",
+    "summary": "¿Tus gafas Meta solo toman fotos? Conéctalas (o tu iPhone) a Claude Code con VisionClaude, un proyecto de código abierto: requisitos, 5 pasos y permisos seguros. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 76,
+    "cover": "/recursos/covers/gafas-meta-claude-code.webp",
+    "files": [
+      "gafas-claude-guia.pdf"
+    ],
+    "extra": true
   }
 ]
