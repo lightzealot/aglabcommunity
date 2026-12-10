@@ -858,5 +858,19 @@
       "gafas-claude-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "dragon-articulado-claude-sculta",
+    "title": "Imprime un dragón articulado en 3D con Claude, aunque no sepas modelar",
+    "summary": "¿No sabes modelar en 3D? Pídele a Claude el dragón articulado con Sculta, un motor gratis y de código abierto: prompt, pasos, archivo 3mf y código del modelo. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+    "position": 77,
+    "cover": "/recursos/covers/dragon-articulado-claude-sculta.webp",
+    "files": [
+      "sculta-dragon-guia.pdf",
+      "dragon.3mf",
+      "dragon.sculta",
+      "prompt.md"
+    ],
+    "extra": true
   }
 ]
