@@ -872,5 +872,16 @@
       "prompt.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "claude-duet-guia",
+    "title": "Claude Duet: el Claude que te escribe primero (cómo configurarlo y 10 metas)",
+    "summary": "¿Se te pasan correos y fechas? Claude Duet revisa tu correo y tu calendario, te escribe primero y te deja la respuesta lista: requisitos, 4 pasos, 10 metas para copiar y sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 78,
+    "cover": "/recursos/covers/claude-duet-guia.webp",
+    "files": [
+      "claude-duet-guia.pdf"
+    ],
+    "extra": true
   }
 ]
