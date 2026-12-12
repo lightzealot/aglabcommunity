@@ -202,5 +202,12 @@
       "VISION"
     ],
     "gancho": "¿Tus gafas Meta solo te sirven para tomar fotos? Conéctalas a Claude Code con VisionClaude: ve lo que tú ves y te responde con voz."
+  },
+  "claude-duet-guia": {
+    "palabras": [
+      "DUET",
+      "CLAUDE DUET"
+    ],
+    "gancho": "¿Se te pasan correos y fechas? Claude Duet revisa tu correo y tu calendario, te escribe primero y te deja la respuesta lista."
   }
 }
