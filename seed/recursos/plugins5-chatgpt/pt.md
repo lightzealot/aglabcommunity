@@ -10,21 +10,21 @@ Se o seu dia vai embora em e-mails, anotações e mensagens, estes **cinco plugi
 |---|---|
 | ChatGPT | Uma conta. O Slack e os conectores próprios (Apify) pedem um plano pago do ChatGPT. |
 | Contas | As de cada serviço: Gmail, Notion, Slack, Apify e Zernio. |
-| Onde conectar | No ChatGPT: **Configurações > Plugins** (em inglês, *Settings > Plugins*). Em versões antigas do celular aparece como **Apps**. |
+| Onde conectar | Na página de plugins do ChatGPT: `chatgpt.com/plugins` (em inglês, *Settings > Plugins*). Em versões antigas do celular aparece como **Apps**. |
 | Preço | Os plugins não custam nada a mais. A Apify dá 5 USD de uso grátis por mês e o Zernio é grátis para até 2 contas. |
 
 ## Como conectar um plugin
 
-1. Abra o ChatGPT e entre em **Configurações > Plugins**.
-2. Procure o plugin e toque em **Install plugin** se aparecer.
-3. Toque em **Connect** e entre com a conta que tem suas informações.
+1. Abra a página de plugins do ChatGPT: `chatgpt.com/plugins`.
+2. Procure o plugin e toque no botão para instalar, se aparecer.
+3. Toque no botão para conectar e entre com a conta que tem suas informações.
 4. Em um chat novo, peça a tarefa em linguagem normal. Antes de qualquer ação com efeito fora do ChatGPT, ele pede sua permissão.
 
 => [Ajuda oficial da OpenAI: plugins e apps conectados](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt)
 
 ## 1. Gmail: sua caixa de entrada limpa toda manhã
 
-Conecte em **Configurações > Plugins > Gmail**. O ChatGPT lê e pesquisa seu e-mail; você decide o que responder.
+Conecte na página de plugins: procure **Gmail**. O ChatGPT lê e pesquisa seu e-mail; você decide o que responder.
 
 ```
 Revise meus e-mails das últimas 24 horas. Separe em: urgente, responder hoje, pode esperar e propaganda. Para cada e-mail de "responder hoje", escreva um rascunho de resposta curto, cordial e no meu tom, pronto para copiar.
@@ -32,7 +32,7 @@ Revise meus e-mails das últimas 24 horas. Separe em: urgente, responder hoje, p
 
 ## 2. Notion: de anotações bagunçadas a tarefas
 
-Conecte em **Configurações > Plugins > Notion > Connect**. Dependendo da sua conta e das suas permissões, o ChatGPT pode ler suas páginas e também criar ou atualizar páginas (sempre pede aprovação).
+Conecte na página de plugins: procure **Notion**. Dependendo da sua conta e das suas permissões, o ChatGPT pode ler suas páginas e também criar ou atualizar páginas (sempre pede aprovação).
 
 ```
 Leia minha página do Notion "Anotações da semana". Transforme tudo o que estiver bagunçado em uma lista de tarefas com: tarefa, prioridade (alta, média, baixa), data sugerida e próximo passo concreto. Se puder, crie isso como uma página nova chamada "Tarefas desta semana".
@@ -40,7 +40,7 @@ Leia minha página do Notion "Anotações da semana". Transforme tudo o que esti
 
 ## 3. Slack: fique em dia em um minuto
 
-Conecte em **Configurações > Plugins > Slack > Connect** (pede plano pago do ChatGPT). Ele pesquisa nos canais, threads e mensagens diretas a que você já tem acesso.
+Conecte na página de plugins: procure **Slack** (pede plano pago do ChatGPT). Ele pesquisa nos canais, threads e mensagens diretas a que você já tem acesso.
 
 ```
 Revise o canal #general e minhas mensagens diretas de hoje. O que decidimos enquanto eu estava fora? Me dê: decisões tomadas, tarefas atribuídas a mim, perguntas feitas para mim e quem está esperando minha resposta.
@@ -71,7 +71,7 @@ Use a Apify para tirar do Google Maps os 30 primeiros resultados de "dentistas e
 
 ## 5. Zernio: agende suas redes e veja o que funcionou
 
-No ChatGPT abra **Plugins**, procure **Zernio**, toque em **Install plugin** e depois em **Authorize**. Não precisa colar nenhuma chave. O Zernio é **grátis para até 2 contas** (zernio.com/pricing, 13-12-2026).
+Na página de plugins do ChatGPT, procure **Zernio**, instale e autorize sua conta. Não precisa colar nenhuma chave. O Zernio é **grátis para até 2 contas** (zernio.com/pricing, 13-12-2026).
 
 ```
 Mostre como foram minhas publicações do Instagram nos últimos 30 dias, em uma tabela por semana. Diga qual foi a melhor e por que você acha que funcionou. Depois escreva 3 publicações no mesmo estilo e agende para terça, quinta e sábado às 19h; antes de agendar, me mostre o texto final.
@@ -86,4 +86,4 @@ Mostre como foram minhas publicações do Instagram nos últimos 30 dias, em uma
 - **Slack:** pede plano pago do ChatGPT e só vê o que você já pode ver.
 - **Apify:** os conectores próprios exigem modo desenvolvedor. As ferramentas do conector não mudam depois de criado: se quiser outras, crie um novo. Cada busca gasta dos seus 5 USD do mês.
 - **Zernio:** o plugin do ChatGPT só publica, agenda e lê métricas. Mensagens diretas, comentários e anúncios não fazem parte do plugin.
-- Os nomes dos menus mudam com as versões do ChatGPT; se não encontrar algum, procure em **Configurações**.
+- Os nomes dos menus mudam com as versões do ChatGPT; se não encontrar algum, procure em `chatgpt.com/plugins`.

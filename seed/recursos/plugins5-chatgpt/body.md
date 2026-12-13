@@ -11,9 +11,9 @@ Si tu día se te va en correos, notas y mensajes, estos **cinco plugins de ChatG
 
 ## Cómo se conecta un plugin
 
-1. Abre ChatGPT y entra a **Complementos** (en inglés, **Plugins**).
-2. Busca el plugin y pulsa **Install plugin** si aparece.
-3. Pulsa **Connect** e inicia sesión con la cuenta que tiene tu información.
+1. Abre ChatGPT y entra a **Complementos** (en inglés, **Plugins**), o ve directo a `chatgpt.com/plugins`.
+2. Busca el plugin y pulsa **Instalar complemento** si aparece.
+3. Pulsa el botón para conectar e inicia sesión con la cuenta que tiene tu información.
 4. En un chat nuevo, pídele la tarea en lenguaje normal. Antes de cualquier acción con efecto fuera de ChatGPT, te pide permiso.
 
 => [Ayuda oficial de OpenAI: plugins y apps conectadas](https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt)
@@ -28,7 +28,7 @@ Revisa mis correos de las últimas 24 horas. Sepáralos en: urgente, responder h
 
 ## 2. Notion: de notas desordenadas a tareas
 
-Conéctalo desde **Complementos > Notion > Connect**. Según tu cuenta y tus permisos, ChatGPT puede leer tus páginas y también crear o actualizar páginas (siempre te pide aprobación).
+Conéctalo desde **Complementos > Notion**. Según tu cuenta y tus permisos, ChatGPT puede leer tus páginas y también crear o actualizar páginas (siempre te pide aprobación).
 
 ```
 Lee mi página de Notion "Notas de la semana". Convierte todo lo que esté desordenado en una lista de tareas con: tarea, prioridad (alta, media, baja), fecha sugerida y siguiente paso concreto. Si puedes, créala como una página nueva llamada "Tareas de esta semana".
@@ -36,7 +36,7 @@ Lee mi página de Notion "Notas de la semana". Convierte todo lo que esté desor
 
 ## 3. Slack: ponte al día en un minuto
 
-Conéctalo desde **Complementos > Slack > Connect** (pide un plan de pago de ChatGPT). Busca en los canales, hilos y mensajes directos a los que ya tienes acceso.
+Conéctalo desde **Complementos > Slack** (pide un plan de pago de ChatGPT). Busca en los canales, hilos y mensajes directos a los que ya tienes acceso.
 
 ```
 Revisa el canal #general y mis mensajes directos de hoy. ¿Qué decidimos mientras no estaba? Dame: decisiones tomadas, tareas que me asignaron, preguntas que me hicieron y quién espera respuesta mía.
@@ -67,7 +67,7 @@ Usa Apify para sacar de Google Maps los 30 primeros resultados de "dentistas en 
 
 ## 5. Zernio: programa tus redes y mira qué funcionó
 
-En ChatGPT abre **Complementos**, busca **Zernio**, pulsa **Install plugin** y luego **Authorize**. No hay que pegar ninguna clave. Zernio es **gratis hasta 2 cuentas** (zernio.com/pricing, 13-12-2026).
+En ChatGPT abre **Complementos**, busca **Zernio**, pulsa **Instalar complemento** y autoriza tu cuenta. No hay que pegar ninguna clave. Zernio es **gratis hasta 2 cuentas** (zernio.com/pricing, 13-12-2026).
 
 ```
 Muéstrame cómo les fue a mis publicaciones de Instagram en los últimos 30 días, en una tabla por semana. Dime cuál fue la mejor y por qué crees que funcionó. Luego escríbeme 3 publicaciones con ese mismo estilo y prográmalas para martes, jueves y sábado a las 7 p. m.; antes de programarlas, muéstrame el texto final.
