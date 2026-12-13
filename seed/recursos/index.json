@@ -906,5 +906,16 @@
       "prompt.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "echo-dot-claude-guia",
+    "title": "Echo Dot Assist: cámbiale el cerebro de Alexa por Claude (guía)",
+    "summary": "Convierte un Echo Dot viejo en un parlante de Home Assistant que responde con Claude: qué Echo sirve, qué necesitas, la instalación en 5 pasos, un prompt para Claude Code y los riesgos. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 81,
+    "cover": "/recursos/covers/echo-dot-claude-guia.webp",
+    "files": [
+      "echo-dot-claude-guia.pdf"
+    ],
+    "extra": true
   }
 ]
