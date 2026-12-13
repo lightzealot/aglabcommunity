@@ -883,5 +883,16 @@
       "claude-duet-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "plugins5-chatgpt",
+    "title": "5 plugins de ChatGPT para dejar de hacerlo todo a mano",
+    "summary": "Gmail, Notion, Slack, Apify y Zernio dentro de ChatGPT: cómo conectar cada uno y un prompt listo para copiar en cada plugin. Apify da 5 USD de uso gratis al mes y Zernio es gratis hasta 2 cuentas. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 79,
+    "cover": "/recursos/covers/plugins5-chatgpt.webp",
+    "files": [
+      "plugins5-chatgpt-guia.pdf"
+    ],
+    "extra": true
   }
 ]
