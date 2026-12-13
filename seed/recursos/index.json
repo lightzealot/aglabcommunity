@@ -894,5 +894,17 @@
       "plugins5-chatgpt-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "linkedin-reclutadores",
+    "title": "Arregla tu LinkedIn con 3 prompts para que los reclutadores te encuentren",
+    "summary": "¿Mandas hojas de vida y nadie te responde? Tres prompts en ChatGPT, Claude o Grok te entrevistan, encuentran lo que te perjudica con los reclutadores y reescriben tu titular, tu Acerca de y tus mejores logros. Guía completa para leer aquí; el PDF y los prompts se descargan con tu cuenta gratis.",
+    "position": 80,
+    "cover": "/recursos/covers/linkedin-reclutadores.webp",
+    "files": [
+      "linkedin-perfil-guia.pdf",
+      "prompt.md"
+    ],
+    "extra": true
   }
 ]

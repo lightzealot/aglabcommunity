@@ -209,5 +209,12 @@
       "CLAUDE DUET"
     ],
     "gancho": "¿Se te pasan correos y fechas? Claude Duet revisa tu correo y tu calendario, te escribe primero y te deja la respuesta lista."
+  },
+  "linkedin-reclutadores": {
+    "palabras": [
+      "PERFIL",
+      "LINKEDIN"
+    ],
+    "gancho": "¿Mandas hojas de vida y nadie te responde? Arregla tu LinkedIn con 3 prompts para que los reclutadores te encuentren."
   }
 }
