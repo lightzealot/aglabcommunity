@@ -1,921 +1,930 @@
 [
-  {
-    "slug": "prompt-ia-objetiva",
-    "title": "Un prompt para evaluar tus ideas con evidencia",
-    "summary": "Pídele a la IA que revise tus supuestos, señale errores y explique qué información falta. Incluye cómo guardar la instrucción en ChatGPT.",
-    "position": 1,
-    "cover": "/recursos/covers/prompt-ia-objetiva.webp",
-    "file": "prompt-ia-objetiva.txt"
-  },
-  {
-    "slug": "formula-buen-prompt",
-    "title": "La fórmula de un buen prompt",
-    "summary": "Rol, contexto, tarea, formato y ejemplo: una fórmula sencilla y cinco prompts listos para copiar y adaptar.",
-    "position": 2,
-    "cover": "/recursos/covers/formula-buen-prompt.webp",
-    "file": "formula-buen-prompt.txt"
-  },
-  {
-    "slug": "videos-animados-claude",
-    "title": "Cómo hacer videos animados con Claude",
-    "summary": "De una idea a un MP4 con el skill video-pizarra: instalación, storyboard, animación, sonido y render. Sin suscripciones de edición; el uso del modelo puede tener costo.",
-    "position": 3,
-    "cover": "/recursos/covers/videos-animados-claude.webp",
-    "file": "videos-animados-claude.txt",
-    "revision": 2
-  },
-  {
-    "slug": "sistema-60-minutos-contenido-ia",
-    "title": "Sistema de 60 minutos para crear una semana de contenido con IA",
-    "summary": "De una idea a Reels, carrusel, historias y un calendario semanal listo para producir.",
-    "position": 4,
-    "cover": "/recursos/covers/sistema-60-minutos-contenido-ia.webp",
-    "file": "sistema-60-minutos-contenido-ia.txt",
-    "revision": 2
-  },
-  {
-    "slug": "10-automatizaciones-chatgpt",
-    "title": "10 recordatorios para programar en ChatGPT",
-    "summary": "Diez recordatorios listos para adaptar: contenido, estudio, pendientes y proyectos.",
-    "position": 5,
-    "cover": "/recursos/covers/10-automatizaciones-chatgpt.webp",
-    "file": "10-automatizaciones-chatgpt.txt"
-  },
-  {
-    "slug": "ia-primer-paso",
-    "title": "IA: primer paso",
-    "summary": "Empieza con un problema real y una estructura sencilla para obtener mejores respuestas.",
-    "position": 6,
-    "cover": "/recursos/covers/ia-primer-paso.webp",
-    "file": "ia-primer-paso.txt"
-  },
-  {
-    "slug": "mejores-resultados-ia",
-    "title": "Plantilla para explicar mejor tu tarea a una IA",
-    "summary": "Explica tu situación, define el objetivo y pide el formato que necesitas.",
-    "position": 7,
-    "cover": "/recursos/covers/mejores-resultados-ia.webp",
-    "file": "mejores-resultados-ia.txt"
-  },
-  {
-    "slug": "30-atajos-imagenes-ia",
-    "title": "30 atajos para crear imágenes con IA",
-    "summary": "Explora treinta direcciones visuales para productos, escenas y personajes.",
-    "position": 8,
-    "cover": "/recursos/covers/30-atajos-imagenes-ia.webp",
-    "file": "30-atajos-imagenes-ia.txt",
-    "revision": 2
-  },
-  {
-    "slug": "plantilla-google-flow",
-    "title": "Plantilla para crear imágenes en Google Flow",
-    "summary": "Define el sujeto, la escena, el estilo, la iluminación y el encuadre de cada imagen.",
-    "position": 9,
-    "cover": "/recursos/covers/plantilla-google-flow.webp",
-    "file": "plantilla-google-flow.txt"
-  },
-  {
-    "slug": "google-flow-principiantes",
-    "title": "Google Flow para principiantes",
-    "summary": "Crea tu primer proyecto, trabaja con referencias y mejora tus imágenes y videos.",
-    "position": 10,
-    "cover": "/recursos/covers/google-flow-principiantes.webp",
-    "file": "google-flow-principiantes.txt",
-    "revision": 2
-  },
-  {
-    "slug": "higgsfield-guia",
-    "title": "Higgsfield: crea tu influencer de IA gratis (guía oct 2026)",
-    "summary": "Registrándote tienes créditos gratis para tu primer influencer de IA y un video con Genjutsu, sin tarjeta. Planes desde $15 al mes. Enlace de afiliado.",
-    "position": 11,
-    "cover": "/recursos/covers/higgsfield-guia.webp",
-    "extra": true,
-    "revision": 3
-  },
-  {
-    "slug": "repositorio-github",
-    "title": "Qué es un repositorio en GitHub: ejemplos y ejercicios",
-    "summary": "Entiende qué es un repositorio, para qué sirve y practica con seis ejercicios: crea el tuyo, haz commits, usa ramas y deshaz errores.",
-    "position": 12,
-    "cover": "/recursos/covers/repositorio-github.webp",
-    "extra": true,
-    "revision": 2
-  },
-  {
-    "slug": "skills-claude-guia",
-    "title": "5 recursos de skills para llevar Claude más allá del chat",
-    "summary": "Enlaces, requisitos y prompts para explorar prospectos, ventas, diseño web, miniaturas y agentes con Claude.",
-    "position": 13,
-    "cover": "/recursos/covers/skills-claude-guia.webp",
-    "extra": true,
-    "revision": 2
-  },
-  {
-    "slug": "mods-claude-guia",
-    "title": "9 mods de Claude Code que debes probar: la guía en PDF",
-    "summary": "Nueve complementos que cambian cómo se ve y cómo trabaja Claude Code. Guía en español con instalación, avisos y dos prompts. Descarga gratis con tu cuenta.",
-    "position": 14,
-    "cover": "/recursos/covers/mods-claude-guia.webp",
-    "file": "guia-9-mods-claude.pdf",
-    "extra": true,
-    "revision": 2
-  },
-  {
-    "slug": "foto-escritorio-minijuego",
-    "title": "De la foto de tu escritorio a un minijuego",
-    "summary": "Guía práctica para intentarlo con Gemini 4 Argon: foto, prompt inicial, cinco comprobaciones y mejoras de una en una. Empieza en 2D.",
-    "position": 15,
-    "cover": "/recursos/covers/foto-escritorio-minijuego.webp",
-    "extra": true,
-    "revision": 2
-  },
-  {
-    "slug": "toolkit-14-herramientas",
-    "title": "TOOLKIT: 14 herramientas de IA y la función de cada una",
-    "summary": "De guardar un enlace a distribuir un recurso: qué hace cada herramienta, entrada y salida, pasos de inicio, ejemplos, límites, plantilla de calendario y prompts. Descargas con tu cuenta.",
-    "position": 16,
-    "cover": "/recursos/covers/toolkit-14-herramientas.webp",
-    "files": [
-      "TOOLKIT-14-herramientas.pdf",
-      "TOOLKIT-14-herramientas.md",
-      "calendario-contenido.csv",
-      "prompts-toolkit.md"
-    ],
-    "extra": true,
-    "revision": 2
-  },
-  {
-    "slug": "contexto-claude",
-    "title": "CONTEXTO: organiza tus instrucciones para trabajar mejor con Claude",
-    "summary": "Cinco cambios con antes y después, mapa de componentes, checklist, plantilla de CLAUDE.md, prompt de auditoría en modo lectura y un método para comparar resultados. Descargas con tu cuenta.",
-    "position": 17,
-    "cover": "/recursos/covers/contexto-claude.webp",
-    "files": [
-      "CONTEXTO-guia.pdf",
-      "CONTEXTO-guia.md",
-      "checklist-contexto.md",
-      "prompt-auditoria-contexto.md"
-    ],
-    "extra": true,
-    "revision": 2
-  },
-  {
-    "slug": "mcp-agente-programacion",
-    "title": "4 MCP para ampliar tu agente de programación",
-    "summary": "Context7, Chrome DevTools, Supabase y Vercel: instalación para Claude Code y Codex, pruebas de comprobación, ocho prompts y un ejercicio completo. Descargas con tu cuenta.",
-    "position": 18,
-    "cover": "/recursos/covers/mcp-agente-programacion.webp",
-    "files": [
-      "guia-4-mcp.pdf",
-      "guia-4-mcp.md",
-      "checklist-4-mcp.md",
-      "prompts-4-mcp.md"
-    ],
-    "extra": true,
-    "revision": 2
-  },
-  {
-    "slug": "markitdown-claude",
-    "title": "MarkItDown + Claude: convierte tus documentos a Markdown paso a paso",
-    "summary": "Instala MarkItDown, convierte tu primer documento y trabaja con el resultado en Claude, con prompts, checklist y soluciones rápidas. Descargas con tu cuenta.",
-    "position": 19,
-    "cover": "/recursos/covers/markitdown-claude.webp",
-    "files": [
-      "guia-markitdown-claude.pdf",
-      "guia-markitdown-claude.md",
-      "acta-de-ejemplo.docx",
-      "acta-de-ejemplo.md"
-    ],
-    "extra": true,
-    "revision": 2
-  },
-  {
-    "slug": "sistema-administracion",
-    "title": "SISTEMA: ¿qué parte de tu administración te quita más tiempo?",
-    "summary": "Diez preguntas, otras por proceso y una matriz de puntaje para elegir por dónde empezar a automatizar tu administración. Descargas con tu cuenta.",
-    "position": 20,
-    "cover": "/recursos/covers/sistema-administracion.webp",
-    "files": [
-      "sistema-guia.pdf",
-      "sistema-guia.md",
-      "plantilla-diagnostico.csv"
-    ],
-    "extra": true,
-    "revision": 2
-  },
-  {
-    "slug": "ag-finance",
-    "title": "AG Finance: controla tus finanzas personales con Claude, Gmail y Google Sheets",
-    "summary": "Un prompt que arma tu Sheet de gastos desde Gmail y un dashboard con vencimientos, cobros fijos y ojito de privacidad. Prompt y guía en PDF con tu cuenta.",
-    "position": 21,
-    "cover": "/recursos/covers/ag-finance.webp",
-    "files": [
-      "ag-finance-guia.pdf",
-      "ag-finance-prompt.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "cua-computador-agente",
-    "title": "Dale un computador a tu agente con CUA",
-    "summary": "Cómo instalar CUA, conectar Claude Code, Codex u otro agente a un escritorio y hacer una primera prueba verificable. Guía PDF y checklist con tu cuenta.",
-    "position": 22,
-    "cover": "/recursos/covers/cua-computador-agente.webp",
-    "files": [
-      "guia-cua.pdf",
-      "guia-cua.md",
-      "checklist-cua.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "edita-videos-claude-code",
-    "title": "Edita videos con Claude Code: guía, prompts y plantilla de estilo",
-    "summary": "Organiza tu proyecto, convierte referencias en reglas concretas y prepara tu primera edición con 3 prompts y una plantilla STYLE.md. Descargas con tu cuenta.",
-    "position": 23,
-    "cover": "/recursos/covers/edita-videos-claude-code.webp",
-    "files": [
-      "Guia-EDICION-Claude.pdf",
-      "Guia-EDICION-Claude.md",
-      "STYLE.md",
-      "Prompts-EDICION.txt"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "diseno-mejora-webs-claude",
-    "title": "DISEÑO: guía para mejorar tus webs con Claude",
-    "summary": "Qué skill o MCP instalar primero, cómo configurarlo y cómo aplicarlo a un proyecto real, con BRIEF.md y cuatro prompts. Descargas con tu cuenta.",
-    "position": 24,
-    "cover": "/recursos/covers/diseno-mejora-webs-claude.webp",
-    "files": [
-      "Guia-DISENO-Claude.pdf",
-      "Guia-DISENO-Claude.md",
-      "BRIEF.md",
-      "Prompts-DISENO.txt"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "harvey-agente-correos",
-    "title": "HARVEY: configura tu agente y revisa los primeros correos",
-    "summary": "Configura Harvey para tu negocio con aprobación manual y revisa tres borradores antes de enviar: guía PDF, Brief y cuatro prompts. Descargas con tu cuenta.",
-    "position": 25,
-    "cover": "/recursos/covers/harvey-agente-correos.webp",
-    "files": [
-      "Guia-HARVEY.pdf",
-      "Guia-HARVEY.md",
-      "Brief-HARVEY.md",
-      "Prompts-HARVEY.txt"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "fotos-chatgpt-prompts",
-    "title": "5 prompts para mejorar tus fotos con ChatGPT",
-    "summary": "Cinco prompts listos para copiar: acabado profesional, luz, fondo, color y encuadre. PDF para el celular y versión editable. Descargas con tu cuenta.",
-    "position": 26,
-    "cover": "/recursos/covers/fotos-chatgpt-prompts.webp",
-    "files": [
-      "5-prompts-mejorar-fotos-chatgpt.pdf",
-      "5-prompts-mejorar-fotos-chatgpt.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "tres-repos-antes-de-pagar-web",
-    "title": "3 repositorios de GitHub para mirar antes de pagar tu próxima web",
-    "summary": "FreeDomain, Free for Dev y Awesome Selfhosted: qué ofrece cada uno, qué revisar y una checklist. PDF para el celular y versión editable. Descargas con tu cuenta.",
-    "position": 27,
-    "cover": "/recursos/covers/tres-repos-antes-de-pagar-web.webp",
-    "files": [
-      "3-repositorios-antes-de-pagar-web.pdf",
-      "3-repositorios-antes-de-pagar-web.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "teleprompter-studio-guia",
-    "title": "Cómo grabar tus videos con teleprompter gratis",
-    "summary": "Guía visual de Teleprompter Studio, la app web gratuita para grabarte leyendo tu guion desde el celular: preparar, grabar y guardar tu video. PDF y versión editable. Descargas con tu cuenta.",
-    "position": 28,
-    "cover": "/recursos/covers/teleprompter-studio-guia.webp",
-    "files": [
-      "Guia-Teleprompter-Studio.pdf",
-      "Guia-Teleprompter-Studio.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "photocraft-photoshop-gratis",
-    "title": "PhotoCraft: el Photoshop gratis y de código abierto que Claude puede manejar",
-    "summary": "Qué es PhotoCraft, cómo descargarlo para Windows, Mac o Linux, abrir tus PSD y conectarlo a Claude por MCP. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
-    "position": 29,
-    "cover": "/recursos/covers/photocraft-photoshop-gratis.webp",
-    "files": [
-      "PhotoCraft-guia.pdf",
-      "prompt-photocraft-claude.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "ai-job-search-claude-code",
-    "title": "AI Job Search: el framework gratis que convierte Claude Code en tu asistente para conseguir trabajo",
-    "summary": "Cómo instalar AI Job Search y usar /setup, /scrape, /apply e /interview para postular con CV y carta a medida revisados por un segundo agente. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
-    "position": 30,
-    "cover": "/recursos/covers/ai-job-search-claude-code.webp",
-    "files": [
-      "AIJobSearch-guia.pdf",
-      "prompt-ai-job-search.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "find-skills-claude-code",
-    "title": "find-skills: la skill nº 1 de skills.sh que busca e instala la skill que le falta a Claude Code",
-    "summary": "Cómo instalar find-skills, pedirle la skill que necesitas, revisarla antes de instalar y las 10 skills más instaladas del directorio. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
-    "position": 31,
-    "cover": "/recursos/covers/find-skills-claude-code.webp",
-    "files": [
-      "FindSkills-guia.pdf",
-      "prompt-find-skills.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "wifi-lento-claude",
-    "title": "¿Pagas 300 megas y te llegan 90? El prompt para que Claude revise tu wifi y los 3 ajustes del router",
-    "summary": "El prompt exacto para pedirle a Claude que revise tu wifi y cómo revisar tú mismo el canal, WMM y la banda de 5 GHz. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
-    "position": 32,
-    "cover": "/recursos/covers/wifi-lento-claude.webp",
-    "files": [
-      "WifiClaude-guia.pdf",
-      "prompt-wifi-claude.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "github-trucos-url",
-    "title": "4 trucos si no entiendes nada de GitHub: cambia una palabra en la URL",
-    "summary": "Siete trucos para entender cualquier repositorio sin leer el código: gitreverse, gitdiagram, gitingest, gitmcp, DeepWiki, la tecla punto y .patch. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
-    "position": 33,
-    "cover": "/recursos/covers/github-trucos-url.webp",
-    "files": [
-      "GitHub-trucos-guia.pdf",
-      "prompt-github-ingest.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "llm-council-claude",
-    "title": "¿Claude te da la razón en todo? LLM Council: 5 asesores y un veredicto",
-    "summary": "Cómo instalar y usar LLM Council, la skill gratis que pasa tu decisión por 5 asesores de IA que se revisan entre sí y te dan un veredicto con un paso claro. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
-    "position": 34,
-    "cover": "/recursos/covers/llm-council-claude.webp",
-    "files": [
-      "LLMCouncil-guia.pdf",
-      "prompt-llm-council.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "moneyprinterturbo-videos",
-    "title": "¿Pasas horas editando cada video? MoneyPrinterTurbo los hace solo",
-    "summary": "Cómo instalar y configurar MoneyPrinterTurbo, la herramienta gratis y de código abierto que de un solo tema saca el guion, los clips, la voz, los subtítulos y la música, y hasta publica el video. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
-    "position": 35,
-    "cover": "/recursos/covers/moneyprinterturbo-videos.webp",
-    "files": [
-      "MoneyPrinterTurbo-guia.pdf",
-      "prompt-moneyprinterturbo.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "youdash-youtube-carplay",
-    "title": "¿Tu carro no tiene YouTube? YouDash lo pone en tu CarPlay",
-    "summary": "Qué es YouDash, el proyecto gratis y de código abierto que pone la app de YouTube de verdad en la pantalla de CarPlay, con teclado y sin anuncios. Explicado para principiantes: qué necesitas para instalarlo y cómo empezar. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
-    "position": 36,
-    "cover": "/recursos/covers/youdash-youtube-carplay.webp",
-    "files": [
-      "YouDash-guia.pdf",
-      "prompt-youdash.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "prompts-estilo-gta",
-    "title": "5 prompts estilo GTA con tu propia foto",
-    "summary": "Los 5 prompts del carrusel para convertir tu foto en personaje estilo GTA (pantalla de carga, yate, póster, muscle car y cinco viñetas) más el ajuste para conservar tu rostro. Guía completa para leer aquí; el PDF y los prompts editables se descargan con tu cuenta gratis.",
-    "position": 37,
-    "cover": "/recursos/covers/prompts-estilo-gta.webp",
-    "files": [
-      "GTA-prompts-guia.pdf",
-      "prompts-estilo-gta.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "claude-solidcraft-cad",
-    "title": "Claude diseña tus piezas 3D con SolidCraft",
-    "summary": "Configuración paso a paso para conectar Claude Code con SolidCraft, la app de CAD gratis y de código abierto, y 3 prompts para tu primera pieza (soporte para el celular, caja con tapa y gancho). Guía completa para leer aquí; el PDF y los prompts editables se descargan con tu cuenta gratis.",
-    "position": 38,
-    "cover": "/recursos/covers/claude-solidcraft-cad.webp",
-    "files": [
-      "SolidCraft-Claude-guia.pdf",
-      "prompts-solidcraft.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "11-certificados-gratis",
-    "title": "11 certificados gratis para tu currículum",
-    "summary": "Deloitte, Mastercard, BCG, Tata, J.P. Morgan, Kaggle y más: el enlace oficial, el tiempo y qué te da cada uno, unas 30 horas en total. Guía completa para leer aquí; el PDF y la lista de enlaces se descargan con tu cuenta gratis.",
-    "position": 39,
-    "cover": "/recursos/covers/11-certificados-gratis.webp",
-    "files": [
-      "11-certificados-gratis-guia.pdf",
-      "enlaces-certificados.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "ruta-estudio-2027",
-    "title": "Qué estudiar en 2027 antes de que la IA te gane",
-    "summary": "La ruta que yo seguiría en datos, IA y machine learning, y ciberseguridad: los datos que lo respaldan con su fuente, cursos gratis en orden y un proyecto de portafolio para cada carrera. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
-    "position": 40,
-    "cover": "/recursos/covers/ruta-estudio-2027.webp",
-    "files": [
-      "ruta-estudio-2027-guia.pdf",
-      "prompt-ruta-estudio.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "reanimate-copia-animaciones",
-    "title": "Reanimate: copia cualquier animación con Claude Code",
-    "summary": "Qué es Reanimate, la skill gratis y de código abierto para Claude Code que graba una animación, la reconstruye en tu código y la compara fotograma por fotograma hasta que se mueve igual. Cómo instalarla, los prompts para usarla y sus límites. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
-    "position": 41,
-    "cover": "/recursos/covers/reanimate-copia-animaciones.webp",
-    "files": [
-      "reanimate-guia.pdf",
-      "prompt-reanimate.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "sketch-to-3d-claude",
-    "title": "Sketch to 3D: Claude dibuja tu producto 3D gratis",
-    "summary": "Qué es Sketch to 3D, la skill gratis y de código abierto (MIT) para Claude que convierte cualquier modelo 3D en un boceto de marcador que se dibuja solo, como lo haría un diseñador, y luego lo convierte en el render real, en video de cualquier tamaño o en vivo en tu web. Cómo instalarla, los prompts para usarla y sus límites. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
-    "position": 42,
-    "cover": "/recursos/covers/sketch-to-3d-claude.webp",
-    "files": [
-      "sketch-to-3d-guia.pdf",
-      "prompt-sketch-to-3d.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "raea-render-gpu",
-    "title": "raea: probé el motor que renderiza tus videos 7× más rápido, gratis",
-    "summary": "Qué es raea (Render Anything Engine), el motor gratis que dibuja tus videos de React en tu propia tarjeta gráfica, sin navegador. Las pruebas que hice en mi PC (de 127 s a 17 s en un reel completo), cómo instalarlo en Windows, Mac o Linux, el prompt para tu primer video y lo que debes saber antes de usarlo. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
-    "position": 43,
-    "cover": "/recursos/covers/raea-render-gpu.webp",
-    "files": [
-      "raea-guia.pdf",
-      "prompt-raea.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "10-herramientas-animacion-github",
-    "title": "10 herramientas gratis de GitHub para animar lo que imaginas (y por dónde empezar)",
-    "summary": "Las 10 herramientas de animación gratuitas y de código abierto del carrusel, con su enlace y una ruta para elegir por dónde empezar: dibujo 2D, movimiento para tu web, captura de movimiento, efectos y VFX. Datos de GitHub al 24 de noviembre de 2026. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 44,
-    "cover": "/recursos/covers/10-herramientas-animacion-github.webp",
-    "files": [
-      "animacion-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "stiksound-stickers-con-sonido",
-    "title": "¿Tus stickers están mudos? StikSound les pone el sonido de cualquier meme",
-    "summary": "Cómo usar StikSound, la herramienta gratis y de código abierto que junta tu sticker con hasta 5 o 10 segundos del sonido de cualquier meme, paso a paso, y cómo llevarlo a WhatsApp. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 45,
-    "cover": "/recursos/covers/stiksound-stickers-con-sonido.webp",
-    "files": [
-      "StikSound-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "checklist-legal-lanzar-app",
-    "title": "¿Tu app hecha con IA te puede meter en líos legales? 35 puntos para pedirle a Claude antes de lanzar",
-    "summary": "Los 35 puntos legales y técnicos que debes revisar antes de lanzar una app hecha con IA (privacidad, términos, cookies, pagos, marketing, accesibilidad, licencias y datos de usuarios), en 7 bloques, y un prompt listo para que Claude Code revise tu app. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
-    "position": 46,
-    "cover": "/recursos/covers/checklist-legal-lanzar-app.webp",
-    "files": [
-      "Checklist-legal-guia.pdf",
-      "prompt.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "claude-como-tu-agente",
-    "title": "¿Tu IA solo te dice cómo? Haz que Claude sea tu agente (y el pago lo apruebas tú)",
-    "summary": "La diferencia entre el modo chat y el modo agente, dónde está (Claude en Chrome, Cowork y Claude Code), los 3 modos de permiso, lo que Claude nunca hace por ti y prompts listos para copiar. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 47,
-    "cover": "/recursos/covers/claude-como-tu-agente.webp",
-    "files": [
-      "Claude-agente-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "que-claude-no-rompa-tu-proyecto",
-    "title": "¿Claude te tumbó la app? 6 capas para que Claude Code nunca rompa tu proyecto",
-    "summary": "Los checkpoints y /rewind de Claude Code, Git antes de cada cambio grande, pruebas y producción separados, permisos que bloquean comandos peligrosos, respaldos que sí sirven y las reglas de seguridad para tu CLAUDE.md. Y qué hacer si ya se rompió. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 48,
-    "cover": "/recursos/covers/que-claude-no-rompa-tu-proyecto.webp",
-    "files": [
-      "Respaldo-Claude-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "que-es-una-api-explicado-facil",
-    "title": "¿Te dicen API y no entiendes? 10 palabras de programación explicadas como si tuvieras 5 años",
-    "summary": "API, frontend, backend, base de datos, servidor, bug, deploy, Git, límite de uso y token, explicados como si tuvieras 5 años con la pizzería del reel, y dos prompts para que Claude te los explique con tu propio proyecto. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 49,
-    "cover": "/recursos/covers/que-es-una-api-explicado-facil.webp",
-    "files": [
-      "API-10-palabras-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "voces-con-ia-que-suenan-reales",
-    "title": "¿Tu voz con IA suena a robot? 3 herramientas para voces que suenan reales",
-    "summary": "MiniMax Audio, Google AI Studio (la voz de Gemini) y ElevenLabs: para qué sirve cada una, qué tiene gratis y el paso a paso para crear tu voz, más un prompt para que el texto suene natural. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 50,
-    "cover": "/recursos/covers/voces-con-ia-que-suenan-reales.webp",
-    "files": [
-      "Voces-IA-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "instalar-claude-como-app",
-    "title": "¿Lo de Claude se queda en un chat? Instálalo como app (+ 10 apps para pedir hoy)",
-    "summary": "Cómo instalar un artefacto de Claude como app en Mac o Windows: requisitos, paso a paso, permisos y 10 ideas de apps con su prompt. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 51,
-    "cover": "/recursos/covers/instalar-claude-como-app.webp",
-    "files": [
-      "Claude-Apps-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "6-repos-que-puedes-vender",
-    "title": "¿No sabes qué vender con IA? 6 repos gratis que sí puedes cobrar",
-    "summary": "Seis proyectos de GitHub con licencia MIT: a quién ofrecer cada uno, cómo venderlo, qué revisar antes de cobrar y dos ejemplos con letra pequeña. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 52,
-    "cover": "/recursos/covers/6-repos-que-puedes-vender.webp",
-    "files": [
-      "6-repos-que-puedes-vender.pdf",
-      "prompt-revisar-licencia.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "colibri-ia-gigante-en-tu-pc",
-    "title": "¿Tu PC no aguanta una IA gigante? Colibri y qué modelo le cabe a tu RAM",
-    "summary": "Repo gratis escrito en C que deja en la RAM lo esencial del modelo y lee el resto desde tu SSD. Instalación en Windows, Mac y Linux, tabla de modelos por RAM y límites reales de velocidad y disco. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 53,
-    "cover": "/recursos/covers/colibri-ia-gigante-en-tu-pc.webp",
-    "files": [
-      "colibri-ia-gigante-guia.pdf",
-      "prompt-instalar-colibri.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "drones-cueva-neuroevolucion",
-    "title": "200 drones que no saben volar: así aprenden solos (simulador en Python)",
-    "summary": "Neuroevolución explicada con la corrida real del reel: 200 drones, una red de 68 pesos y un algoritmo genético que copia con errores a los que llegan más lejos. Tabla generación por generación, cómo correr el simulador y el visor en tu compu, y qué reglas cambiar. Guía completa para leer aquí; el simulador y el PDF se descargan con tu cuenta gratis.",
-    "position": 54,
-    "cover": "/recursos/covers/drones-cueva-neuroevolucion.webp",
-    "files": [
-      "drones_cueva.py",
-      "ver_drones.py",
-      "drones-cueva-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "claude-meetings-llamada-ventas",
-    "title": "Claude Meetings: que Claude trabaje en tu llamada de ventas",
-    "summary": "Claude entra a tu Google Meet como un participante más: toma notas, arma pizarras y la propuesta en un documento que tu equipo edita en vivo, y al colgar te deja transcripción, resumen y pendientes. Qué hace de verdad, quién lo tiene (Team y Enterprise, en beta), cómo activarlo y cómo usarlo con un cliente. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 55,
-    "cover": "/recursos/covers/claude-meetings-llamada-ventas.webp",
-    "files": [
-      "claude-meetings-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "sonido-claude-earshot",
-    "title": "Dale oídos a Claude: el flujo de sonido de mis reels",
-    "summary": "Claude edita bien pero no oye, por eso tus videos suenan mal. Las 3 piezas que uso en cada reel: earshot para que escuche y mida, efectos en cada corte y música de ElevenLabs con ducking bajo la voz. Comandos, la mezcla con ffmpeg y el prompt para Claude Code. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 56,
-    "cover": "/recursos/covers/sonido-claude-earshot.webp",
-    "files": [
-      "sonido-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "estudiar-con-ia-gemini-notebook",
-    "title": "Estudia con IA y tus apuntes: guía de Gemini Notebook",
-    "summary": "Si estudias y aun así vas raspando, convierte tus apuntes en explicaciones, tarjetas y cuestionarios con resultado. Paso a paso con Gemini Notebook (antes NotebookLM), prompts para preguntas clave, exámenes de años anteriores y casos, y un plan de 5 días. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 57,
-    "cover": "/recursos/covers/estudiar-con-ia-gemini-notebook.webp",
-    "files": [
-      "estudiar-con-ia-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "apinex-modelos-gratis",
-    "title": "Modelos de IA gratis con una sola API key: guía de APInex",
-    "summary": "Si cada mes pagas por tus API keys, así se prueba APInex: qué es gratis y con qué condiciones, los 11 modelos sin suscripción y cómo pegar la clave en Claude Code, Codex o tu app. Es un servicio de terceros. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 58,
-    "cover": "/recursos/covers/apinex-modelos-gratis.webp",
-    "files": [
-      "apinex-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "equipo-marketing-36-agentes",
-    "title": "Tu equipo de marketing con 36 agentes de IA en Claude Code",
-    "summary": "Si haces todo el marketing solo, aquí tienes los 36 agentes del video listos para copiar: investigan, crean, publican, responden y miden, y nada sale sin tu aprobación. Publicar y medir requiere conectar tus propias cuentas. Guía completa para leer aquí; el PDF, el .zip con los 36 archivos y el .md se descargan con tu cuenta gratis.",
-    "position": 59,
-    "cover": "/recursos/covers/equipo-marketing-36-agentes.webp",
-    "files": [
-      "equipo36-guia.pdf",
-      "equipo36-agentes.zip",
-      "equipo36-agentes.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "human-writing-prompt",
-    "title": "Human Writing Prompt: que ChatGPT deje de sonar a ChatGPT",
-    "summary": "Si todo lo que escribes con ChatGPT se nota a kilómetros, este es el prompt del video: lo pegas una vez en tus instrucciones personalizadas y ChatGPT deja las muletillas que lo delatan en todos tus chats. Guía completa para leer aquí; el PDF y el .md se descargan con tu cuenta gratis.",
-    "position": 60,
-    "cover": "/recursos/covers/human-writing-prompt.webp",
-    "files": [
-      "human-writing-prompt-guia.pdf",
-      "human-writing-prompt.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "blinda-tu-servidor",
-    "title": "Blinda tu servidor: la checklist de VPS que los bots no quieren que veas",
-    "summary": "Los bots prueban un servidor nuevo en segundos. Esta es la checklist del video para blindar tu VPS (Ubuntu, nginx y Docker): llaves SSH, UFW, el .env y los puertos de Docker que se saltan el firewall. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 61,
-    "cover": "/recursos/covers/blinda-tu-servidor.webp",
-    "files": [
-      "blinda-tu-servidor-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "borra-tus-datos-de-internet",
-    "title": "Tus datos están en sitios que ni conoces: 4 prompts para que Claude los borre",
-    "summary": "Tu dirección y tu teléfono están publicados en buscadores de personas. Estos son los 4 prompts del video para que Claude los encuentre, pida el borrado por ti con Claude in Chrome y lo revise cada semana. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 62,
-    "cover": "/recursos/covers/borra-tus-datos-de-internet.webp",
-    "files": [
-      "borra-tus-datos-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "celular-viejo-phonebox",
-    "title": "Tu celular viejo lleva años en un cajón: ponlo a trabajar gratis con PhoneBox",
-    "summary": "Convierte un Android viejo en un panel de escritorio para tu PC: temperatura y memoria en vivo, cierra apps congeladas con un toque, avisos de Claude Code con botón Allow y reloj de noche. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 63,
-    "cover": "/recursos/covers/celular-viejo-phonebox.webp",
-    "files": [
-      "celular-viejo-phonebox-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "landing-premium-20-senales",
-    "title": "Todos saben que tu landing la hizo ChatGPT: las 20 señales de IA y los 6 pasos para hacerla premium",
-    "summary": "La lista completa de las 20 señales de diseño que delatan una landing hecha con IA, cómo quitarlas y el prompt con los 6 pasos para que se vea premium. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
-    "position": 64,
-    "cover": "/recursos/covers/landing-premium-20-senales.webp",
-    "files": [
-      "landing-premium-20-senales-guia.pdf",
-      "prompt.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "amazon-ergo",
-    "title": "¿Sigues pagando caro por la IA? Amazon Ergo: qué es, cuánto cuesta y 3 formas de probarlo hoy",
-    "summary": "El primer modelo de pesos abiertos de Amazon (1,1 billones de parámetros): datos verificados, precio en Bedrock y 3 formas de probarlo (chat en Hugging Face, API en AWS Bedrock o en tus servidores). Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 65,
-    "cover": "/recursos/covers/amazon-ergo.webp",
-    "files": [
-      "amazon-ergo-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "ecc-claude-code-equipo",
-    "title": "¿Tu Claude Code trabaja solo? Instala ECC: 72 agentes, 328 skills y 99 comandos",
-    "summary": "El setup gratis y de código abierto para Claude Code con más estrellas en GitHub que el propio Claude Code: qué es y cómo instalarlo paso a paso, con datos revisados el 2 de diciembre de 2026. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 66,
-    "cover": "/recursos/covers/ecc-claude-code-equipo.webp",
-    "files": [
-      "ecc-claude-code-equipo-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "selfie-chatgpt",
-    "title": "¿Nunca le has visto la cara a ChatGPT? El prompt para que se tome una selfie",
-    "summary": "El prompt exacto para que ChatGPT se tome una foto a sí mismo, cómo usarlo en 3 pasos, variaciones y lo que me salió (5 de 5: un gato). Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 67,
-    "cover": "/recursos/covers/selfie-chatgpt.webp",
-    "files": [
-      "selfie-chatgpt-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "chatgpt-dots",
-    "title": "ChatGPT sacó Dots: cómo crear tu primer Dot (ya en el plan Plus de 20 dólares)",
-    "summary": "Qué es un Dot, quién lo tiene, cómo crearlo en 4 pasos, cómo ponerle límites y 5 objetivos para copiar. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 68,
-    "cover": "/recursos/covers/chatgpt-dots.webp",
-    "files": [
-      "chatgpt-dots-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "checklist-poscuantico",
-    "title": "Checklist poscuántico: blinda tu banco, tus mensajes y tus contraseñas",
-    "summary": "Qué pidió la NSA el 2 de diciembre de 2026, qué está en riesgo de verdad y un checklist de 8 pasos para proteger hoy tu banco, tus mensajes y tus contraseñas. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 69,
-    "cover": "/recursos/covers/checklist-poscuantico.webp",
-    "files": [
-      "checklist-poscuantico-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "off-grid-ia-sin-internet",
-    "title": "IA sin censura en tu móvil y sin internet: Off Grid paso a paso",
-    "summary": "Instala Off Grid (código abierto y gratis) y corre modelos de IA dentro de tu móvil: chat, imágenes, PDF y cámara en modo avión, sin cuenta y sin API key. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 70,
-    "cover": "/recursos/covers/off-grid-ia-sin-internet.webp",
-    "files": [
-      "off-grid-ia-sin-internet-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "personaje-vacio-chatgpt",
-    "title": "ChatGPT sabe cómo eres y nunca lo has visto: el personaje vacío que se transforma en ti",
-    "summary": "La imagen del personaje vacío, el prompt exacto para que ChatGPT lo convierta en ti usando solo tus conversaciones (sin fotos), cómo usarlo en 3 pasos, trucos si sale flojo y lo que me salió. Guía completa para leer aquí; el PDF y la imagen se descargan con tu cuenta gratis.",
-    "position": 71,
-    "cover": "/recursos/covers/personaje-vacio-chatgpt.webp",
-    "files": [
-      "personaje-vacio-chatgpt-guia.pdf",
-      "personaje-vacio.png"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "enjambre-neon-claude-code",
-    "title": "Un enjambre de Gemini 4 Neon dentro de Claude Code, con Opus 5.5 de jefe",
-    "summary": "Cómo Claude Opus 5.5 reparte tu tarea entre agentes Gemini 4 Neon que corren en paralelo con la Antigravity CLI de Google: qué necesitas, el prompt swarm-neon listo para pegar, los 3 pasos, los precios oficiales y sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 72,
-    "cover": "/recursos/covers/enjambre-neon-claude-code.webp",
-    "files": [
-      "enjambre-neon-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "sculta-blender-ia",
-    "title": "Sculta: un Blender gratis de 1,7 MB para tu IA, listo en un minuto",
-    "summary": "Sculta (antes Forma) es un motor 3D gratis y de código abierto hecho para agentes de IA: ~1,7 MB contra los 953 MB de Blender y 77× más rápido. La línea de instalación para Claude Code, los 3 pasos, las cifras reales y sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 73,
-    "cover": "/recursos/covers/sculta-blender-ia.webp",
-    "files": [
-      "sculta-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "locally-uncensored-ia-local",
-    "title": "Locally Uncensored: tu estudio de IA en tu PC, sin censura y sin internet",
-    "summary": "Locally Uncensored es una app gratis y de código abierto para usar IA en tu ordenador: chat, imágenes, video, edición de fotos y un agente de código, sin Docker ni terminal. Cómo instalarla, elegir un modelo que aguante tu PC, aprovechar Ollama o LM Studio y usarla sin conexión, con sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 74,
-    "cover": "/recursos/covers/locally-uncensored-ia-local.webp",
-    "files": [
-      "locally-uncensored-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "herdr-equipo-de-agentes",
-    "title": "Herdr: tu primer equipo de agentes con Claude Code y Codex",
-    "summary": "Herdr es una app gratis y de código abierto que corre Claude Code, Codex o cualquier agente de terminal en tu propio computador. Cómo instalarla, ver qué agente te necesita, hacer que uno lance a otro para revisar su trabajo y dejarlos corriendo aunque cierres la ventana. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 75,
-    "cover": "/recursos/covers/herdr-equipo-de-agentes.webp",
-    "files": [
-      "herdr-equipo-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "gafas-meta-claude-code",
-    "title": "Ray-Ban Meta + Claude Code: conecta tus gafas con VisionClaude",
-    "summary": "¿Tus gafas Meta solo toman fotos? Conéctalas (o tu iPhone) a Claude Code con VisionClaude, un proyecto de código abierto: requisitos, 5 pasos y permisos seguros. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 76,
-    "cover": "/recursos/covers/gafas-meta-claude-code.webp",
-    "files": [
-      "gafas-claude-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "dragon-articulado-claude-sculta",
-    "title": "Imprime un dragón articulado en 3D con Claude, aunque no sepas modelar",
-    "summary": "¿No sabes modelar en 3D? Pídele a Claude el dragón articulado con Sculta, un motor gratis y de código abierto: prompt, pasos, archivo 3mf y código del modelo. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
-    "position": 77,
-    "cover": "/recursos/covers/dragon-articulado-claude-sculta.webp",
-    "files": [
-      "sculta-dragon-guia.pdf",
-      "dragon.3mf",
-      "dragon.sculta",
-      "prompt.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "claude-duet-guia",
-    "title": "Claude Duet: el Claude que te escribe primero (cómo configurarlo y 10 metas)",
-    "summary": "¿Se te pasan correos y fechas? Claude Duet revisa tu correo y tu calendario, te escribe primero y te deja la respuesta lista: requisitos, 4 pasos, 10 metas para copiar y sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 78,
-    "cover": "/recursos/covers/claude-duet-guia.webp",
-    "files": [
-      "claude-duet-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "plugins5-chatgpt",
-    "title": "5 plugins de ChatGPT para dejar de hacerlo todo a mano",
-    "summary": "Gmail, Notion, Slack, Apify y Zernio dentro de ChatGPT: cómo conectar cada uno y un prompt listo para copiar en cada plugin. Apify da 5 USD de uso gratis al mes y Zernio es gratis hasta 2 cuentas. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 79,
-    "cover": "/recursos/covers/plugins5-chatgpt.webp",
-    "files": [
-      "plugins5-chatgpt-guia.pdf"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "linkedin-reclutadores",
-    "title": "Arregla tu LinkedIn con 3 prompts para que los reclutadores te encuentren",
-    "summary": "¿Mandas hojas de vida y nadie te responde? Tres prompts en ChatGPT, Claude o Grok te entrevistan, encuentran lo que te perjudica con los reclutadores y reescriben tu titular, tu Acerca de y tus mejores logros. Guía completa para leer aquí; el PDF y los prompts se descargan con tu cuenta gratis.",
-    "position": 80,
-    "cover": "/recursos/covers/linkedin-reclutadores.webp",
-    "files": [
-      "linkedin-perfil-guia.pdf",
-      "prompt.md"
-    ],
-    "extra": true
-  },
-  {
-    "slug": "echo-dot-claude-guia",
-    "title": "Echo Dot Assist: cámbiale el cerebro de Alexa por Claude (guía)",
-    "summary": "Convierte un Echo Dot viejo en un parlante de Home Assistant que responde con Claude: qué Echo sirve, qué necesitas, la instalación en 5 pasos, un prompt para Claude Code y los riesgos. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
-    "position": 81,
-    "cover": "/recursos/covers/echo-dot-claude-guia.webp",
-    "files": [
-      "echo-dot-claude-guia.pdf"
-    ],
-    "extra": true
-  }
+ {
+  "slug": "prompt-ia-objetiva",
+  "title": "Un prompt para evaluar tus ideas con evidencia",
+  "summary": "Pídele a la IA que revise tus supuestos, señale errores y explique qué información falta. Incluye cómo guardar la instrucción en ChatGPT.",
+  "position": 1,
+  "cover": "/recursos/covers/prompt-ia-objetiva.webp",
+  "file": "prompt-ia-objetiva.txt"
+ },
+ {
+  "slug": "formula-buen-prompt",
+  "title": "La fórmula de un buen prompt",
+  "summary": "Rol, contexto, tarea, formato y ejemplo: una fórmula sencilla y cinco prompts listos para copiar y adaptar.",
+  "position": 2,
+  "cover": "/recursos/covers/formula-buen-prompt.webp",
+  "file": "formula-buen-prompt.txt"
+ },
+ {
+  "slug": "videos-animados-claude",
+  "title": "Cómo hacer videos animados con Claude",
+  "summary": "De una idea a un MP4 con el skill video-pizarra: instalación, storyboard, animación, sonido y render. Sin suscripciones de edición; el uso del modelo puede tener costo.",
+  "position": 3,
+  "cover": "/recursos/covers/videos-animados-claude.webp",
+  "file": "videos-animados-claude.txt",
+  "revision": 2
+ },
+ {
+  "slug": "sistema-60-minutos-contenido-ia",
+  "title": "Sistema de 60 minutos para crear una semana de contenido con IA",
+  "summary": "De una idea a Reels, carrusel, historias y un calendario semanal listo para producir.",
+  "position": 4,
+  "cover": "/recursos/covers/sistema-60-minutos-contenido-ia.webp",
+  "file": "sistema-60-minutos-contenido-ia.txt",
+  "revision": 2
+ },
+ {
+  "slug": "10-automatizaciones-chatgpt",
+  "title": "10 recordatorios para programar en ChatGPT",
+  "summary": "Diez recordatorios listos para adaptar: contenido, estudio, pendientes y proyectos.",
+  "position": 5,
+  "cover": "/recursos/covers/10-automatizaciones-chatgpt.webp",
+  "file": "10-automatizaciones-chatgpt.txt"
+ },
+ {
+  "slug": "ia-primer-paso",
+  "title": "IA: primer paso",
+  "summary": "Empieza con un problema real y una estructura sencilla para obtener mejores respuestas.",
+  "position": 6,
+  "cover": "/recursos/covers/ia-primer-paso.webp",
+  "file": "ia-primer-paso.txt"
+ },
+ {
+  "slug": "mejores-resultados-ia",
+  "title": "Plantilla para explicar mejor tu tarea a una IA",
+  "summary": "Explica tu situación, define el objetivo y pide el formato que necesitas.",
+  "position": 7,
+  "cover": "/recursos/covers/mejores-resultados-ia.webp",
+  "file": "mejores-resultados-ia.txt"
+ },
+ {
+  "slug": "30-atajos-imagenes-ia",
+  "title": "30 atajos para crear imágenes con IA",
+  "summary": "Explora treinta direcciones visuales para productos, escenas y personajes.",
+  "position": 8,
+  "cover": "/recursos/covers/30-atajos-imagenes-ia.webp",
+  "file": "30-atajos-imagenes-ia.txt",
+  "revision": 2
+ },
+ {
+  "slug": "plantilla-google-flow",
+  "title": "Plantilla para crear imágenes en Google Flow",
+  "summary": "Define el sujeto, la escena, el estilo, la iluminación y el encuadre de cada imagen.",
+  "position": 9,
+  "cover": "/recursos/covers/plantilla-google-flow.webp",
+  "file": "plantilla-google-flow.txt"
+ },
+ {
+  "slug": "google-flow-principiantes",
+  "title": "Google Flow para principiantes",
+  "summary": "Crea tu primer proyecto, trabaja con referencias y mejora tus imágenes y videos.",
+  "position": 10,
+  "cover": "/recursos/covers/google-flow-principiantes.webp",
+  "file": "google-flow-principiantes.txt",
+  "revision": 2
+ },
+ {
+  "slug": "higgsfield-guia",
+  "title": "Higgsfield: crea tu influencer de IA gratis (guía oct 2026)",
+  "summary": "Registrándote tienes créditos gratis para tu primer influencer de IA y un video con Genjutsu, sin tarjeta. Planes desde $15 al mes. Enlace de afiliado.",
+  "position": 11,
+  "cover": "/recursos/covers/higgsfield-guia.webp",
+  "extra": true,
+  "revision": 3
+ },
+ {
+  "slug": "repositorio-github",
+  "title": "Qué es un repositorio en GitHub: ejemplos y ejercicios",
+  "summary": "Entiende qué es un repositorio, para qué sirve y practica con seis ejercicios: crea el tuyo, haz commits, usa ramas y deshaz errores.",
+  "position": 12,
+  "cover": "/recursos/covers/repositorio-github.webp",
+  "extra": true,
+  "revision": 2
+ },
+ {
+  "slug": "skills-claude-guia",
+  "title": "5 recursos de skills para llevar Claude más allá del chat",
+  "summary": "Enlaces, requisitos y prompts para explorar prospectos, ventas, diseño web, miniaturas y agentes con Claude.",
+  "position": 13,
+  "cover": "/recursos/covers/skills-claude-guia.webp",
+  "extra": true,
+  "revision": 2
+ },
+ {
+  "slug": "mods-claude-guia",
+  "title": "9 mods de Claude Code que debes probar: la guía en PDF",
+  "summary": "Nueve complementos que cambian cómo se ve y cómo trabaja Claude Code. Guía en español con instalación, avisos y dos prompts. Descarga gratis con tu cuenta.",
+  "position": 14,
+  "cover": "/recursos/covers/mods-claude-guia.webp",
+  "file": "guia-9-mods-claude.pdf",
+  "extra": true,
+  "revision": 2
+ },
+ {
+  "slug": "foto-escritorio-minijuego",
+  "title": "De la foto de tu escritorio a un minijuego",
+  "summary": "Guía práctica para intentarlo con Gemini 4 Argon: foto, prompt inicial, cinco comprobaciones y mejoras de una en una. Empieza en 2D.",
+  "position": 15,
+  "cover": "/recursos/covers/foto-escritorio-minijuego.webp",
+  "extra": true,
+  "revision": 2
+ },
+ {
+  "slug": "toolkit-14-herramientas",
+  "title": "TOOLKIT: 14 herramientas de IA y la función de cada una",
+  "summary": "De guardar un enlace a distribuir un recurso: qué hace cada herramienta, entrada y salida, pasos de inicio, ejemplos, límites, plantilla de calendario y prompts. Descargas con tu cuenta.",
+  "position": 16,
+  "cover": "/recursos/covers/toolkit-14-herramientas.webp",
+  "files": [
+   "TOOLKIT-14-herramientas.pdf",
+   "TOOLKIT-14-herramientas.md",
+   "calendario-contenido.csv",
+   "prompts-toolkit.md"
+  ],
+  "extra": true,
+  "revision": 2
+ },
+ {
+  "slug": "contexto-claude",
+  "title": "CONTEXTO: organiza tus instrucciones para trabajar mejor con Claude",
+  "summary": "Cinco cambios con antes y después, mapa de componentes, checklist, plantilla de CLAUDE.md, prompt de auditoría en modo lectura y un método para comparar resultados. Descargas con tu cuenta.",
+  "position": 17,
+  "cover": "/recursos/covers/contexto-claude.webp",
+  "files": [
+   "CONTEXTO-guia.pdf",
+   "CONTEXTO-guia.md",
+   "checklist-contexto.md",
+   "prompt-auditoria-contexto.md"
+  ],
+  "extra": true,
+  "revision": 2
+ },
+ {
+  "slug": "mcp-agente-programacion",
+  "title": "4 MCP para ampliar tu agente de programación",
+  "summary": "Context7, Chrome DevTools, Supabase y Vercel: instalación para Claude Code y Codex, pruebas de comprobación, ocho prompts y un ejercicio completo. Descargas con tu cuenta.",
+  "position": 18,
+  "cover": "/recursos/covers/mcp-agente-programacion.webp",
+  "files": [
+   "guia-4-mcp.pdf",
+   "guia-4-mcp.md",
+   "checklist-4-mcp.md",
+   "prompts-4-mcp.md"
+  ],
+  "extra": true,
+  "revision": 2
+ },
+ {
+  "slug": "markitdown-claude",
+  "title": "MarkItDown + Claude: convierte tus documentos a Markdown paso a paso",
+  "summary": "Instala MarkItDown, convierte tu primer documento y trabaja con el resultado en Claude, con prompts, checklist y soluciones rápidas. Descargas con tu cuenta.",
+  "position": 19,
+  "cover": "/recursos/covers/markitdown-claude.webp",
+  "files": [
+   "guia-markitdown-claude.pdf",
+   "guia-markitdown-claude.md",
+   "acta-de-ejemplo.docx",
+   "acta-de-ejemplo.md"
+  ],
+  "extra": true,
+  "revision": 2
+ },
+ {
+  "slug": "sistema-administracion",
+  "title": "SISTEMA: ¿qué parte de tu administración te quita más tiempo?",
+  "summary": "Diez preguntas, otras por proceso y una matriz de puntaje para elegir por dónde empezar a automatizar tu administración. Descargas con tu cuenta.",
+  "position": 20,
+  "cover": "/recursos/covers/sistema-administracion.webp",
+  "files": [
+   "sistema-guia.pdf",
+   "sistema-guia.md",
+   "plantilla-diagnostico.csv"
+  ],
+  "extra": true,
+  "revision": 2
+ },
+ {
+  "slug": "ag-finance",
+  "title": "AG Finance: controla tus finanzas personales con Claude, Gmail y Google Sheets",
+  "summary": "Un prompt que arma tu Sheet de gastos desde Gmail y un dashboard con vencimientos, cobros fijos y ojito de privacidad. Prompt y guía en PDF con tu cuenta.",
+  "position": 21,
+  "cover": "/recursos/covers/ag-finance.webp",
+  "files": [
+   "ag-finance-guia.pdf",
+   "ag-finance-prompt.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "cua-computador-agente",
+  "title": "Dale un computador a tu agente con CUA",
+  "summary": "Cómo instalar CUA, conectar Claude Code, Codex u otro agente a un escritorio y hacer una primera prueba verificable. Guía PDF y checklist con tu cuenta.",
+  "position": 22,
+  "cover": "/recursos/covers/cua-computador-agente.webp",
+  "files": [
+   "guia-cua.pdf",
+   "guia-cua.md",
+   "checklist-cua.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "edita-videos-claude-code",
+  "title": "Edita videos con Claude Code: guía, prompts y plantilla de estilo",
+  "summary": "Organiza tu proyecto, convierte referencias en reglas concretas y prepara tu primera edición con 3 prompts y una plantilla STYLE.md. Descargas con tu cuenta.",
+  "position": 23,
+  "cover": "/recursos/covers/edita-videos-claude-code.webp",
+  "files": [
+   "Guia-EDICION-Claude.pdf",
+   "Guia-EDICION-Claude.md",
+   "STYLE.md",
+   "Prompts-EDICION.txt"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "diseno-mejora-webs-claude",
+  "title": "DISEÑO: guía para mejorar tus webs con Claude",
+  "summary": "Qué skill o MCP instalar primero, cómo configurarlo y cómo aplicarlo a un proyecto real, con BRIEF.md y cuatro prompts. Descargas con tu cuenta.",
+  "position": 24,
+  "cover": "/recursos/covers/diseno-mejora-webs-claude.webp",
+  "files": [
+   "Guia-DISENO-Claude.pdf",
+   "Guia-DISENO-Claude.md",
+   "BRIEF.md",
+   "Prompts-DISENO.txt"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "harvey-agente-correos",
+  "title": "HARVEY: configura tu agente y revisa los primeros correos",
+  "summary": "Configura Harvey para tu negocio con aprobación manual y revisa tres borradores antes de enviar: guía PDF, Brief y cuatro prompts. Descargas con tu cuenta.",
+  "position": 25,
+  "cover": "/recursos/covers/harvey-agente-correos.webp",
+  "files": [
+   "Guia-HARVEY.pdf",
+   "Guia-HARVEY.md",
+   "Brief-HARVEY.md",
+   "Prompts-HARVEY.txt"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "fotos-chatgpt-prompts",
+  "title": "5 prompts para mejorar tus fotos con ChatGPT",
+  "summary": "Cinco prompts listos para copiar: acabado profesional, luz, fondo, color y encuadre. PDF para el celular y versión editable. Descargas con tu cuenta.",
+  "position": 26,
+  "cover": "/recursos/covers/fotos-chatgpt-prompts.webp",
+  "files": [
+   "5-prompts-mejorar-fotos-chatgpt.pdf",
+   "5-prompts-mejorar-fotos-chatgpt.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "tres-repos-antes-de-pagar-web",
+  "title": "3 repositorios de GitHub para mirar antes de pagar tu próxima web",
+  "summary": "FreeDomain, Free for Dev y Awesome Selfhosted: qué ofrece cada uno, qué revisar y una checklist. PDF para el celular y versión editable. Descargas con tu cuenta.",
+  "position": 27,
+  "cover": "/recursos/covers/tres-repos-antes-de-pagar-web.webp",
+  "files": [
+   "3-repositorios-antes-de-pagar-web.pdf",
+   "3-repositorios-antes-de-pagar-web.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "teleprompter-studio-guia",
+  "title": "Cómo grabar tus videos con teleprompter gratis",
+  "summary": "Guía visual de Teleprompter Studio, la app web gratuita para grabarte leyendo tu guion desde el celular: preparar, grabar y guardar tu video. PDF y versión editable. Descargas con tu cuenta.",
+  "position": 28,
+  "cover": "/recursos/covers/teleprompter-studio-guia.webp",
+  "files": [
+   "Guia-Teleprompter-Studio.pdf",
+   "Guia-Teleprompter-Studio.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "photocraft-photoshop-gratis",
+  "title": "PhotoCraft: el Photoshop gratis y de código abierto que Claude puede manejar",
+  "summary": "Qué es PhotoCraft, cómo descargarlo para Windows, Mac o Linux, abrir tus PSD y conectarlo a Claude por MCP. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+  "position": 29,
+  "cover": "/recursos/covers/photocraft-photoshop-gratis.webp",
+  "files": [
+   "PhotoCraft-guia.pdf",
+   "prompt-photocraft-claude.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "ai-job-search-claude-code",
+  "title": "AI Job Search: el framework gratis que convierte Claude Code en tu asistente para conseguir trabajo",
+  "summary": "Cómo instalar AI Job Search y usar /setup, /scrape, /apply e /interview para postular con CV y carta a medida revisados por un segundo agente. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+  "position": 30,
+  "cover": "/recursos/covers/ai-job-search-claude-code.webp",
+  "files": [
+   "AIJobSearch-guia.pdf",
+   "prompt-ai-job-search.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "find-skills-claude-code",
+  "title": "find-skills: la skill nº 1 de skills.sh que busca e instala la skill que le falta a Claude Code",
+  "summary": "Cómo instalar find-skills, pedirle la skill que necesitas, revisarla antes de instalar y las 10 skills más instaladas del directorio. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+  "position": 31,
+  "cover": "/recursos/covers/find-skills-claude-code.webp",
+  "files": [
+   "FindSkills-guia.pdf",
+   "prompt-find-skills.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "wifi-lento-claude",
+  "title": "¿Pagas 300 megas y te llegan 90? El prompt para que Claude revise tu wifi y los 3 ajustes del router",
+  "summary": "El prompt exacto para pedirle a Claude que revise tu wifi y cómo revisar tú mismo el canal, WMM y la banda de 5 GHz. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+  "position": 32,
+  "cover": "/recursos/covers/wifi-lento-claude.webp",
+  "files": [
+   "WifiClaude-guia.pdf",
+   "prompt-wifi-claude.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "github-trucos-url",
+  "title": "4 trucos si no entiendes nada de GitHub: cambia una palabra en la URL",
+  "summary": "Siete trucos para entender cualquier repositorio sin leer el código: gitreverse, gitdiagram, gitingest, gitmcp, DeepWiki, la tecla punto y .patch. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+  "position": 33,
+  "cover": "/recursos/covers/github-trucos-url.webp",
+  "files": [
+   "GitHub-trucos-guia.pdf",
+   "prompt-github-ingest.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "llm-council-claude",
+  "title": "¿Claude te da la razón en todo? LLM Council: 5 asesores y un veredicto",
+  "summary": "Cómo instalar y usar LLM Council, la skill gratis que pasa tu decisión por 5 asesores de IA que se revisan entre sí y te dan un veredicto con un paso claro. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+  "position": 34,
+  "cover": "/recursos/covers/llm-council-claude.webp",
+  "files": [
+   "LLMCouncil-guia.pdf",
+   "prompt-llm-council.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "moneyprinterturbo-videos",
+  "title": "¿Pasas horas editando cada video? MoneyPrinterTurbo los hace solo",
+  "summary": "Cómo instalar y configurar MoneyPrinterTurbo, la herramienta gratis y de código abierto que de un solo tema saca el guion, los clips, la voz, los subtítulos y la música, y hasta publica el video. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+  "position": 35,
+  "cover": "/recursos/covers/moneyprinterturbo-videos.webp",
+  "files": [
+   "MoneyPrinterTurbo-guia.pdf",
+   "prompt-moneyprinterturbo.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "youdash-youtube-carplay",
+  "title": "¿Tu carro no tiene YouTube? YouDash lo pone en tu CarPlay",
+  "summary": "Qué es YouDash, el proyecto gratis y de código abierto que pone la app de YouTube de verdad en la pantalla de CarPlay, con teclado y sin anuncios. Explicado para principiantes: qué necesitas para instalarlo y cómo empezar. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+  "position": 36,
+  "cover": "/recursos/covers/youdash-youtube-carplay.webp",
+  "files": [
+   "YouDash-guia.pdf",
+   "prompt-youdash.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "prompts-estilo-gta",
+  "title": "5 prompts estilo GTA con tu propia foto",
+  "summary": "Los 5 prompts del carrusel para convertir tu foto en personaje estilo GTA (pantalla de carga, yate, póster, muscle car y cinco viñetas) más el ajuste para conservar tu rostro. Guía completa para leer aquí; el PDF y los prompts editables se descargan con tu cuenta gratis.",
+  "position": 37,
+  "cover": "/recursos/covers/prompts-estilo-gta.webp",
+  "files": [
+   "GTA-prompts-guia.pdf",
+   "prompts-estilo-gta.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "claude-solidcraft-cad",
+  "title": "Claude diseña tus piezas 3D con SolidCraft",
+  "summary": "Configuración paso a paso para conectar Claude Code con SolidCraft, la app de CAD gratis y de código abierto, y 3 prompts para tu primera pieza (soporte para el celular, caja con tapa y gancho). Guía completa para leer aquí; el PDF y los prompts editables se descargan con tu cuenta gratis.",
+  "position": 38,
+  "cover": "/recursos/covers/claude-solidcraft-cad.webp",
+  "files": [
+   "SolidCraft-Claude-guia.pdf",
+   "prompts-solidcraft.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "11-certificados-gratis",
+  "title": "11 certificados gratis para tu currículum",
+  "summary": "Deloitte, Mastercard, BCG, Tata, J.P. Morgan, Kaggle y más: el enlace oficial, el tiempo y qué te da cada uno, unas 30 horas en total. Guía completa para leer aquí; el PDF y la lista de enlaces se descargan con tu cuenta gratis.",
+  "position": 39,
+  "cover": "/recursos/covers/11-certificados-gratis.webp",
+  "files": [
+   "11-certificados-gratis-guia.pdf",
+   "enlaces-certificados.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "ruta-estudio-2027",
+  "title": "Qué estudiar en 2027 antes de que la IA te gane",
+  "summary": "La ruta que yo seguiría en datos, IA y machine learning, y ciberseguridad: los datos que lo respaldan con su fuente, cursos gratis en orden y un proyecto de portafolio para cada carrera. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+  "position": 40,
+  "cover": "/recursos/covers/ruta-estudio-2027.webp",
+  "files": [
+   "ruta-estudio-2027-guia.pdf",
+   "prompt-ruta-estudio.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "reanimate-copia-animaciones",
+  "title": "Reanimate: copia cualquier animación con Claude Code",
+  "summary": "Qué es Reanimate, la skill gratis y de código abierto para Claude Code que graba una animación, la reconstruye en tu código y la compara fotograma por fotograma hasta que se mueve igual. Cómo instalarla, los prompts para usarla y sus límites. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+  "position": 41,
+  "cover": "/recursos/covers/reanimate-copia-animaciones.webp",
+  "files": [
+   "reanimate-guia.pdf",
+   "prompt-reanimate.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "sketch-to-3d-claude",
+  "title": "Sketch to 3D: Claude dibuja tu producto 3D gratis",
+  "summary": "Qué es Sketch to 3D, la skill gratis y de código abierto (MIT) para Claude que convierte cualquier modelo 3D en un boceto de marcador que se dibuja solo, como lo haría un diseñador, y luego lo convierte en el render real, en video de cualquier tamaño o en vivo en tu web. Cómo instalarla, los prompts para usarla y sus límites. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+  "position": 42,
+  "cover": "/recursos/covers/sketch-to-3d-claude.webp",
+  "files": [
+   "sketch-to-3d-guia.pdf",
+   "prompt-sketch-to-3d.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "raea-render-gpu",
+  "title": "raea: probé el motor que renderiza tus videos 7× más rápido, gratis",
+  "summary": "Qué es raea (Render Anything Engine), el motor gratis que dibuja tus videos de React en tu propia tarjeta gráfica, sin navegador. Las pruebas que hice en mi PC (de 127 s a 17 s en un reel completo), cómo instalarlo en Windows, Mac o Linux, el prompt para tu primer video y lo que debes saber antes de usarlo. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+  "position": 43,
+  "cover": "/recursos/covers/raea-render-gpu.webp",
+  "files": [
+   "raea-guia.pdf",
+   "prompt-raea.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "10-herramientas-animacion-github",
+  "title": "10 herramientas gratis de GitHub para animar lo que imaginas (y por dónde empezar)",
+  "summary": "Las 10 herramientas de animación gratuitas y de código abierto del carrusel, con su enlace y una ruta para elegir por dónde empezar: dibujo 2D, movimiento para tu web, captura de movimiento, efectos y VFX. Datos de GitHub al 24 de noviembre de 2026. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 44,
+  "cover": "/recursos/covers/10-herramientas-animacion-github.webp",
+  "files": [
+   "animacion-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "stiksound-stickers-con-sonido",
+  "title": "¿Tus stickers están mudos? StikSound les pone el sonido de cualquier meme",
+  "summary": "Cómo usar StikSound, la herramienta gratis y de código abierto que junta tu sticker con hasta 5 o 10 segundos del sonido de cualquier meme, paso a paso, y cómo llevarlo a WhatsApp. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 45,
+  "cover": "/recursos/covers/stiksound-stickers-con-sonido.webp",
+  "files": [
+   "StikSound-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "checklist-legal-lanzar-app",
+  "title": "¿Tu app hecha con IA te puede meter en líos legales? 35 puntos para pedirle a Claude antes de lanzar",
+  "summary": "Los 35 puntos legales y técnicos que debes revisar antes de lanzar una app hecha con IA (privacidad, términos, cookies, pagos, marketing, accesibilidad, licencias y datos de usuarios), en 7 bloques, y un prompt listo para que Claude Code revise tu app. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+  "position": 46,
+  "cover": "/recursos/covers/checklist-legal-lanzar-app.webp",
+  "files": [
+   "Checklist-legal-guia.pdf",
+   "prompt.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "claude-como-tu-agente",
+  "title": "¿Tu IA solo te dice cómo? Haz que Claude sea tu agente (y el pago lo apruebas tú)",
+  "summary": "La diferencia entre el modo chat y el modo agente, dónde está (Claude en Chrome, Cowork y Claude Code), los 3 modos de permiso, lo que Claude nunca hace por ti y prompts listos para copiar. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 47,
+  "cover": "/recursos/covers/claude-como-tu-agente.webp",
+  "files": [
+   "Claude-agente-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "que-claude-no-rompa-tu-proyecto",
+  "title": "¿Claude te tumbó la app? 6 capas para que Claude Code nunca rompa tu proyecto",
+  "summary": "Los checkpoints y /rewind de Claude Code, Git antes de cada cambio grande, pruebas y producción separados, permisos que bloquean comandos peligrosos, respaldos que sí sirven y las reglas de seguridad para tu CLAUDE.md. Y qué hacer si ya se rompió. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 48,
+  "cover": "/recursos/covers/que-claude-no-rompa-tu-proyecto.webp",
+  "files": [
+   "Respaldo-Claude-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "que-es-una-api-explicado-facil",
+  "title": "¿Te dicen API y no entiendes? 10 palabras de programación explicadas como si tuvieras 5 años",
+  "summary": "API, frontend, backend, base de datos, servidor, bug, deploy, Git, límite de uso y token, explicados como si tuvieras 5 años con la pizzería del reel, y dos prompts para que Claude te los explique con tu propio proyecto. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 49,
+  "cover": "/recursos/covers/que-es-una-api-explicado-facil.webp",
+  "files": [
+   "API-10-palabras-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "voces-con-ia-que-suenan-reales",
+  "title": "¿Tu voz con IA suena a robot? 3 herramientas para voces que suenan reales",
+  "summary": "MiniMax Audio, Google AI Studio (la voz de Gemini) y ElevenLabs: para qué sirve cada una, qué tiene gratis y el paso a paso para crear tu voz, más un prompt para que el texto suene natural. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 50,
+  "cover": "/recursos/covers/voces-con-ia-que-suenan-reales.webp",
+  "files": [
+   "Voces-IA-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "instalar-claude-como-app",
+  "title": "¿Lo de Claude se queda en un chat? Instálalo como app (+ 10 apps para pedir hoy)",
+  "summary": "Cómo instalar un artefacto de Claude como app en Mac o Windows: requisitos, paso a paso, permisos y 10 ideas de apps con su prompt. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 51,
+  "cover": "/recursos/covers/instalar-claude-como-app.webp",
+  "files": [
+   "Claude-Apps-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "6-repos-que-puedes-vender",
+  "title": "¿No sabes qué vender con IA? 6 repos gratis que sí puedes cobrar",
+  "summary": "Seis proyectos de GitHub con licencia MIT: a quién ofrecer cada uno, cómo venderlo, qué revisar antes de cobrar y dos ejemplos con letra pequeña. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 52,
+  "cover": "/recursos/covers/6-repos-que-puedes-vender.webp",
+  "files": [
+   "6-repos-que-puedes-vender.pdf",
+   "prompt-revisar-licencia.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "colibri-ia-gigante-en-tu-pc",
+  "title": "¿Tu PC no aguanta una IA gigante? Colibri y qué modelo le cabe a tu RAM",
+  "summary": "Repo gratis escrito en C que deja en la RAM lo esencial del modelo y lee el resto desde tu SSD. Instalación en Windows, Mac y Linux, tabla de modelos por RAM y límites reales de velocidad y disco. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 53,
+  "cover": "/recursos/covers/colibri-ia-gigante-en-tu-pc.webp",
+  "files": [
+   "colibri-ia-gigante-guia.pdf",
+   "prompt-instalar-colibri.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "drones-cueva-neuroevolucion",
+  "title": "200 drones que no saben volar: así aprenden solos (simulador en Python)",
+  "summary": "Neuroevolución explicada con la corrida real del reel: 200 drones, una red de 68 pesos y un algoritmo genético que copia con errores a los que llegan más lejos. Tabla generación por generación, cómo correr el simulador y el visor en tu compu, y qué reglas cambiar. Guía completa para leer aquí; el simulador y el PDF se descargan con tu cuenta gratis.",
+  "position": 54,
+  "cover": "/recursos/covers/drones-cueva-neuroevolucion.webp",
+  "files": [
+   "drones_cueva.py",
+   "ver_drones.py",
+   "drones-cueva-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "claude-meetings-llamada-ventas",
+  "title": "Claude Meetings: que Claude trabaje en tu llamada de ventas",
+  "summary": "Claude entra a tu Google Meet como un participante más: toma notas, arma pizarras y la propuesta en un documento que tu equipo edita en vivo, y al colgar te deja transcripción, resumen y pendientes. Qué hace de verdad, quién lo tiene (Team y Enterprise, en beta), cómo activarlo y cómo usarlo con un cliente. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 55,
+  "cover": "/recursos/covers/claude-meetings-llamada-ventas.webp",
+  "files": [
+   "claude-meetings-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "sonido-claude-earshot",
+  "title": "Dale oídos a Claude: el flujo de sonido de mis reels",
+  "summary": "Claude edita bien pero no oye, por eso tus videos suenan mal. Las 3 piezas que uso en cada reel: earshot para que escuche y mida, efectos en cada corte y música de ElevenLabs con ducking bajo la voz. Comandos, la mezcla con ffmpeg y el prompt para Claude Code. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 56,
+  "cover": "/recursos/covers/sonido-claude-earshot.webp",
+  "files": [
+   "sonido-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "estudiar-con-ia-gemini-notebook",
+  "title": "Estudia con IA y tus apuntes: guía de Gemini Notebook",
+  "summary": "Si estudias y aun así vas raspando, convierte tus apuntes en explicaciones, tarjetas y cuestionarios con resultado. Paso a paso con Gemini Notebook (antes NotebookLM), prompts para preguntas clave, exámenes de años anteriores y casos, y un plan de 5 días. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 57,
+  "cover": "/recursos/covers/estudiar-con-ia-gemini-notebook.webp",
+  "files": [
+   "estudiar-con-ia-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "apinex-modelos-gratis",
+  "title": "Modelos de IA gratis con una sola API key: guía de APInex",
+  "summary": "Si cada mes pagas por tus API keys, así se prueba APInex: qué es gratis y con qué condiciones, los 11 modelos sin suscripción y cómo pegar la clave en Claude Code, Codex o tu app. Es un servicio de terceros. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 58,
+  "cover": "/recursos/covers/apinex-modelos-gratis.webp",
+  "files": [
+   "apinex-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "equipo-marketing-36-agentes",
+  "title": "Tu equipo de marketing con 36 agentes de IA en Claude Code",
+  "summary": "Si haces todo el marketing solo, aquí tienes los 36 agentes del video listos para copiar: investigan, crean, publican, responden y miden, y nada sale sin tu aprobación. Publicar y medir requiere conectar tus propias cuentas. Guía completa para leer aquí; el PDF, el .zip con los 36 archivos y el .md se descargan con tu cuenta gratis.",
+  "position": 59,
+  "cover": "/recursos/covers/equipo-marketing-36-agentes.webp",
+  "files": [
+   "equipo36-guia.pdf",
+   "equipo36-agentes.zip",
+   "equipo36-agentes.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "human-writing-prompt",
+  "title": "Human Writing Prompt: que ChatGPT deje de sonar a ChatGPT",
+  "summary": "Si todo lo que escribes con ChatGPT se nota a kilómetros, este es el prompt del video: lo pegas una vez en tus instrucciones personalizadas y ChatGPT deja las muletillas que lo delatan en todos tus chats. Guía completa para leer aquí; el PDF y el .md se descargan con tu cuenta gratis.",
+  "position": 60,
+  "cover": "/recursos/covers/human-writing-prompt.webp",
+  "files": [
+   "human-writing-prompt-guia.pdf",
+   "human-writing-prompt.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "blinda-tu-servidor",
+  "title": "Blinda tu servidor: la checklist de VPS que los bots no quieren que veas",
+  "summary": "Los bots prueban un servidor nuevo en segundos. Esta es la checklist del video para blindar tu VPS (Ubuntu, nginx y Docker): llaves SSH, UFW, el .env y los puertos de Docker que se saltan el firewall. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 61,
+  "cover": "/recursos/covers/blinda-tu-servidor.webp",
+  "files": [
+   "blinda-tu-servidor-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "borra-tus-datos-de-internet",
+  "title": "Tus datos están en sitios que ni conoces: 4 prompts para que Claude los borre",
+  "summary": "Tu dirección y tu teléfono están publicados en buscadores de personas. Estos son los 4 prompts del video para que Claude los encuentre, pida el borrado por ti con Claude in Chrome y lo revise cada semana. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 62,
+  "cover": "/recursos/covers/borra-tus-datos-de-internet.webp",
+  "files": [
+   "borra-tus-datos-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "celular-viejo-phonebox",
+  "title": "Tu celular viejo lleva años en un cajón: ponlo a trabajar gratis con PhoneBox",
+  "summary": "Convierte un Android viejo en un panel de escritorio para tu PC: temperatura y memoria en vivo, cierra apps congeladas con un toque, avisos de Claude Code con botón Allow y reloj de noche. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 63,
+  "cover": "/recursos/covers/celular-viejo-phonebox.webp",
+  "files": [
+   "celular-viejo-phonebox-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "landing-premium-20-senales",
+  "title": "Todos saben que tu landing la hizo ChatGPT: las 20 señales de IA y los 6 pasos para hacerla premium",
+  "summary": "La lista completa de las 20 señales de diseño que delatan una landing hecha con IA, cómo quitarlas y el prompt con los 6 pasos para que se vea premium. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+  "position": 64,
+  "cover": "/recursos/covers/landing-premium-20-senales.webp",
+  "files": [
+   "landing-premium-20-senales-guia.pdf",
+   "prompt.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "amazon-ergo",
+  "title": "¿Sigues pagando caro por la IA? Amazon Ergo: qué es, cuánto cuesta y 3 formas de probarlo hoy",
+  "summary": "El primer modelo de pesos abiertos de Amazon (1,1 billones de parámetros): datos verificados, precio en Bedrock y 3 formas de probarlo (chat en Hugging Face, API en AWS Bedrock o en tus servidores). Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 65,
+  "cover": "/recursos/covers/amazon-ergo.webp",
+  "files": [
+   "amazon-ergo-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "ecc-claude-code-equipo",
+  "title": "¿Tu Claude Code trabaja solo? Instala ECC: 72 agentes, 328 skills y 99 comandos",
+  "summary": "El setup gratis y de código abierto para Claude Code con más estrellas en GitHub que el propio Claude Code: qué es y cómo instalarlo paso a paso, con datos revisados el 2 de diciembre de 2026. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 66,
+  "cover": "/recursos/covers/ecc-claude-code-equipo.webp",
+  "files": [
+   "ecc-claude-code-equipo-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "selfie-chatgpt",
+  "title": "¿Nunca le has visto la cara a ChatGPT? El prompt para que se tome una selfie",
+  "summary": "El prompt exacto para que ChatGPT se tome una foto a sí mismo, cómo usarlo en 3 pasos, variaciones y lo que me salió (5 de 5: un gato). Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 67,
+  "cover": "/recursos/covers/selfie-chatgpt.webp",
+  "files": [
+   "selfie-chatgpt-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "chatgpt-dots",
+  "title": "ChatGPT sacó Dots: cómo crear tu primer Dot (ya en el plan Plus de 20 dólares)",
+  "summary": "Qué es un Dot, quién lo tiene, cómo crearlo en 4 pasos, cómo ponerle límites y 5 objetivos para copiar. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 68,
+  "cover": "/recursos/covers/chatgpt-dots.webp",
+  "files": [
+   "chatgpt-dots-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "checklist-poscuantico",
+  "title": "Checklist poscuántico: blinda tu banco, tus mensajes y tus contraseñas",
+  "summary": "Qué pidió la NSA el 2 de diciembre de 2026, qué está en riesgo de verdad y un checklist de 8 pasos para proteger hoy tu banco, tus mensajes y tus contraseñas. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 69,
+  "cover": "/recursos/covers/checklist-poscuantico.webp",
+  "files": [
+   "checklist-poscuantico-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "off-grid-ia-sin-internet",
+  "title": "IA sin censura en tu móvil y sin internet: Off Grid paso a paso",
+  "summary": "Instala Off Grid (código abierto y gratis) y corre modelos de IA dentro de tu móvil: chat, imágenes, PDF y cámara en modo avión, sin cuenta y sin API key. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 70,
+  "cover": "/recursos/covers/off-grid-ia-sin-internet.webp",
+  "files": [
+   "off-grid-ia-sin-internet-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "personaje-vacio-chatgpt",
+  "title": "ChatGPT sabe cómo eres y nunca lo has visto: el personaje vacío que se transforma en ti",
+  "summary": "La imagen del personaje vacío, el prompt exacto para que ChatGPT lo convierta en ti usando solo tus conversaciones (sin fotos), cómo usarlo en 3 pasos, trucos si sale flojo y lo que me salió. Guía completa para leer aquí; el PDF y la imagen se descargan con tu cuenta gratis.",
+  "position": 71,
+  "cover": "/recursos/covers/personaje-vacio-chatgpt.webp",
+  "files": [
+   "personaje-vacio-chatgpt-guia.pdf",
+   "personaje-vacio.png"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "enjambre-neon-claude-code",
+  "title": "Un enjambre de Gemini 4 Neon dentro de Claude Code, con Opus 5.5 de jefe",
+  "summary": "Cómo Claude Opus 5.5 reparte tu tarea entre agentes Gemini 4 Neon que corren en paralelo con la Antigravity CLI de Google: qué necesitas, el prompt swarm-neon listo para pegar, los 3 pasos, los precios oficiales y sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 72,
+  "cover": "/recursos/covers/enjambre-neon-claude-code.webp",
+  "files": [
+   "enjambre-neon-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "sculta-blender-ia",
+  "title": "Sculta: un Blender gratis de 1,7 MB para tu IA, listo en un minuto",
+  "summary": "Sculta (antes Forma) es un motor 3D gratis y de código abierto hecho para agentes de IA: ~1,7 MB contra los 953 MB de Blender y 77× más rápido. La línea de instalación para Claude Code, los 3 pasos, las cifras reales y sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 73,
+  "cover": "/recursos/covers/sculta-blender-ia.webp",
+  "files": [
+   "sculta-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "locally-uncensored-ia-local",
+  "title": "Locally Uncensored: tu estudio de IA en tu PC, sin censura y sin internet",
+  "summary": "Locally Uncensored es una app gratis y de código abierto para usar IA en tu ordenador: chat, imágenes, video, edición de fotos y un agente de código, sin Docker ni terminal. Cómo instalarla, elegir un modelo que aguante tu PC, aprovechar Ollama o LM Studio y usarla sin conexión, con sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 74,
+  "cover": "/recursos/covers/locally-uncensored-ia-local.webp",
+  "files": [
+   "locally-uncensored-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "herdr-equipo-de-agentes",
+  "title": "Herdr: tu primer equipo de agentes con Claude Code y Codex",
+  "summary": "Herdr es una app gratis y de código abierto que corre Claude Code, Codex o cualquier agente de terminal en tu propio computador. Cómo instalarla, ver qué agente te necesita, hacer que uno lance a otro para revisar su trabajo y dejarlos corriendo aunque cierres la ventana. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 75,
+  "cover": "/recursos/covers/herdr-equipo-de-agentes.webp",
+  "files": [
+   "herdr-equipo-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "gafas-meta-claude-code",
+  "title": "Ray-Ban Meta + Claude Code: conecta tus gafas con VisionClaude",
+  "summary": "¿Tus gafas Meta solo toman fotos? Conéctalas (o tu iPhone) a Claude Code con VisionClaude, un proyecto de código abierto: requisitos, 5 pasos y permisos seguros. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 76,
+  "cover": "/recursos/covers/gafas-meta-claude-code.webp",
+  "files": [
+   "gafas-claude-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "dragon-articulado-claude-sculta",
+  "title": "Imprime un dragón articulado en 3D con Claude, aunque no sepas modelar",
+  "summary": "¿No sabes modelar en 3D? Pídele a Claude el dragón articulado con Sculta, un motor gratis y de código abierto: prompt, pasos, archivo 3mf y código del modelo. Guía completa para leer aquí; los archivos se descargan con tu cuenta gratis.",
+  "position": 77,
+  "cover": "/recursos/covers/dragon-articulado-claude-sculta.webp",
+  "files": [
+   "sculta-dragon-guia.pdf",
+   "dragon.3mf",
+   "dragon.sculta",
+   "prompt.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "claude-duet-guia",
+  "title": "Claude Duet: el Claude que te escribe primero (cómo configurarlo y 10 metas)",
+  "summary": "¿Se te pasan correos y fechas? Claude Duet revisa tu correo y tu calendario, te escribe primero y te deja la respuesta lista: requisitos, 4 pasos, 10 metas para copiar y sus límites. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 78,
+  "cover": "/recursos/covers/claude-duet-guia.webp",
+  "files": [
+   "claude-duet-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "plugins5-chatgpt",
+  "title": "5 plugins de ChatGPT para dejar de hacerlo todo a mano",
+  "summary": "Gmail, Notion, Slack, Apify y Zernio dentro de ChatGPT: cómo conectar cada uno y un prompt listo para copiar en cada plugin. Apify da 5 USD de uso gratis al mes y Zernio es gratis hasta 2 cuentas. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 79,
+  "cover": "/recursos/covers/plugins5-chatgpt.webp",
+  "files": [
+   "plugins5-chatgpt-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "linkedin-reclutadores",
+  "title": "Arregla tu LinkedIn con 3 prompts para que los reclutadores te encuentren",
+  "summary": "¿Mandas hojas de vida y nadie te responde? Tres prompts en ChatGPT, Claude o Grok te entrevistan, encuentran lo que te perjudica con los reclutadores y reescriben tu titular, tu Acerca de y tus mejores logros. Guía completa para leer aquí; el PDF y los prompts se descargan con tu cuenta gratis.",
+  "position": 80,
+  "cover": "/recursos/covers/linkedin-reclutadores.webp",
+  "files": [
+   "linkedin-perfil-guia.pdf",
+   "prompt.md"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "echo-dot-claude-guia",
+  "title": "Echo Dot Assist: cámbiale el cerebro de Alexa por Claude (guía)",
+  "summary": "Convierte un Echo Dot viejo en un parlante de Home Assistant que responde con Claude: qué Echo sirve, qué necesitas, la instalación en 5 pasos, un prompt para Claude Code y los riesgos. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+  "position": 81,
+  "cover": "/recursos/covers/echo-dot-claude-guia.webp",
+  "files": [
+   "echo-dot-claude-guia.pdf"
+  ],
+  "extra": true
+ },
+ {
+  "slug": "desconecta-muse-whatsapp",
+  "title": "Desconecta Muse antes de que sea tarde",
+  "summary": "El agente Muse de Meta en WhatsApp puede comprar y escribir por ti, y te pide permisos. 3 pasos para cortarle el acceso: desconectarlo, apagar el entrenamiento de modelos de IA y quitarle la lectura de notificaciones en Android. Guía completa para leer aquí.",
+  "position": 82,
+  "cover": "/recursos/covers/desconecta-muse-whatsapp.webp",
+  "files": [],
+  "extra": true
+ }
 ]
