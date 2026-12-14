@@ -1,3 +1,5 @@
+import { ShareMenu } from "@/components/share-menu";
+import { getViewer } from "@/lib/resources";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
@@ -39,6 +41,8 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
     },
   };
 
+  const viewer = await getViewer();
+
   return (
     <div className="mx-auto max-w-6xl">
       <JsonLd data={jsonLd} />
@@ -53,7 +57,7 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
         <p className="card p-10 text-center text-sm text-ash">La primera noticia destacada aparecerá en unos minutos.</p>
       ) : (
         <>
-          <article className="card grid overflow-hidden lg:grid-cols-[1.15fr_1fr]">
+          <article className="card grid lg:grid-cols-[1.15fr_1fr] [&>:first-child]:overflow-hidden [&>:first-child]:rounded-t-lg lg:[&>:first-child]:rounded-tr-none lg:[&>:first-child]:rounded-l-lg">
             <NewsCover day={featured.day} label={dayLabel(featured.day)} imageUrl={featured.imageUrl} source={featured.source} fill />
             <div className="p-6 lg:p-8">
               <p className="label !text-ash">
@@ -65,9 +69,12 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
                 </Link>
               </h2>
               <p className="mt-3 max-w-prose leading-relaxed text-ash">{excerpt(featured.summary, 280)}</p>
-              <Link href={`/noticias/${featured.day}`} className="mt-5 inline-block text-sm font-semibold text-accent">
-                Leer la noticia →
-              </Link>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Link href={`/noticias/${featured.day}`} className="text-sm font-semibold text-accent">
+                  Leer la noticia →
+                </Link>
+                <ShareMenu kind="noticia" itemKey={featured.day} path={`/noticias/${featured.day}`} title={featured.title} member={viewer.kind === "member"} />
+              </div>
             </div>
           </article>
 

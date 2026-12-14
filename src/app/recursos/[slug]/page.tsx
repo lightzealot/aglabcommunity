@@ -1,3 +1,4 @@
+import { ShareMenu } from "@/components/share-menu";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -166,6 +167,11 @@ export default async function RecursoPage({ params, searchParams }: Props) {
         )}
         <span className="rounded-full border border-hairline bg-veil px-3 py-1 text-xs font-semibold text-ash">{t.free}</span>
       </div>
+      {r.published && (
+        <div className="mt-4">
+          <ShareMenu kind="recurso" itemKey={r.slug} path={`/recursos/${r.slug}${q}`} title={r.title} member={viewer.kind === "member"} lang={lang} />
+        </div>
+      )}
 
       {r.coverUrl && (
         // eslint-disable-next-line @next/next/no-img-element

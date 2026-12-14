@@ -1,3 +1,4 @@
+import { ShareMenu } from "@/components/share-menu";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -78,7 +79,7 @@ export default async function NoticiaPage({ params }: Props) {
         ← Todas las noticias
       </Link>
 
-      <article className="card mt-4 overflow-hidden">
+      <article className="card mt-4 [&>:first-child]:overflow-hidden [&>:first-child]:rounded-t-lg">
         <NewsCover day={n.day} label={dayLabel(n.day)} imageUrl={n.imageUrl} source={n.source} />
         <div className="p-6">
           <p className="label !text-ash">
@@ -89,6 +90,9 @@ export default async function NoticiaPage({ params }: Props) {
             {paragraphs(n.summary).map((p, i) => (
               <p key={i}>{p}</p>
             ))}
+          </div>
+          <div className="mt-6">
+            <ShareMenu kind="noticia" itemKey={n.day} path={`/noticias/${n.day}`} title={n.title} member={viewer.kind === "member"} />
           </div>
           {isAdmin && (
             <form action={removeNews} className="mt-5 text-right">

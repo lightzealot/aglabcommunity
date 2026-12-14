@@ -3,7 +3,7 @@ import { Avatar } from "@/components/avatar";
 import { CommentIcon, PinIcon } from "@/components/icons";
 import { LikeButton, SharePost } from "@/components/like-button";
 import { Mobi } from "@/components/mobi";
-import { PostBody } from "@/components/post-body";
+import { linkify, PostBody } from "@/components/post-body";
 import { timeAgo, timeShort } from "@/lib/time";
 
 export type FeedPost = {
@@ -148,7 +148,7 @@ export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
           <div className="mt-1">
             {full ? (
               <p className="text-[0.9375rem] break-words whitespace-pre-line">
-                {p.body || (p.kind === "intro" ? "Se unió a la comunidad. ¡Dale la bienvenida! 👋" : "")}
+                {linkify(p.body || (p.kind === "intro" ? "Se unió a la comunidad. ¡Dale la bienvenida! 👋" : ""))}
               </p>
             ) : (
               <PostBody text={p.body || (p.kind === "intro" ? "Se unió a la comunidad. ¡Dale la bienvenida! 👋" : "")} />
