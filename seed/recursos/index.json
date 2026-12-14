@@ -926,5 +926,16 @@
     "cover": "/recursos/covers/desconecta-muse-whatsapp.webp",
     "files": [],
     "extra": true
+  },
+  {
+    "slug": "curso-gratis-google-agentes-ia",
+    "title": "El curso gratis de Google para armar agentes de IA (AI Builder Essentials)",
+    "summary": "21 videos cortos de Google Cloud Tech, 2 h 17 min en total: lo básico, equipos de agentes con ADK, skills y MCP, bucles, grafos y apps sin código con AI Studio. El orden para verlo, cómo ponerle subtítulos en español y un prompt para estudiarlo. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 83,
+    "cover": "/recursos/covers/curso-gratis-google-agentes-ia.webp",
+    "files": [
+      "curso-gratis-google-agentes-ia.pdf"
+    ],
+    "extra": true
   }
 ]
