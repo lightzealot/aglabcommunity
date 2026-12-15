@@ -937,5 +937,17 @@
       "curso-gratis-google-agentes-ia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "juegos-gratis-chatgpt",
+    "title": "Que ChatGPT gratis te avise cada día de los juegos gratis para PC",
+    "summary": "Un solo prompt para programar una revisión diaria: Epic, GamerPower y Steam, solo juegos gratis de verdad, tu Tier List y lo que vence hoy. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+    "position": 84,
+    "cover": "/recursos/covers/juegos-gratis-chatgpt.webp",
+    "files": [
+      "juegos-gratis-chatgpt.pdf",
+      "prompt.md"
+    ],
+    "extra": true
   }
 ]
