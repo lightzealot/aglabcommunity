@@ -47,7 +47,7 @@ export function Composer({ boards, defaultBoard, me }: { boards: Board[]; defaul
   }
 
   return (
-    <form key={starter?.label ?? "libre"} ref={formRef} action={action} className="card feed-in space-y-3 p-4 shadow-sm">
+    <form ref={formRef} action={action} className="card feed-in space-y-3 p-4 shadow-sm">
       {starter === STARTERS[0] && <input type="hidden" name="intro" value="1" />}
       <div className="flex items-center gap-3">
         <Avatar name={me.name} image={me.image} points={me.points} size={40} />
@@ -58,7 +58,12 @@ export function Composer({ boards, defaultBoard, me }: { boards: Board[]; defaul
           <button
             type="button"
             key={s.label}
-            onClick={() => setStarter(s)}
+            onClick={() => {
+              setStarter(s);
+              // Sin borrar lo escrito: el título del atajo solo entra si no hay uno propio.
+              const t = formRef.current?.elements.namedItem("title");
+              if (t instanceof HTMLInputElement && (!t.value || STARTERS.some((x) => x.title === t.value))) t.value = s.title;
+            }}
             aria-pressed={starter === s}
             className={`shrink-0 rounded-full border px-3 py-1 text-sm whitespace-nowrap transition hover:border-accent hover:text-accent ${
               starter === s ? "border-accent text-accent" : "border-hairline text-ash"
