@@ -3,7 +3,8 @@ import { Avatar } from "@/components/avatar";
 import { CommentIcon, PinIcon } from "@/components/icons";
 import { LikeButton, SharePost } from "@/components/like-button";
 import { Mobi } from "@/components/mobi";
-import { linkify, PostBody } from "@/components/post-body";
+import { linkify } from "@/components/linkify";
+import { PostBody } from "@/components/post-body";
 import { timeAgo, timeShort } from "@/lib/time";
 
 export type FeedPost = {
