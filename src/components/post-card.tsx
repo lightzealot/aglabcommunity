@@ -46,20 +46,20 @@ function IntroCard({ p }: { p: FeedPost }) {
   const isNew = !!p.authorSince && Date.now() - new Date(p.authorSince).getTime() < 14 * 86_400_000;
   return (
     <article className="card feed-in overflow-hidden transition-shadow hover:shadow-md">
-      <div className={`intro-band ${isNew ? "" : "intro-band-old"} relative h-16`} aria-hidden>
-        <span className="absolute top-3 right-4 rounded-full bg-black/30 px-2.5 py-1 font-mono text-[10px] tracking-widest text-white uppercase backdrop-blur">
+      <div className={`intro-band ${isNew ? "" : "intro-band-old"} relative h-10`} aria-hidden>
+        <span className="absolute top-2 right-3 rounded-full bg-black/30 px-2.5 py-1 font-mono text-[10px] tracking-widest text-white uppercase backdrop-blur">
           {isNew ? "Nuevo miembro" : "Presentación"}
         </span>
       </div>
-      <div className="px-4 pb-4 sm:px-5 sm:pb-5">
-        <div className="-mt-9 flex items-end gap-3">
+      <div className="px-4 pb-3">
+        <div className="-mt-5 flex items-start gap-3">
           <Link href={`/u/${p.authorId}`} className={`intro-avatar ${isNew ? "" : "intro-avatar-old"} shrink-0 rounded-full p-[3px]`}>
             <span className="block rounded-full ring-4 ring-paper">
-              <Avatar name={p.authorName} image={p.authorImage} size={68} />
+              <Avatar name={p.authorName} image={p.authorImage} size={48} />
             </span>
           </Link>
-          <div className="min-w-0 flex-1 pb-1">
-            <Link href={`/u/${p.authorId}`} className="block truncate text-lg leading-tight font-bold hover:text-accent">
+          <div className="min-w-0 flex-1 pt-6">
+            <Link href={`/u/${p.authorId}`} className="block truncate text-base leading-tight font-bold hover:text-accent">
               {p.authorName}
             </Link>
             <p className="truncate text-xs text-hollow">
@@ -70,7 +70,7 @@ function IntroCard({ p }: { p: FeedPost }) {
           </div>
         </div>
 
-        <p className="mt-4 text-sm font-semibold">
+        <p className="mt-2 text-sm font-semibold">
           <span className="wave inline-block">👋</span>{" "}
           {!p.body
             ? `${first} se unió a la comunidad`
@@ -79,18 +79,18 @@ function IntroCard({ p }: { p: FeedPost }) {
               : `${first} se presentó a la comunidad`}
         </p>
         {p.body ? (
-          <blockquote className={`mt-2 rounded-lg border-l-4 ${isNew ? "border-[#e0aa2c]" : "border-[#7c5cff]"} bg-veil px-4 py-3`}>
+          <blockquote className={`mt-2 rounded-lg border-l-4 ${isNew ? "border-[#e0aa2c]" : "border-[#7c5cff]"} bg-veil px-3 py-2`}>
             <PostBody text={p.body} />
           </blockquote>
         ) : (
-          <div className="mt-2 flex items-center gap-2 rounded-lg bg-veil px-3 py-1.5 text-sm text-ash">
-            <Mobi pose="bienvenido" size={56} />
+          <div className="mt-1 flex items-center gap-2 text-sm text-ash">
+            <Mobi pose="bienvenido" size={32} />
             <p>{isNew ? "¡Dale la bienvenida!" : "Salúdale cuando quieras."}</p>
           </div>
         )}
 
-        <footer className="mt-4 flex flex-wrap items-center gap-2">
-          <Link href={`/post/${p.id}`} className={`btn ${isNew ? "btn-primary" : "btn-ghost"} !rounded-full !py-2`}>
+        <footer className="mt-2 flex flex-wrap items-center gap-2">
+          <Link href={`/post/${p.id}`} className={`btn ${isNew ? "btn-primary" : "btn-ghost"} !rounded-full !py-1.5`}>
             {isNew ? "Darle la bienvenida" : "Responder"}
           </Link>
           <LikeButton postId={p.id} count={p.likes} liked={p.liked} />
@@ -115,10 +115,11 @@ function IntroCard({ p }: { p: FeedPost }) {
 
 export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
   if (p.kind === "intro" && !full && !p.pinned) return <IntroCard p={p} />;
+  const body = p.body || (p.kind === "intro" ? "Se unió a la comunidad. ¡Dale la bienvenida! 👋" : "");
   return (
-    <article className={`card feed-in p-4 transition-shadow hover:shadow-md sm:p-5 ${p.pinned ? "!border-[#f2c14e] shadow-[0_0_0_1px_#f2c14e33]" : ""}`}>
+    <article className={`card feed-in p-4 transition-shadow hover:shadow-md ${full ? "sm:p-5" : ""} ${p.pinned ? "!border-[#f2c14e] shadow-[0_0_0_1px_#f2c14e33]" : ""}`}>
       <header className="flex items-center gap-3">
-        <Avatar name={p.authorName} image={p.authorImage} points={p.authorPoints} size={40} />
+        <Avatar name={p.authorName} image={p.authorImage} points={p.authorPoints} size={36} />
         <div className="min-w-0 flex-1">
           <Link href={`/u/${p.authorId}`} className="text-sm font-semibold hover:text-accent">
             {p.authorName}
@@ -136,42 +137,34 @@ export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
         {p.kind === "intro" && <span className="label !text-ash">Presentación</span>}
       </header>
 
-      <div className={`mt-3 flex gap-4 ${full ? "flex-col" : "flex-col sm:flex-row"}`}>
-        <div className="min-w-0 flex-1">
-          {p.title &&
-            (full ? (
-              <h1 className="display text-4xl">{p.title}</h1>
-            ) : (
-              <Link href={`/post/${p.id}`}>
-                <h2 className="text-lg font-semibold hover:text-accent">{p.title}</h2>
-              </Link>
-            ))}
-          <div className="mt-1">
-            {full ? (
-              <p className="text-[0.9375rem] break-words whitespace-pre-line">
-                {linkify(p.body || (p.kind === "intro" ? "Se unió a la comunidad. ¡Dale la bienvenida! 👋" : ""))}
-              </p>
-            ) : (
-              <PostBody text={p.body || (p.kind === "intro" ? "Se unió a la comunidad. ¡Dale la bienvenida! 👋" : "")} />
-            )}
+      {full ? (
+        <div className="mt-3 flex flex-col gap-4">
+          <div className="min-w-0">
+            {p.title && <h1 className="display text-4xl">{p.title}</h1>}
+            <p className="mt-1 text-[0.9375rem] break-words whitespace-pre-line">{linkify(body)}</p>
           </div>
-        </div>
-        {p.imageUrl &&
-          (full ? (
+          {p.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.imageUrl} alt="" className="max-h-[28rem] rounded border border-hairline object-cover" />
-          ) : (
-            <Link href={`/post/${p.id}`} className="block shrink-0 overflow-hidden rounded-lg border border-hairline">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.imageUrl} alt="" className="aspect-[16/9] w-full object-cover transition-transform duration-300 hover:scale-[1.03] sm:aspect-auto sm:h-24 sm:w-32" />
-            </Link>
-          ))}
-      </div>
+          )}
+        </div>
+      ) : (
+        <Link href={`/post/${p.id}`} className="group mt-2 flex gap-4">
+          <div className="min-w-0 flex-1">
+            {p.title && <h2 className="text-lg leading-snug font-semibold group-hover:text-accent">{p.title}</h2>}
+            <p className="mt-0.5 line-clamp-2 text-[0.9375rem] break-words text-ash">{body}</p>
+          </div>
+          {p.imageUrl && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={p.imageUrl} alt="" className="h-20 w-20 shrink-0 rounded-lg border border-hairline object-cover sm:w-28" />
+          )}
+        </Link>
+      )}
 
-      <footer className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 border-t border-hairline pt-3">
+      <footer className={`flex flex-wrap items-center gap-x-2 gap-y-2 ${full ? "mt-4 border-t border-hairline pt-3" : "mt-2 -ml-3"}`}>
         <LikeButton postId={p.id} count={p.likes} liked={p.liked} />
         <Link href={`/post/${p.id}`} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-ash transition-colors hover:bg-veil hover:text-ink">
-          <CommentIcon /> {p.comments > 0 ? p.comments : "Comentar"}
+          <CommentIcon /> {p.comments > 0 || !full ? p.comments : "Comentar"}
         </Link>
         {p.commenters.length > 0 && (
           <span className="flex -space-x-1.5">
@@ -187,7 +180,7 @@ export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
             Nuevo comentario hace {timeShort(p.lastCommentAt)}
           </Link>
         )}
-        <SharePost postId={p.id} />
+        <SharePost postId={p.id} iconOnly={!full} />
       </footer>
     </article>
   );

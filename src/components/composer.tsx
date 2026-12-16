@@ -31,7 +31,7 @@ export function Composer({ boards, defaultBoard, me }: { boards: Board[]; defaul
 
   if (!open) {
     return (
-      <div className="card p-3 shadow-sm transition hover:shadow-md">
+      <div className="card px-3 py-2.5 shadow-sm transition hover:shadow-md">
         <button
           onClick={() => {
             setStarter(null);
@@ -40,32 +40,33 @@ export function Composer({ boards, defaultBoard, me }: { boards: Board[]; defaul
           className="flex w-full items-center gap-3 text-left"
         >
           <Avatar name={me.name} image={me.image} points={me.points} size={40} />
-          <span className="flex-1 rounded-full bg-veil px-4 py-2.5 text-ash">¿Qué quieres compartir hoy?</span>
+          <span className="flex-1 py-1 text-ash">Escribe algo…</span>
         </button>
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {STARTERS.map((s) => (
-            <button
-              key={s.label}
-              onClick={() => {
-                setStarter(s);
-                setOpen(true);
-              }}
-              className="shrink-0 rounded-full border border-hairline px-3 py-1.5 text-sm whitespace-nowrap text-ash transition hover:border-accent hover:text-accent active:scale-95"
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
       </div>
     );
   }
 
   return (
-    <form ref={formRef} action={action} className="card feed-in space-y-3 p-4 shadow-sm">
+    <form key={starter?.label ?? "libre"} ref={formRef} action={action} className="card feed-in space-y-3 p-4 shadow-sm">
       {starter === STARTERS[0] && <input type="hidden" name="intro" value="1" />}
       <div className="flex items-center gap-3">
         <Avatar name={me.name} image={me.image} points={me.points} size={40} />
         <p className="text-sm font-semibold">{me.name}</p>
+      </div>
+      <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {STARTERS.map((s) => (
+          <button
+            type="button"
+            key={s.label}
+            onClick={() => setStarter(s)}
+            aria-pressed={starter === s}
+            className={`shrink-0 rounded-full border px-3 py-1 text-sm whitespace-nowrap transition hover:border-accent hover:text-accent ${
+              starter === s ? "border-accent text-accent" : "border-hairline text-ash"
+            }`}
+          >
+            {s.label}
+          </button>
+        ))}
       </div>
       <input name="title" maxLength={120} defaultValue={starter?.title ?? ""} placeholder="Título (opcional)" className="input font-semibold" />
       <textarea name="body" required rows={4} maxLength={5000} autoFocus placeholder={starter?.hint ?? "Comparte algo con la comunidad…"} className="input" />

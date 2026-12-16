@@ -39,7 +39,7 @@ export async function AppShell({ user, children }: { user: ShellUser; children: 
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-30 border-b border-hairline bg-paper">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-[69.75rem] items-center gap-3 px-4 py-3">
           <Link href="/" className="flex shrink-0 items-center gap-2">
             <Logo size={34} withName={false} />
             <span className="display hidden text-2xl sm:inline">
@@ -101,7 +101,7 @@ export async function AppShell({ user, children }: { user: ShellUser; children: 
         <NavTabs />
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-6 md:pb-6">
+      <main className="mx-auto w-full max-w-[69.75rem] px-4 py-6 md:pb-6">
         {daysAway >= 3 && (
           <p className="card mb-4 border-accent bg-accent-soft/40 px-4 py-3 text-sm">
             <strong>¡Qué bueno verte de nuevo, {user.name.split(" ")[0]}!</strong>{" "}

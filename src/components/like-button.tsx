@@ -40,7 +40,7 @@ export function LikeButton({ postId, count, liked }: { postId: string; count: nu
 }
 
 /** Copia (o comparte, en el celular) el enlace de la publicación. */
-export function SharePost({ postId }: { postId: string }) {
+export function SharePost({ postId, iconOnly = false }: { postId: string; iconOnly?: boolean }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -62,7 +62,7 @@ export function SharePost({ postId }: { postId: string }) {
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
       </svg>
-      {copied ? "Copiado ✓" : "Compartir"}
+      {copied ? "Copiado ✓" : iconOnly ? null : "Compartir"}
     </button>
   );
 }

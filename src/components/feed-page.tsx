@@ -78,9 +78,11 @@ export async function FeedPage({ user, b, p }: { user: FeedUser; b?: string; p?:
   );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
       <div className="min-w-0 space-y-4">
-        <FeedWelcome name={user.name} points={user.points} online={community.online} />
+        <div className="lg:hidden">
+          <FeedWelcome name={user.name} points={user.points} />
+        </div>
         <Composer
           boards={boards}
           defaultBoard={filter !== "all" && filter !== "mine" ? filter : (mine[0] ?? "general")}
@@ -150,8 +152,9 @@ export async function FeedPage({ user, b, p }: { user: FeedUser; b?: string; p?:
         )}
       </div>
 
-      <aside className="hidden space-y-4 lg:sticky lg:top-32 lg:block lg:self-start">
+      <aside className="hidden space-y-4 lg:block lg:self-start">
         <CommunityCard c={community} isAdmin={user.role === "admin"} />
+        <FeedWelcome name={user.name} points={user.points} />
         <TopRankingCard entries={boardsRank.d30} />
       </aside>
     </div>
