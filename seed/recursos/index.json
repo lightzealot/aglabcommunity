@@ -960,5 +960,17 @@
       "chatgpt-encuentra-tus-fotos-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "chatgpt-cupones-descuento",
+    "title": "Que ChatGPT busque y pruebe el cupón antes de que pagues precio completo",
+    "summary": "El prompt exacto, los 4 pasos, qué plan necesitas y cuándo falla. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+    "position": 86,
+    "cover": "/recursos/covers/chatgpt-cupones-descuento.webp",
+    "files": [
+      "chatgpt-cupones-descuento-guia.pdf",
+      "prompt.md"
+    ],
+    "extra": true
   }
 ]
