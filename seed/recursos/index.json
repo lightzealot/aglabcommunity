@@ -949,5 +949,16 @@
       "prompt.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "chatgpt-encuentra-tus-fotos",
+    "title": "Encuentra tus fotos en internet con ChatGPT: 3 prompts",
+    "summary": "Tres prompts para buscar tus fotos y pedir que las retiren, con lo que Work no garantiza. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 85,
+    "cover": "/recursos/covers/chatgpt-encuentra-tus-fotos.webp",
+    "files": [
+      "chatgpt-encuentra-tus-fotos-guia.pdf"
+    ],
+    "extra": true
   }
 ]
