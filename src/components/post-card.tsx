@@ -163,9 +163,15 @@ export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
 
       <footer className={`flex flex-wrap items-center gap-x-2 gap-y-2 ${full ? "mt-4 border-t border-hairline pt-3" : "mt-2 -ml-3"}`}>
         <LikeButton postId={p.id} count={p.likes} liked={p.liked} />
-        <Link href={`/post/${p.id}`} scroll={false} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-ash transition-colors hover:bg-veil hover:text-ink">
-          <CommentIcon /> {p.comments > 0 || !full ? p.comments : "Comentar"}
-        </Link>
+        {full ? (
+          <label htmlFor={`comentario-${p.id}`} className="flex cursor-text items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-ash transition-colors hover:bg-veil hover:text-ink">
+            <CommentIcon /> {p.comments} {p.comments === 1 ? "comentario" : "comentarios"}
+          </label>
+        ) : (
+          <Link href={`/post/${p.id}`} scroll={false} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-ash transition-colors hover:bg-veil hover:text-ink">
+            <CommentIcon /> {p.comments}
+          </Link>
+        )}
         {p.commenters.length > 0 && (
           <span className="flex -space-x-1.5">
             {p.commenters.map((c) => (

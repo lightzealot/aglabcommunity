@@ -41,7 +41,7 @@ export function PostModal({ children }: { children: React.ReactNode }) {
             Cerrar ✕
           </button>
         </div>
-        <div className="min-h-0 overflow-y-auto overscroll-contain p-3 sm:p-4">{children}</div>
+        <div data-scroll className="min-h-0 overflow-y-auto overscroll-contain p-3 sm:p-4">{children}</div>
       </div>
     </dialog>
   );

@@ -94,8 +94,9 @@ export async function PostDetail({ id }: { id: string }) {
         {comments.length === 0 && <p className="text-sm text-ash">Nadie ha comentado todavía.</p>}
       </div>
 
-      <div className="mt-5">
-        <CommentForm postId={post.id} />
+      {/* En la ventana la caja queda fija abajo: se comenta sin bajar hasta el último. */}
+      <div className="mt-4 in-[dialog]:sticky in-[dialog]:-bottom-3 in-[dialog]:z-10 in-[dialog]:-mx-3 in-[dialog]:-mb-3 in-[dialog]:border-t in-[dialog]:border-hairline in-[dialog]:bg-tint in-[dialog]:p-3 sm:in-[dialog]:-bottom-4 sm:in-[dialog]:-mx-4 sm:in-[dialog]:-mb-4 sm:in-[dialog]:px-4">
+        <CommentForm postId={post.id} me={{ name: user.name, image: user.image ?? null, points: user.points }} />
       </div>
     </>
   );
