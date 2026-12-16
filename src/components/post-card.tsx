@@ -90,11 +90,11 @@ function IntroCard({ p }: { p: FeedPost }) {
         )}
 
         <footer className="mt-2 flex flex-wrap items-center gap-2">
-          <Link href={`/post/${p.id}`} className={`btn ${isNew ? "btn-primary" : "btn-ghost"} !rounded-full !py-1.5`}>
+          <Link href={`/post/${p.id}`} scroll={false} className={`btn ${isNew ? "btn-primary" : "btn-ghost"} !rounded-full !py-1.5`}>
             {isNew ? "Darle la bienvenida" : "Responder"}
           </Link>
           <LikeButton postId={p.id} count={p.likes} liked={p.liked} />
-          <Link href={`/post/${p.id}`} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-ash transition-colors hover:bg-veil hover:text-ink">
+          <Link href={`/post/${p.id}`} scroll={false} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-ash transition-colors hover:bg-veil hover:text-ink">
             <CommentIcon /> {p.comments}
           </Link>
           {p.commenters.length > 0 && (
@@ -149,7 +149,7 @@ export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
           )}
         </div>
       ) : (
-        <Link href={`/post/${p.id}`} className="group mt-2 flex gap-4">
+        <Link href={`/post/${p.id}`} scroll={false} className="group mt-2 flex gap-4">
           <div className="min-w-0 flex-1">
             {p.title && <h2 className="text-lg leading-snug font-semibold group-hover:text-accent">{p.title}</h2>}
             <p className="mt-0.5 line-clamp-2 text-[0.9375rem] break-words text-ash">{body}</p>
@@ -163,7 +163,7 @@ export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
 
       <footer className={`flex flex-wrap items-center gap-x-2 gap-y-2 ${full ? "mt-4 border-t border-hairline pt-3" : "mt-2 -ml-3"}`}>
         <LikeButton postId={p.id} count={p.likes} liked={p.liked} />
-        <Link href={`/post/${p.id}`} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-ash transition-colors hover:bg-veil hover:text-ink">
+        <Link href={`/post/${p.id}`} scroll={false} className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-ash transition-colors hover:bg-veil hover:text-ink">
           <CommentIcon /> {p.comments > 0 || !full ? p.comments : "Comentar"}
         </Link>
         {p.commenters.length > 0 && (
@@ -176,7 +176,7 @@ export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
           </span>
         )}
         {p.lastCommentAt && !full && (
-          <Link href={`/post/${p.id}`} className="text-xs font-semibold text-accent">
+          <Link href={`/post/${p.id}`} scroll={false} className="text-xs font-semibold text-accent">
             Nuevo comentario hace {timeShort(p.lastCommentAt)}
           </Link>
         )}
