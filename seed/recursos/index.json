@@ -972,5 +972,17 @@
       "prompt.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "correo-de-tu-dot",
+    "title": "Dale correo a tu Dot de ChatGPT (sin números al final)",
+    "summary": "Cómo crearle a tu Dot su propio correo Dotmail, qué saber antes de confirmar, tres formas de ponerlo a trabajar y las primeras tareas que yo le mandaría. Guía completa para leer aquí; el PDF y las tareas se descargan con tu cuenta gratis.",
+    "position": 87,
+    "cover": "/recursos/covers/correo-de-tu-dot.webp",
+    "files": [
+      "El-correo-de-tu-Dot-guia.pdf",
+      "prompt-dotmail.md"
+    ],
+    "extra": true
   }
 ]
