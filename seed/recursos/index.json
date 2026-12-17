@@ -984,5 +984,17 @@
       "prompt-dotmail.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "tu-propio-ultron",
+    "title": "Tu propio Ultron en el PC, gratis y sin suscripción",
+    "summary": "Cómo instalar OpenUltron en Windows con tu agente de programación, darle un cerebro gratis de NVIDIA y usarlo hasta sin internet. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+    "position": 88,
+    "cover": "/recursos/covers/tu-propio-ultron.webp",
+    "files": [
+      "Tu-propio-Ultron-guia.pdf",
+      "prompt-instalar-ultron.md"
+    ],
+    "extra": true
   }
 ]
