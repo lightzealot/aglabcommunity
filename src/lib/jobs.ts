@@ -4,6 +4,7 @@ import { announceNewCourses } from "@/lib/course-announcements";
 import { bulkHeaders, emailLayout, esc, sendMail } from "@/lib/mail";
 import { backfillNewsImages, ensureDailyNews } from "@/lib/news";
 import { notify } from "@/lib/notify";
+import { sendWelcomeReplies } from "@/lib/welcome-replies";
 import { dateKey, TZ } from "@/lib/streak";
 
 const base = () => process.env.BETTER_AUTH_URL ?? "";
@@ -155,6 +156,7 @@ export async function runJobs(now = new Date()) {
   });
   await backfillNewsImages().catch((e) => console.error("[jobs] fotos de noticias falló", e));
   await announceNewCourses().catch((e) => console.error("[jobs] aviso de curso nuevo falló", e));
+  await sendWelcomeReplies().catch((e) => console.error("[jobs] respuesta de bienvenida falló", e));
   return { reminders, digest, news };
 }
 
