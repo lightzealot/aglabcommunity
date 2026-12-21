@@ -996,5 +996,17 @@
       "prompt-instalar-ultron.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "stack-marketing-gratis",
+    "title": "Tu equipo de marketing con 5 herramientas gratis",
+    "summary": "Editor de video, gestor de anuncios, analista, copywriter, community manager y email marketing con 5 proyectos de código abierto, con lo que necesita cada uno y lo que te ahorras ($622 al mes). Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+    "position": 89,
+    "cover": "/recursos/covers/stack-marketing-gratis.webp",
+    "files": [
+      "STACK-marketing-gratis-guia.pdf",
+      "prompt-instalar-stack.md"
+    ],
+    "extra": true
   }
 ]
