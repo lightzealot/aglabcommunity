@@ -1,3 +1,4 @@
+import { SOCIAL } from "@/lib/social";
 export const SITE_NAME = "AG Lab";
 export const SITE_DESCRIPTION =
   "Comunidad gratis en español de Andrés Gómez: IA práctica para crear contenido, fotos y marca, con prompts listos para copiar, apps y automatizaciones, guías, plantillas, cursos y una noticia de IA al día.";
@@ -21,7 +22,8 @@ export const siteJsonLd = () => [
     url: `${siteUrl()}/`,
     logo: abs("/logo.png"),
     description: SITE_DESCRIPTION,
-    founder: { "@type": "Person", name: FOUNDER },
+    founder: { "@type": "Person", name: FOUNDER, sameAs: [SOCIAL.youtube, SOCIAL.instagram, SOCIAL.web] },
+    sameAs: [SOCIAL.youtube, SOCIAL.instagram],
     inLanguage: "es",
   },
   {

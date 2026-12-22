@@ -12,8 +12,23 @@ const NEW_COURSES = [
   },
 ];
 
+/** Otros avisos de una sola vez (no dependen de un curso). */
+const NEWS = [
+  {
+    key: "announce:youtube",
+    title: "▶️ Ya salió nuestro canal de YouTube",
+    body: "En Andrés Gómez IA vas a ver paso a paso cómo aplicar inteligencia artificial y automatización en tu negocio: ChatGPT, Gemini, Claude Code y agentes. Entra, suscríbete y cuéntame qué tema quieres ver primero.",
+    href: "/youtube",
+    email: true,
+  },
+];
+
 export async function announceNewCourses() {
   let sent = 0;
+  for (const a of NEWS) {
+    const claimed = await db.insert(schema.jobLog).values({ key: a.key }).onConflictDoNothing().returning();
+    if (claimed.length) sent += await announceToMembers({ title: a.title, body: a.body, href: a.href, email: a.email });
+  }
   for (const a of NEW_COURSES) {
     const [course] = await db
       .select({ id: schema.course.id })

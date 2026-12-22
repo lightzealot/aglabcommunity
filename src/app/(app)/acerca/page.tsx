@@ -1,3 +1,4 @@
+import { SocialLinks } from "@/components/social-links";
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { Logo } from "@/components/logo";
@@ -42,6 +43,9 @@ export default async function AcercaPage() {
               <dt className="text-xs text-hollow">Administradores</dt>
             </div>
           </dl>
+
+          <h2 className="label mt-8 mb-3">Redes oficiales</h2>
+          <SocialLinks />
 
           <h2 className="label mt-8 mb-3">Equipo</h2>
           <ul className="space-y-3">

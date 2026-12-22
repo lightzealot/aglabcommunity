@@ -1,3 +1,4 @@
+import { SocialLinks } from "@/components/social-links";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
 import type { Viewer } from "@/lib/resources";
@@ -42,6 +43,7 @@ export function PublicShell({ viewer, children }: { viewer: Viewer; children: Re
       </header>
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:pb-8">{children}</main>
       <footer className="border-t border-hairline py-6 text-center text-xs text-hollow">
+        <SocialLinks className="mb-3 justify-center" />
         AG Lab · La comunidad de Andrés Gómez · comunidad.andresgomez.store
       </footer>
     </div>

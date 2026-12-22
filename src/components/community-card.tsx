@@ -1,3 +1,4 @@
+import { SocialLinks } from "@/components/social-links";
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
 import { Logo } from "@/components/logo";
@@ -43,6 +44,8 @@ export function CommunityCard({ c, isAdmin }: { c: Community; isAdmin: boolean }
             <p className="text-xs text-hollow">Admins</p>
           </div>
         </dl>
+
+        <SocialLinks className="mt-3 justify-center" />
 
         <div className="mt-3 flex -space-x-2">
           {c.adminList.slice(0, 6).map((a) => (

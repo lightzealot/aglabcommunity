@@ -1,3 +1,4 @@
+import { SOCIAL } from "@/lib/social";
 import { Cover, COVER_GRID } from "@/components/cover";
 import { ShareMenu } from "@/components/share-menu";
 import type { Metadata } from "next";
@@ -301,8 +302,12 @@ export default async function RecursoPage({ params, searchParams }: Props) {
             <p className="font-semibold">Andrés Gómez</p>
             <p className="text-sm text-ash">
               {t.bio}{" "}
-              <a href="https://instagram.com/andresgomez.ia" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent">
+              <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent">
                 @andresgomez.ia
+              </a>{" "}
+              ·{" "}
+              <a href={SOCIAL.youtube} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent">
+                YouTube
               </a>
             </p>
           </div>
