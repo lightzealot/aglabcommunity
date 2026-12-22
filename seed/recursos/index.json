@@ -1008,5 +1008,17 @@
       "prompt-instalar-stack.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "ruta-desarrollador-claude",
+    "title": "De cero a desarrollador de Claude: la ruta completa",
+    "summary": "Los cursos gratis de Anthropic en orden, tu primer agente y los 8 temas del examen oficial, con 3 prompts para copiar. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 90,
+    "cover": "/recursos/covers/ruta-desarrollador-claude.webp",
+    "files": [
+      "Ruta-desarrollador-Claude.pdf",
+      "prompts-ruta-claude.md"
+    ],
+    "extra": true
   }
 ]
