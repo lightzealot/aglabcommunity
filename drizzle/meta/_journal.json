@@ -148,6 +148,13 @@
       "when": 1797903946239,
       "tag": "0020_indices_velocidad",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797958582516,
+      "tag": "0021_embudo_lead",
+      "breakpoints": true
     }
   ]
 }

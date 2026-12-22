@@ -44,6 +44,10 @@ export default async function AcercaPage() {
             </div>
           </dl>
 
+          <Link href="/trabajemos" className="btn btn-primary mt-6">
+            Trabajemos en tu empresa
+          </Link>
+
           <h2 className="label mt-8 mb-3">Redes oficiales</h2>
           <SocialLinks />
 

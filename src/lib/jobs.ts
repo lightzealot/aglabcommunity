@@ -1,6 +1,7 @@
 import { and, desc, eq, gt, gte, isNull, lte, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { announceNewCourses } from "@/lib/course-announcements";
+import { runFunnel } from "@/lib/funnel";
 import { bulkHeaders, emailLayout, esc, sendMail } from "@/lib/mail";
 import { backfillNewsImages, ensureDailyNews } from "@/lib/news";
 import { notify } from "@/lib/notify";
@@ -157,6 +158,7 @@ export async function runJobs(now = new Date()) {
   await backfillNewsImages().catch((e) => console.error("[jobs] fotos de noticias falló", e));
   await announceNewCourses().catch((e) => console.error("[jobs] aviso de curso nuevo falló", e));
   await sendWelcomeReplies().catch((e) => console.error("[jobs] respuesta de bienvenida falló", e));
+  await runFunnel().catch((e) => console.error("[jobs] embudo falló", e));
   return { reminders, digest, news };
 }
 
