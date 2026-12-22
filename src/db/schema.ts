@@ -482,3 +482,14 @@ export const resourceView = pgTable(
   },
   (t) => [unique("resource_view_unique").on(t.resourceId, t.viewer, t.day), index("resource_view_day_idx").on(t.resourceId, t.day)],
 );
+
+// Embudo de ventas: miembros que pidieron hablar de su empresa (una fila por persona).
+export const lead = pgTable("lead", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  need: text("need").notNull(),
+  comment: text("comment").notNull().default(""),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  telegramSentAt: timestamp("telegram_sent_at"),
+});

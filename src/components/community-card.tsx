@@ -45,6 +45,10 @@ export function CommunityCard({ c, isAdmin }: { c: Community; isAdmin: boolean }
           </div>
         </dl>
 
+        <Link href="/trabajemos" className="btn btn-ghost mt-3 w-full justify-center">
+          Trabajemos en tu empresa
+        </Link>
+
         <SocialLinks className="mt-3 justify-center" />
 
         <div className="mt-3 flex -space-x-2">
