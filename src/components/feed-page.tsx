@@ -106,7 +106,7 @@ export async function FeedPage({ user, b, p }: { user: FeedUser; b?: string; p?:
           {mine.length > 0 && pill("mine", "Mis boards")}
           {shownBoards.map((x) => pill(x.id, x.name))}
           {moreBoards.length > 0 && (
-            <details key={filter} className="relative">
+            <details key={`mas-${filter}`} className="relative">
               <summary className="cursor-pointer list-none rounded-full border border-dashed border-hairline bg-paper px-3.5 py-1.5 text-sm whitespace-nowrap text-ash hover:border-ink hover:text-ink [&::-webkit-details-marker]:hidden">
                 Más boards ({moreBoards.length}) ▾
               </summary>

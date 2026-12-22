@@ -9,7 +9,8 @@ import { viewCounts } from "@/lib/resource-views";
 import { getViewer, listPublishedResources } from "@/lib/resources";
 import { getResourceTr, LANGS, langOf, langQuery, UI } from "@/lib/resource-i18n";
 import { abs, orgRef, siteUrl } from "@/lib/site";
-import { getResourceVideo, matches } from "@/lib/resource-video";
+import { resourceMatches } from "@/lib/resource-search";
+import { getResourceVideo } from "@/lib/resource-video";
 
 type Props = { searchParams: Promise<{ lang?: string; nivel?: string; p?: string; q?: string }> };
 
@@ -45,14 +46,7 @@ export default async function RecursosPage({ searchParams }: Props) {
   const views = await viewCounts();
   const all = await listPublishedResources();
   const query = (sp.q ?? "").slice(0, 80).trim();
-  // El buscador mira el título y el resumen en los tres idiomas, la palabra del CTA y el gancho del reel.
-  const filtered = all.filter((r) => {
-    if (nivel && r.level !== nivel) return false;
-    if (!query) return true;
-    const v = getResourceVideo(r.slug);
-    const tr = [getResourceTr(r.slug, "en"), getResourceTr(r.slug, "pt")].map((x) => (x ? `${x.title} ${x.summary}` : ""));
-    return matches([r.title, r.summary, r.slug.replace(/-/g, " "), ...tr, ...(v?.palabras ?? []), v?.gancho ?? ""].join(" "), query);
-  });
+  const filtered = all.filter((r) => (!nivel || r.level === nivel) && (!query || resourceMatches(r, query)));
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(pages, Math.max(1, Math.trunc(Number(sp.p)) || 1));
   const resources = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((r) => {
