@@ -14,7 +14,7 @@ const PER_RUN = 10;
 export const FUNNEL_MESSAGES = {
   start: {
     title: (name: string) => `${name}, tu primer paso en AG Lab`,
-    body: "Todavía no has visto tu primera lección. Empieza por «IA desde cero»: es gratis y te lleva paso a paso hasta tu primera conversación con la IA.",
+    body: "Si aún no has empezado, te recomiendo «IA desde cero»: es gratis y te lleva paso a paso hasta tu primera conversación con la IA.",
     href: "/cursos/ia-desde-cero",
   },
   done: {
