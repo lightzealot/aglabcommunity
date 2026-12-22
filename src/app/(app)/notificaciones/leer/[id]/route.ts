@@ -14,14 +14,15 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
   const session = await getSession();
   if (!session) return redirectTo("/login");
   const { id } = await ctx.params;
-  let href: string | null = null;
+  let target = "/notificaciones";
   if (UUID_RE.test(id)) {
     const [n] = await db
       .update(schema.notification)
       .set({ readAt: new Date() })
       .where(and(eq(schema.notification.id, id), eq(schema.notification.userId, session.user.id)))
-      .returning({ href: schema.notification.href });
-    href = n?.href ?? null;
+      .returning({ type: schema.notification.type, href: schema.notification.href });
+    // Los avisos (y lo que no tiene destino) abren su propia página, con el botón y la respuesta.
+    if (n) target = n.type !== "announcement" && isInternalPath(n.href) ? n.href : `/notificaciones/${id}`;
   }
-  return redirectTo(isInternalPath(href) ? href : "/notificaciones");
+  return redirectTo(target);
 }

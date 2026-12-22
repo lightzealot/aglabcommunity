@@ -1,5 +1,4 @@
 import { desc, eq } from "drizzle-orm";
-import Link from "next/link";
 import { AutoArchive } from "@/components/auto-archive";
 import { EmptyState } from "@/components/mobi";
 import { db, schema } from "@/db";
@@ -21,8 +20,9 @@ export default async function NotificacionesPage() {
   const archived = items.filter((n) => n.readAt);
   const unread = fresh.length;
 
+  // <a> y no <Link>: el destino es una redirección que además marca como leída.
   const row = (n: (typeof items)[number]) => (
-    <Link
+    <a
       key={n.id}
       href={`/notificaciones/leer/${n.id}`}
       className={`flex gap-3 p-4 transition-colors hover:bg-veil ${n.readAt ? "" : "bg-accent-soft/40"}`}
@@ -34,9 +34,10 @@ export default async function NotificacionesPage() {
           {n.title}
         </span>
         {n.body && <span className="line-clamp-4 block text-sm whitespace-pre-line text-ash">{n.body}</span>}
+        <span className="mt-1 block text-sm font-semibold text-accent">{n.type === "announcement" ? "Abrir y responder →" : "Abrir →"}</span>
       </span>
       <span className="shrink-0 text-xs text-hollow">{timeAgo(n.createdAt)}</span>
-    </Link>
+    </a>
   );
 
   return (
