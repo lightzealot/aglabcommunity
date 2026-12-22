@@ -1,5 +1,6 @@
 "use client";
 
+import { useIsPhone } from "@/components/use-is-phone";
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
@@ -80,6 +81,7 @@ export function CommunityRoom({
 }) {
   const channel = channelOf(channelId);
   const canWrite = !channel.locked || isAdmin;
+  const phone = useIsPhone();
   const [data, setData] = useState(initial);
   const [limit, setLimit] = useState(60);
   const [text, setText] = useState("");
@@ -485,7 +487,7 @@ export function CommunityRoom({
                 onSelect={(e) => mentions.track(e.currentTarget)}
                 rows={1}
                 maxLength={1000}
-                placeholder={channel.placeholder ?? `Escribe en ${channel.name}… (# para citar un recurso)`}
+                placeholder={channel.placeholder ?? (phone ? "Escribe un mensaje…" : `Escribe en ${channel.name}… (# para citar un recurso)`)}
                 aria-label="Mensaje"
                 className="max-h-32 min-h-9 min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-[0.9375rem] outline-none"
                 onKeyDown={(e) => {

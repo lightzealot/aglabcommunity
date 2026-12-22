@@ -1,5 +1,6 @@
 "use client";
 
+import { useIsPhone } from "@/components/use-is-phone";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -22,6 +23,7 @@ const setBadge = (n: number) => {
 export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread: number }) {
   const pathname = usePathname();
   const inChat = pathname.startsWith("/chat");
+  const phone = useIsPhone();
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<RoomData | null>(null);
   const [text, setText] = useState("");
@@ -225,7 +227,7 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
           }}
           maxLength={1000}
           autoFocus
-          placeholder="Escribe… (# para citar un recurso)"
+          placeholder={phone ? "Escribe un mensaje…" : "Escribe… (# para citar un recurso)"}
           aria-label="Mensaje"
           className="input !rounded-full !py-2"
         />

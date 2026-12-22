@@ -2,7 +2,8 @@ import { and, eq, isNull, sql } from "drizzle-orm";
 import Link from "next/link";
 import { ChatDock } from "@/components/chat-dock";
 import { CommunityMascot } from "@/components/community-mascot";
-import { BellIcon, SearchIcon } from "@/components/icons";
+import { HeaderSearch } from "@/components/header-search";
+import { BellIcon } from "@/components/icons";
 import { Logo } from "@/components/logo";
 import { NavTabs } from "@/components/nav-tabs";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -38,7 +39,7 @@ export async function AppShell({ user, children }: { user: ShellUser; children: 
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-30 border-b border-hairline bg-paper">
-        <div className="mx-auto flex max-w-[69.75rem] items-center gap-3 px-4 py-3">
+        <div className="relative mx-auto flex max-w-[69.75rem] items-center gap-2 px-4 py-3 sm:gap-3">
           <Link href="/" className="flex shrink-0 items-center gap-2">
             <Logo size={34} withName={false} />
             <span className="display hidden text-2xl sm:inline">
@@ -46,16 +47,7 @@ export async function AppShell({ user, children }: { user: ShellUser; children: 
             </span>
           </Link>
 
-          <form action="/buscar" className="relative mx-auto min-w-0 max-w-xl flex-1">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-hollow" />
-            <input
-              name="q"
-              type="search"
-              placeholder="Buscar"
-              className="input !rounded-lg !border-transparent !bg-veil !py-2 !pl-10"
-              aria-label="Buscar en la comunidad"
-            />
-          </form>
+          <HeaderSearch />
 
           <ThemeToggle className="shrink-0 rounded-full p-2 text-ash hover:bg-veil hover:text-ink" />
 

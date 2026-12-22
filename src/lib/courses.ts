@@ -27,6 +27,8 @@ export async function listCourses(viewer: Viewer) {
       published: course.published,
       total: sql<number>`(select count(*)::int from ${lesson} l join ${courseModule} m on m.id = l.module_id where m.course_id = "course"."id")`,
       done: sql<number>`(select count(*)::int from ${lessonProgress} lp join ${lesson} l on l.id = lp.lesson_id join ${courseModule} m on m.id = l.module_id where m.course_id = "course"."id" and lp.user_id = ${viewer.id})`,
+      // La misma lección que ofrece la página del curso: la primera sin completar.
+      nextLessonId: sql<string | null>`(select l.id from ${lesson} l join ${courseModule} m on m.id = l.module_id where m.course_id = "course"."id" and not exists (select 1 from ${lessonProgress} lp where lp.lesson_id = l.id and lp.user_id = ${viewer.id}) order by m.position, m.title, l.position, l.title limit 1)`,
       granted: sql<boolean>`exists(select 1 from ${courseAccess} ca where ca.course_id = "course"."id" and ca.user_id = ${viewer.id})`,
     })
     .from(course)
