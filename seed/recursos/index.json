@@ -1044,5 +1044,17 @@
       "prompt-instalar-cinco-herramientas.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "claude-listo-para-2027",
+    "title": "Deja tu Claude listo para 2027: 5 ajustes con textos para copiar",
+    "summary": "Instrucciones, memoria, proyectos, skills y revisión semanal: los cinco ajustes del video, con los textos listos para pegar y lo que cambia si usas el plan gratis. Guía completa para leer aquí; el PDF y los textos se descargan con tu cuenta gratis.",
+    "position": 93,
+    "cover": "/recursos/covers/claude-listo-para-2027.webp",
+    "files": [
+      "Claude-listo-para-2027-guia.pdf",
+      "textos-claude-2027.md"
+    ],
+    "extra": true
   }
 ]
