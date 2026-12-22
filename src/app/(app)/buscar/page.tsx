@@ -1,3 +1,4 @@
+import { Cover } from "@/components/cover";
 import { and, desc, eq, or, sql, type AnyColumn } from "drizzle-orm";
 import Link from "next/link";
 import { Avatar } from "@/components/avatar";
@@ -142,8 +143,7 @@ function Hits({ title, total, items, moreHref }: { title: string; total: number;
           <Link key={h.href} href={h.href} className="flex items-center gap-3 p-3 hover:bg-veil">
             <span className="aspect-[16/9] w-24 shrink-0 overflow-hidden rounded-md bg-accent-soft">
               {h.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={h.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <Cover src={h.image} sizes="96px" />
               )}
             </span>
             <span className="min-w-0">

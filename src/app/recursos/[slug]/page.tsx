@@ -1,3 +1,4 @@
+import { Cover, COVER_GRID } from "@/components/cover";
 import { ShareMenu } from "@/components/share-menu";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -174,8 +175,7 @@ export default async function RecursoPage({ params, searchParams }: Props) {
       )}
 
       {r.coverUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={r.coverUrl} alt={r.title} className="mt-6 aspect-[16/9] w-full rounded-lg border border-hairline object-cover" />
+        <Cover src={r.coverUrl} alt={r.title} priority sizes="(min-width: 800px) 768px, 100vw" className="mt-6 aspect-[16/9] w-full rounded-lg border border-hairline object-cover" />
       )}
 
       {toc.length > 1 && (
@@ -315,10 +315,9 @@ export default async function RecursoPage({ params, searchParams }: Props) {
           <div className="mt-3 grid gap-4 sm:grid-cols-2">
             {related.map((x) => (
               <Link key={x.slug} href={`/recursos/${x.slug}${q}`} className="card group flex flex-col overflow-hidden transition hover:shadow-md">
-                <div className="aspect-[16/9] bg-accent-soft">
+                <div className="aspect-[3/2] bg-accent-soft">
                   {x.coverUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={x.coverUrl} alt="" className="h-full w-full object-cover" />
+                    <Cover src={x.coverUrl} sizes={COVER_GRID} />
                   )}
                 </div>
                 <p className="p-3 leading-snug font-bold group-hover:text-accent">{x.title}</p>

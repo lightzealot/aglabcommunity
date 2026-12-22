@@ -1,3 +1,4 @@
+import { Cover, COVER_GRID } from "@/components/cover";
 import Link from "next/link";
 import { ArrowRightIcon, CalendarIcon, CommentIcon, FileIcon, UserIcon } from "@/components/icons";
 import { LocalTime } from "@/components/local-time";
@@ -155,10 +156,9 @@ export function Landing({ data, viewer }: { data: LandingData; viewer: Viewer })
                 href={`/recursos/${r.slug}`}
                 className="card group flex flex-col overflow-hidden transition hover:shadow-md"
               >
-                <div className="aspect-[16/9] bg-accent-soft">
+                <div className="aspect-[3/2] bg-accent-soft">
                   {r.coverUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={r.coverUrl} alt="" className="h-full w-full object-cover" />
+                    <Cover src={r.coverUrl} sizes={COVER_GRID} />
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-4">
@@ -180,8 +180,7 @@ export function Landing({ data, viewer }: { data: LandingData; viewer: Viewer })
               <Link key={c.id} href={c.slug ? `/cursos/${c.slug}` : "/registro"} className="card group flex flex-col overflow-hidden transition hover:shadow-md">
                 <div className="aspect-[16/9] bg-accent-soft">
                   {c.coverUrl && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.coverUrl} alt="" className="h-full w-full object-cover" />
+                    <Cover src={c.coverUrl} sizes={COVER_GRID} />
                   )}
                 </div>
                 <div className="p-4">

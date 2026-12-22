@@ -1,3 +1,4 @@
+import { Cover } from "@/components/cover";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -76,8 +77,7 @@ export default async function CursoPreviewPage({ params }: Props) {
       )}
 
       {course.coverUrl && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={course.coverUrl} alt={course.title} className="mt-4 aspect-[16/9] w-full rounded-lg border border-hairline object-cover" />
+        <Cover src={course.coverUrl} alt={course.title} priority sizes="(min-width: 800px) 768px, 100vw" className="mt-4 aspect-[16/9] w-full rounded-lg border border-hairline object-cover" />
       )}
 
       {course.isPaid && <PaidTag className="mt-6" />}

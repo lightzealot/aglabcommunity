@@ -1,3 +1,4 @@
+import { Cover, COVER_GRID } from "@/components/cover";
 import Link from "next/link";
 import { PaidOverlay, PaidTag } from "@/components/paid-lock";
 import { EmptyState } from "@/components/mobi";
@@ -16,7 +17,7 @@ export default async function ClassroomPage() {
         <EmptyState pose="leyendo">Pronto habrá cursos disponibles.</EmptyState>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {courses.map((c) => {
+          {courses.map((c, i) => {
             const pct = c.total ? Math.round((c.done / c.total) * 100) : 0;
             return (
               <Link
@@ -26,8 +27,7 @@ export default async function ClassroomPage() {
               >
                 <div className="relative aspect-[16/9] bg-accent-soft">
                   {c.coverUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.coverUrl} alt="" className="h-full w-full object-cover" />
+                    <Cover src={c.coverUrl} priority={i < 3} sizes={COVER_GRID} />
                   ) : (
                     <div className="flex h-full items-center justify-center">
                       <span className="display text-6xl text-accent">{c.title.slice(0, 1)}</span>

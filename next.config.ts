@@ -6,6 +6,16 @@ const nextConfig: NextConfig = {
     // archivos de lecciones, máx. 25 MB) necesitan más margen.
     serverActions: { bodySizeLimit: "26mb" },
   },
+  images: {
+    // Solo se optimizan las portadas y el logo del propio sitio.
+    localPatterns: [{ pathname: "/recursos/covers/**" }, { pathname: "/cursos/covers/**" }, { pathname: "/logo.png" }],
+    minimumCacheTTL: 86_400,
+  },
+  // Un día sin volver a pedir las imágenes fijas; pasado ese tiempo se revisan en segundo plano.
+  async headers() {
+    const headers = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
+    return ["/recursos/covers/:path*", "/cursos/covers/:path*", "/mascota/assets/:path*"].map((source) => ({ source, headers }));
+  },
   turbopack: {
     rules: {
       "*.css": {

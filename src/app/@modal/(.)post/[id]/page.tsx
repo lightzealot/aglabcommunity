@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { LoadingCards } from "@/components/loading-cards";
 import { PostDetail } from "@/components/post-detail";
 import { PostModal } from "@/components/post-modal";
 
@@ -7,7 +9,9 @@ export default async function PostModalPage({ params }: { params: Promise<{ id: 
   const { id } = await params;
   return (
     <PostModal>
-      <PostDetail id={id} />
+      <Suspense fallback={<LoadingCards count={2} />}>
+        <PostDetail id={id} />
+      </Suspense>
     </PostModal>
   );
 }

@@ -24,17 +24,16 @@ export type ShellUser = {
 
 /** Cabecera (búsqueda, campanita, menú y pestañas) + contenido, para miembros aprobados. */
 export async function AppShell({ user, children }: { user: ShellUser; children: React.ReactNode }) {
-  const { daysAway } = await touchStreak(user.id);
-
-  await touchPresence(user.id);
-
-  const [{ unread }] = await db
-    .select({ unread: sql<number>`count(*)::int` })
-    .from(schema.notification)
-    .where(and(eq(schema.notification.userId, user.id), isNull(schema.notification.readAt)));
-
-  const chatUnread = await unreadChatCount(user.id);
-  const roomUnread = totalUnread(await unreadByChannel(user.id));
+  const [{ daysAway }, , [{ unread }], chatUnread, roomUnread] = await Promise.all([
+    touchStreak(user.id),
+    touchPresence(user.id),
+    db
+      .select({ unread: sql<number>`count(*)::int` })
+      .from(schema.notification)
+      .where(and(eq(schema.notification.userId, user.id), isNull(schema.notification.readAt))),
+    unreadChatCount(user.id),
+    unreadByChannel(user.id).then(totalUnread),
+  ]);
 
   return (
     <div className="min-h-screen">

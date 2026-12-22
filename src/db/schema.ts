@@ -128,7 +128,7 @@ export const post = pgTable("post", {
   imageUrl: text("image_url"),
   pinned: boolean("pinned").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
-});
+}, (t) => [index("post_status_time_idx").on(t.status, t.createdAt)]);
 
 export const comment = pgTable(
   "comment",
@@ -156,7 +156,7 @@ export const postLike = pgTable(
       .notNull()
       .references(() => post.id, { onDelete: "cascade" }),
   },
-  (t) => [primaryKey({ columns: [t.userId, t.postId] })],
+  (t) => [primaryKey({ columns: [t.userId, t.postId] }), index("post_like_post_idx").on(t.postId)],
 );
 
 export const commentLike = pgTable(
@@ -169,7 +169,7 @@ export const commentLike = pgTable(
       .notNull()
       .references(() => comment.id, { onDelete: "cascade" }),
   },
-  (t) => [primaryKey({ columns: [t.userId, t.commentId] })],
+  (t) => [primaryKey({ columns: [t.userId, t.commentId] }), index("comment_like_comment_idx").on(t.commentId)],
 );
 
 // Historial de puntos: alimenta el ranking y la gráfica tipo trading.

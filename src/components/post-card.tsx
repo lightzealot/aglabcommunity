@@ -156,7 +156,7 @@ export function PostCard({ p, full = false }: { p: FeedPost; full?: boolean }) {
           </div>
           {p.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.imageUrl} alt="" className="h-20 w-20 shrink-0 rounded-lg border border-hairline object-cover sm:w-28" />
+            <img src={p.imageUrl} alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-lg border border-hairline object-cover sm:w-28" />
           )}
         </Link>
       )}

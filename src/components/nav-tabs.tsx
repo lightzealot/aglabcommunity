@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LinkPending } from "@/components/link-pending";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const TABS = [
@@ -53,11 +54,12 @@ export function NavTabs() {
             key={t.href}
             href={t.href}
             aria-current={isActive(t) ? "page" : undefined}
-            className={`border-b-2 px-3 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors ${
+            className={`relative border-b-2 px-3 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors ${
               isActive(t) ? "border-ink text-ink" : "border-transparent text-hollow hover:text-ink"
             }`}
           >
             {t.label}
+            <LinkPending />
           </Link>
         ))}
       </nav>

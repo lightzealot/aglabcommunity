@@ -1,3 +1,4 @@
+import { Cover, COVER_GRID } from "@/components/cover";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
@@ -42,9 +43,7 @@ export default async function RecursosPage({ searchParams }: Props) {
   const t = UI[lang];
   const q = langQuery(lang);
   const pick = <T,>(o: { es: T; en: T; pt: T }) => o[lang];
-  const viewer = await getViewer();
-  const views = await viewCounts();
-  const all = await listPublishedResources();
+  const [viewer, views, all] = await Promise.all([getViewer(), viewCounts(), listPublishedResources()]);
   const query = (sp.q ?? "").slice(0, 80).trim();
   const filtered = all.filter((r) => (!nivel || r.level === nivel) && (!query || resourceMatches(r, query)));
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
@@ -182,16 +181,15 @@ export default async function RecursosPage({ searchParams }: Props) {
             : pick({ es: "Pronto publicaremos los primeros recursos.", en: "The first resources are coming soon.", pt: "Em breve publicaremos os primeiros recursos." })}</p>
       ) : (
         <div id="lista" className="grid scroll-mt-32 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {resources.map((r) => (
+          {resources.map((r, i) => (
             <Link
               key={r.id}
               href={`/recursos/${r.slug}${q}`}
               className="card group flex flex-col overflow-hidden transition hover:shadow-md"
             >
-              <div className="aspect-[16/9] bg-accent-soft">
+              <div className="aspect-[3/2] bg-accent-soft">
                 {r.coverUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={r.coverUrl} alt={r.title} className="h-full w-full object-cover" />
+                  <Cover src={r.coverUrl} alt={r.title} priority={i < 3} sizes={COVER_GRID} />
                 ) : (
                   <div className="flex h-full items-center justify-center">
                     <span className="display text-6xl text-accent">{r.title.slice(0, 1)}</span>
