@@ -46,22 +46,20 @@ function IntroCard({ p }: { p: FeedPost }) {
   const isNew = !!p.authorSince && Date.now() - new Date(p.authorSince).getTime() < 14 * 86_400_000;
   return (
     <article className="card feed-in overflow-hidden transition-shadow hover:shadow-md">
-      <div className={`intro-band ${isNew ? "" : "intro-band-old"} relative h-10`} aria-hidden>
-        <span className="absolute top-2 right-3 rounded-full bg-black/30 px-2.5 py-1 font-mono text-[10px] tracking-widest text-white uppercase backdrop-blur">
-          {isNew ? "Nuevo miembro" : "Presentación"}
-        </span>
-      </div>
-      <div className="px-4 pb-3">
-        <div className="-mt-5 flex items-start gap-3">
-          <Link href={`/u/${p.authorId}`} className={`intro-avatar ${isNew ? "" : "intro-avatar-old"} shrink-0 rounded-full p-[3px]`}>
-            <span className="block rounded-full ring-4 ring-paper">
-              <Avatar name={p.authorName} image={p.authorImage} size={48} />
-            </span>
+      <div className="p-4 pb-3">
+        <div className="flex items-center gap-3">
+          <Link href={`/u/${p.authorId}`} className="shrink-0 rounded-full">
+            <Avatar name={p.authorName} image={p.authorImage} size={44} />
           </Link>
-          <div className="min-w-0 flex-1 pt-6">
-            <Link href={`/u/${p.authorId}`} className="block truncate text-base leading-tight font-bold hover:text-accent">
-              {p.authorName}
-            </Link>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <Link href={`/u/${p.authorId}`} className="min-w-0 truncate text-base leading-tight font-bold hover:text-accent">
+                {p.authorName}
+              </Link>
+              <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${isNew ? "bg-accent-soft text-accent" : "bg-veil text-ash"}`}>
+                {isNew ? "Nuevo miembro" : "Presentación"}
+              </span>
+            </div>
             <p className="truncate text-xs text-hollow">
               {[p.authorHandle ? `@${p.authorHandle}` : null, p.authorCountry, since ? `desde ${since}` : null]
                 .filter(Boolean)
@@ -70,7 +68,7 @@ function IntroCard({ p }: { p: FeedPost }) {
           </div>
         </div>
 
-        <p className="mt-2 text-sm font-semibold">
+        <p className="mt-3 text-sm font-semibold">
           <span className="wave inline-block">👋</span>{" "}
           {!p.body
             ? `${first} se unió a la comunidad`
@@ -79,7 +77,7 @@ function IntroCard({ p }: { p: FeedPost }) {
               : `${first} se presentó a la comunidad`}
         </p>
         {p.body ? (
-          <blockquote className={`mt-2 rounded-lg border-l-4 ${isNew ? "border-[#e0aa2c]" : "border-[#7c5cff]"} bg-veil px-3 py-2`}>
+          <blockquote className={`mt-2 rounded-lg border-l-4 ${isNew ? "border-accent" : "border-hairline"} bg-veil px-3 py-2`}>
             <PostBody text={p.body} />
           </blockquote>
         ) : (
