@@ -1056,5 +1056,17 @@
       "textos-claude-2027.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "widgets-claude-pantalla",
+    "title": "Widgets de Claude: tu día en la pantalla del celular",
+    "summary": "10 prompts listos para que Claude te haga widgets en iPhone y Android, cómo ponerlos y sus límites. Guía completa para leer aquí; el PDF y los prompts se descargan con tu cuenta gratis.",
+    "position": 94,
+    "cover": "/recursos/covers/widgets-claude-pantalla.webp",
+    "files": [
+      "Widgets-Claude-10-prompts.pdf",
+      "10-prompts-widgets.md"
+    ],
+    "extra": true
   }
 ]
