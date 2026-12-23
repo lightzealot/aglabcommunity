@@ -1,9 +1,11 @@
 import { asc, eq, inArray } from "drizzle-orm";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { Composer } from "@/components/composer";
 import { FeedWelcome } from "@/components/feed-welcome";
 import { CommunityCard } from "@/components/community-card";
 import { PostCard } from "@/components/post-card";
+import { StartVideo } from "@/components/start-video";
 import { TopRankingCard } from "@/components/top-ranking-card";
 import { db, schema } from "@/db";
 import { getCommunity } from "@/lib/community";
@@ -12,13 +14,14 @@ import { EmptyState, Mobi } from "@/components/mobi";
 import { countPosts, myBoardIds, queryPosts } from "@/lib/feed";
 import { getLeaderboards } from "@/lib/ranking";
 import { eventMoment } from "@/lib/event-moment";
+import { START_VIDEO_COOKIE, isNewMember } from "@/lib/start-video";
 import { timeUntil } from "@/lib/time";
 
 /** Con más de PAGINATE_OVER publicaciones, el feed se reparte en páginas de PAGE_SIZE. */
 const PAGINATE_OVER = 10;
 const PAGE_SIZE = 6;
 
-export type FeedUser = { id: string; name: string; image?: string | null; points: number; role: string };
+export type FeedUser = { id: string; name: string; image?: string | null; points: number; role: string; createdAt: Date };
 
 /** Feed de la comunidad (para miembros aprobados). `b` es el filtro de board de la URL. */
 export async function FeedPage({ user, b, p }: { user: FeedUser; b?: string; p?: string }) {
@@ -77,12 +80,15 @@ export async function FeedPage({ user, b, p }: { user: FeedUser; b?: string; p?:
     </Link>
   );
 
+  const showStartVideo = filter === "all" && page === 1 && isNewMember(user.createdAt) && !(await cookies()).has(START_VIDEO_COOKIE);
+
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
       <div className="min-w-0 space-y-4">
         <div className="lg:hidden">
           <FeedWelcome name={user.name} points={user.points} />
         </div>
+        {showStartVideo && <StartVideo />}
         <Composer
           boards={boards}
           defaultBoard={filter !== "all" && filter !== "mine" ? filter : (mine[0] ?? "general")}
