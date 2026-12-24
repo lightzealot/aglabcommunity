@@ -1091,5 +1091,16 @@
       "prompts-reels.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "windows-3-ajustes-privacidad",
+    "title": "Los 3 ajustes de Windows que conviene apagar hoy",
+    "summary": "Quita las recomendaciones del menú Inicio, deja de enviar datos de diagnóstico opcionales y evita que Edge siga abierto cuando lo cierras. Paso a paso para Windows 11, con la ruta para Windows 10. El PDF se descarga con tu cuenta gratis.",
+    "position": 97,
+    "cover": "/recursos/covers/windows-3-ajustes-privacidad.webp",
+    "files": [
+      "Windows-3-ajustes-guia.pdf"
+    ],
+    "extra": true
   }
 ]
