@@ -1102,5 +1102,16 @@
       "Windows-3-ajustes-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "loyal-6gb-ia-privada",
+    "title": "Una IA privada en tu tarjeta de 8 GB: instala Loyal 6GB",
+    "summary": "Cómo descargar, compilar y encender Loyal 6GB en tu computador para que tus archivos no salgan de él, con cuatro prompts listos. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 98,
+    "cover": "/recursos/covers/loyal-6gb-ia-privada.webp",
+    "files": [
+      "Loyal-6GB-guia.pdf"
+    ],
+    "extra": true
   }
 ]
