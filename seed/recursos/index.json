@@ -1125,5 +1125,17 @@
       "prompts-editor-claude.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "estudio-motion-claude",
+    "title": "Tu propio estudio de motion graphics con Claude: 20 repos gratis",
+    "summary": "Los 20 repositorios gratis para hacer animaciones con Claude Code, cuál usar para cada cosa y los 3 con los que debes empezar. Guía completa para leer aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+    "position": 100,
+    "cover": "/recursos/covers/estudio-motion-claude.webp",
+    "files": [
+      "Estudio-motion-guia.pdf",
+      "prompt-estudio-motion.md"
+    ],
+    "extra": true
   }
 ]
