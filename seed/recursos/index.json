@@ -1140,6 +1140,7 @@
   },
   {
     "slug": "dicta-con-claude-escritura-rapida",
+    "revision": 2,
     "title": "Dicta en tu computador con Claude: escritura rápida paso a paso",
     "summary": "Activa la escritura rápida de Claude Desktop, dicta en casi cualquier aplicación y pídele que redacte por ti. Teclas, requisitos, ejemplos y qué se envía.",
     "position": 101,
