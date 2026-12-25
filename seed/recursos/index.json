@@ -1160,5 +1160,17 @@
       "Precio-sin-rebajas-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "gpu-google-colab-claude-code",
+    "title": "Tu PC no aguanta la IA pesada: usa una GPU de Google Colab",
+    "summary": "Cómo pedir una GPU en Google Colab con tu plan de Gemini, conectarla a Claude Code con Colab MCP y qué hacer si la G4 no aparece o no hay cupo. Guía completa para leer aquí; el PDF y los prompts se descargan con tu cuenta gratis.",
+    "position": 103,
+    "cover": "/recursos/covers/gpu-google-colab-claude-code.webp",
+    "files": [
+      "GPU-Google-Colab-guia.pdf",
+      "prompts-colab-claude-code.md"
+    ],
+    "extra": true
   }
 ]
