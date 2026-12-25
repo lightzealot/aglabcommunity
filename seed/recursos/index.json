@@ -1148,5 +1148,16 @@
       "Dicta-con-Claude-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "precio-sin-rebajas",
+    "title": "Bajaste el precio y siguen sin comprarte: 8 prompts para darle otro marco",
+    "summary": "PRECIO: los 7 efectos de psicología de precios del video, con un prompt para cada uno, y otro que los junta todos. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 102,
+    "cover": "/recursos/covers/precio-sin-rebajas.webp",
+    "files": [
+      "Precio-sin-rebajas-guia.pdf"
+    ],
+    "extra": true
   }
 ]
