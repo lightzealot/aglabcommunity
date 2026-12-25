@@ -1,4 +1,4 @@
-Pierdes horas tecleando lo que podrías decir en segundos. Con la **escritura rápida** de **Claude Desktop** mantienes una tecla, hablas y el texto aparece donde está tu cursor, en casi cualquier aplicación. Con dos teclas le pides además que redacte por ti.
+Pierdes horas tecleando lo que podrías decir en segundos. Con **Quick Write** (en español, **Escritura rápida**) de **Claude Desktop** mantienes una tecla, hablas y el texto aparece donde está tu cursor, en casi cualquier aplicación. Con dos teclas le pides además que redacte por ti.
 
 > Fuente: artículo de ayuda de Claude «Usar escritura rápida en Claude Desktop», consultado el 25 de diciembre de 2026. La función está en **beta** y puede cambiar.
 
@@ -11,7 +11,7 @@ Pierdes horas tecleando lo que podrías decir en segundos. Con la **escritura r�
 - **Windows**, **macOS 14 o posterior** o **Linux con X11** (Wayland no es compatible).
 - Un micrófono e internet.
 
-## Actívala en 4 pasos
+## Actívala en 5 pasos
 
 | Paso | Qué haces |
 |---|---|
@@ -19,6 +19,7 @@ Pierdes horas tecleando lo que podrías decir en segundos. Con la **escritura r�
 | 2 | En **Escritura rápida**, activa **Dictar en cualquier lugar**. |
 | 3 | Lee el aviso sobre qué se envía y haz clic en **Entendido**. |
 | 4 | En Mac, permite **Accesibilidad** y **Micrófono** cuando te lo pida. |
+| 5 | Activa **Limpiar dictado**: así Claude quita las muletillas y ordena la frase antes de escribirla. Sin esto, escribe tus palabras tal cual. |
 
 ## Las teclas
 

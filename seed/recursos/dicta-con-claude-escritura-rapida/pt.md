@@ -15,7 +15,7 @@ Você perde horas digitando o que poderia dizer em segundos. Com o **quick write
 - **Windows**, **macOS 14 ou posterior** ou **Linux com X11** (Wayland não é suportado).
 - Um microfone e internet.
 
-## Ative em 4 passos
+## Ative em 5 passos
 
 | Passo | O que você faz |
 |---|---|
@@ -23,6 +23,7 @@ Você perde horas digitando o que poderia dizer em segundos. Com o **quick write
 | 2 | Em **Quick write**, ative **Ditar em qualquer lugar**. |
 | 3 | Leia o aviso sobre o que é enviado e clique em **Entendi**. |
 | 4 | No Mac, permita **Acessibilidade** e **Microfone** quando pedir. |
+| 5 | Ative **Limpar ditado**: o Claude tira os vícios de linguagem e organiza a frase antes de digitar. Sem isso, ele digita como você falou. |
 
 ## As teclas
 

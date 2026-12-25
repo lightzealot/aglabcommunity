@@ -2,7 +2,7 @@
 title: "Dictate on your computer with Claude: quick write step by step"
 summary: "Turn on quick write in Claude Desktop, dictate into almost any app and ask Claude to write for you. Keys, requirements, examples and what gets sent. The PDF is in Spanish."
 ---
-You lose hours typing what you could say in seconds. With **quick write** in **Claude Desktop** you hold a key, speak, and the text appears at your cursor in almost any app. Two more keys ask Claude to write for you.
+You lose hours typing what you could say in seconds. With **Quick Write** in **Claude Desktop** you hold a key, speak, and the text appears at your cursor in almost any app. Two more keys ask Claude to write for you.
 
 > Source: Claude help article "Use quick write in Claude Desktop", checked on December 25, 2026. The feature is in **beta** and may change.
 
@@ -15,7 +15,7 @@ You lose hours typing what you could say in seconds. With **quick write** in **C
 - **Windows**, **macOS 14 or later** or **Linux with X11** (Wayland is not supported).
 - A microphone and an internet connection.
 
-## Turn it on in 4 steps
+## Turn it on in 5 steps
 
 | Step | What you do |
 |---|---|
@@ -23,6 +23,7 @@ You lose hours typing what you could say in seconds. With **quick write** in **C
 | 2 | Under **Quick write**, turn on **Dictate anywhere**. |
 | 3 | Read the notice about what gets sent and click **Got it**. |
 | 4 | On Mac, allow **Accessibility** and **Microphone** when asked. |
+| 5 | Turn on **Clean up dictation** so Claude removes filler words and tidies the sentence before typing it. Without it, your words are typed as spoken. |
 
 ## The keys
 
