@@ -1113,5 +1113,17 @@
       "Loyal-6GB-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "edita-tu-video-hablado-con-claude",
+    "title": "Edita tu video hablado con Claude, palabra por palabra",
+    "summary": "Te grabas hablando y Claude te recorta, te pasa a blanco y negro y anima cada palabra en su segundo, sin abrir un editor. Prompts paso a paso; el PDF y los prompts se descargan con tu cuenta gratis.",
+    "position": 99,
+    "cover": "/recursos/covers/edita-tu-video-hablado-con-claude.webp",
+    "files": [
+      "Edita-tu-video-con-Claude.pdf",
+      "prompts-editor-claude.md"
+    ],
+    "extra": true
   }
 ]
