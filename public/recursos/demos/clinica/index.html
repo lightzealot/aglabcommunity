@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Olanube Dental · demo</title>
+<style>
+:root{--az:#0b3f8f;--az2:#1d6fe0;--cl:#e6f1ff;--tx:#10233f;--gr:#5d6f88;--ln:#d8e4f3;--ok:#12805c}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--tx);background:#fff}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.1}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.aviso{background:var(--az);color:#fff;text-align:center;font-size:14px;padding:8px 12px}
+header{position:sticky;top:0;z-index:5;background:#ffffffee;backdrop-filter:blur(8px);display:flex;align-items:center;gap:26px;padding:14px 5vw;border-bottom:1px solid var(--ln)}
+.logo{display:flex;align-items:center;gap:10px;font:600 22px Georgia,serif;color:var(--az);margin-right:auto;white-space:nowrap}
+header a{color:var(--tx);text-decoration:none}.btn{background:var(--az2);color:#fff;border-radius:999px;padding:12px 22px;font-weight:600}
+.btn.sec{background:var(--cl);color:var(--az)}.btn:disabled{opacity:.45;cursor:default}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:4vw;align-items:center;padding:5vw}
+.hero h1{font-size:clamp(40px,5.4vw,78px)}.hero h1 em{color:var(--az2)}.hero p{color:var(--gr);font-size:19px;margin:20px 0 26px;max-width:34ch}
+.hero img{width:100%;height:min(520px,60vw);object-fit:cover;border-radius:28px}.fila{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:64px 5vw}section.t{background:#f4f9ff}h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:26px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:24px}.card p{color:var(--gr);margin:8px 0 16px}.card b{font-size:20px;color:var(--az)}
+.av{width:72px;height:72px;border-radius:50%;background:var(--cl);color:var(--az);display:grid;place-items:center;font:600 26px Georgia,serif;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:18px}td{padding:16px 10px;border-bottom:1px solid var(--ln)}td:last-child{text-align:right;font-weight:700;color:var(--az)}
+.velo{position:fixed;inset:0;background:#0b2348aa;display:none;place-items:center;z-index:20}.velo.on{display:grid}
+.modal{background:#fff;width:min(440px,94vw);max-height:94vh;overflow:auto;border-radius:26px;padding:24px}
+.barra{display:flex;gap:6px;margin:14px 0 18px}.barra i{flex:1;height:5px;border-radius:9px;background:var(--ln)}.barra i.on{background:var(--az2)}
+.op{display:flex;justify-content:space-between;width:100%;background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:14px 16px;margin-bottom:10px;color:var(--tx);text-align:left}
+.op.on,.h.on{border-color:var(--az2);background:var(--cl)}.dias,.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.h{background:#fff;border:1.5px solid var(--ln);border-radius:12px;padding:10px 4px;color:var(--tx)}.h:disabled{opacity:.35;text-decoration:line-through}
+.modal input{width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:13px;margin-bottom:10px}
+.ok{width:78px;height:78px;border-radius:50%;background:#dcf5ec;color:var(--ok);display:grid;place-items:center;margin:10px auto 16px}
+.res{background:#f4f9ff;border-radius:16px;padding:14px 16px;margin:16px 0}.res div{display:flex;justify-content:space-between;padding:6px 0;gap:12px}.res span{color:var(--gr)}
+.chatb{position:fixed;right:24px;bottom:24px;z-index:10;box-shadow:0 10px 30px #0b3f8f44}
+.chat{position:fixed;right:24px;bottom:24px;width:min(400px,calc(100vw - 32px));height:min(620px,88vh);background:#fff;border-radius:24px;box-shadow:0 20px 60px #0b234855;display:none;flex-direction:column;overflow:hidden;z-index:15}.chat.on{display:flex}
+.chat .top{background:var(--az);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}.chat .top div{margin-right:auto}.chat small{opacity:.8}
+.msgs{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:#f4f9ff}.m{max-width:84%;padding:12px 15px;border-radius:18px;background:#fff;border:1px solid var(--ln)}.m.yo{align-self:flex-end;background:var(--az2);color:#fff;border:0}
+.sug{display:flex;gap:8px;flex-wrap:wrap;padding:14px}.sug button{background:var(--cl);color:var(--az);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px}
+.x{background:#ffffff22;color:#fff;border-radius:50%;width:34px;height:34px}
+#panel{display:none;grid-template-columns:210px 1fr;min-height:100vh;background:#f4f9ff}body.p #panel{display:grid}body.p .web{display:none}
+.lado{background:#092e6a;color:#fff;padding:24px 16px}.lado .logo{color:#fff;margin-bottom:28px;font-size:19px}.lado button{display:block;width:100%;text-align:left;background:none;color:#cfe0fb;padding:12px 14px;border-radius:12px;margin-bottom:4px}.lado button.on{background:#ffffff1f;color:#fff;font-weight:600}
+.cont{padding:28px;min-width:0}.cont h2{margin-bottom:18px}.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.kpi .card{padding:16px 18px}.kpi b{display:block;font:600 34px Georgia,serif}
+.cita{display:grid;grid-template-columns:90px 1fr auto auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--ln);border-left:6px solid var(--az2);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.cita.c{border-left-color:var(--ok)}.cita.n{border-left-color:#ff9d2e;background:#fffaf2}.cita.x0{opacity:.45;border-left-color:#aab}.cita small{color:var(--gr);display:block}.est{font-size:14px;font-weight:600;border-radius:99px;padding:5px 12px;background:var(--cl);color:var(--az)}.c .est{background:#dcf5ec;color:var(--ok)}
+.ac button{background:var(--cl);color:var(--az);border-radius:10px;padding:8px 12px;margin-left:4px;font-size:14px;font-weight:600}
+.pre{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:12px 18px;margin-bottom:8px}.pre input{width:130px;border:1.5px solid var(--ln);border-radius:10px;padding:9px;text-align:right;font-weight:700}
+@media(max-width:800px){header a{display:none}header .btn{padding:10px 14px;font-size:15px}header{gap:10px;padding:12px 16px}header .logo{font-size:19px;gap:7px}.hero{grid-template-columns:1fr;padding:28px 20px}section{padding:44px 20px}.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}#panel{grid-template-columns:1fr}.lado{display:flex;overflow:auto;padding:10px}.lado .logo{display:none}.lado button{white-space:nowrap;width:auto}.kpi{grid-template-columns:1fr 1fr}.cita{grid-template-columns:70px 1fr}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="lg" viewBox="0 0 40 40"><path d="M11 6c-5 0-8 4-7 10 1 5 3 7 4 12 1 4 2 7 4 7 3 0 3-10 8-10s5 10 8 10c2 0 3-3 4-7 1-5 3-7 4-12 1-6-2-10-7-10-4 0-5 2-9 2s-5-2-9-2z" fill="currentColor"/><path d="M8 17c4-4 8 3 12 0s8-3 12 0" fill="none" stroke="#7fc0ff" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="ck" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<div class="web">
+<div class="aviso">Demo con marca ficticia. No guarda tus datos.</div>
+<header><div class="logo"><svg width="30" height="30"><use href="#lg"/></svg>Olanube Dental</div><a href="#trat">Tratamientos</a><a href="#esp">Especialistas</a><a href="#pre">Precios</a><a href="#panel" onclick="panel(1)">Ver panel</a><button class="btn" onclick="abrir()">Agendar cita</button></header>
+<div class="hero"><div><h1>Tu sonrisa,<br><em>sin esperas.</em></h1><p>Agenda tu cita en un minuto, conoce los precios desde el principio y resuelve tus dudas a cualquier hora.</p><div class="fila"><button class="btn" onclick="abrir()">Agendar cita</button><button class="btn sec" onclick="chat(1)">Hablar con el asistente</button></div></div><img src="img/consultorio.webp" alt="Consultorio dental con silla azul"></div>
+<section class="t" id="trat"><h2>Tratamientos</h2><div class="g3" id="gt"></div></section>
+<section id="esp"><h2>Especialistas</h2><div class="g4" id="ge"></div></section>
+<section class="t" id="pre"><h2>Precios claros</h2><table id="tp"></table></section>
+<button class="btn chatb" onclick="chat(1)">Pregúntale al asistente</button></div>
+<div id="panel"><div class="lado"><div class="logo"><svg width="26" height="26"><use href="#lg"/></svg>Olanube</div><button id="ba" onclick="tab('a')">Agenda</button><button id="bp" onclick="tab('p')">Precios</button><button id="bh" onclick="tab('h')">Horarios</button><button onclick="panel(0)">Volver a la web</button></div><div class="cont" id="cont"></div></div>
+<div class="velo" id="velo"><div class="modal" id="modal"></div></div>
+<div class="chat" id="chat"><div class="top"><svg width="30" height="30"><use href="#lg"/></svg><div><b>Asistente Olanube</b><br><small>Demo con respuestas preparadas</small></div><button class="x" onclick="chat(0)" aria-label="Cerrar">×</button></div><div class="msgs" id="msgs"></div><div class="sug" id="sug"></div></div>
+<script>
+const $=i=>document.getElementById(i),ck='<svg width="38" height="38"><use href="#ck"/></svg>';
+const T=[['Limpieza dental','Revisión y limpieza completa.',40],['Blanqueamiento','Un tono más claro, con cuidado.',120],['Alineadores','Valoración y plan a tu medida.',900],['Resina','Arregla una pieza en una cita.',55],['Implante','Diagnóstico y colocación.',850],['Odontopediatría','Citas tranquilas para niños.',35]];
+const E=[['LV','Laura Vélez','Ortodoncia'],['MR','Mateo Rivas','Implantes'],['CS','Camila Soto','Estética dental'],['JP','Julián Prado','Odontopediatría']];
+const D=['Lun 4','Mar 5','Mié 6','Jue 7'],H=['8:00','9:30','10:30','11:00','2:00','3:30','4:30','5:00'];
+let C=[['8:00','Sofía Marín','Limpieza dental','c'],['9:30','Andrés Lara','Resina','c'],['11:00','Paula Nieto','Alineadores','p'],['2:00','Tomás Gil','Blanqueamiento','p'],['4:30','Elena Ríos','Odontopediatría','c']],R={},HO=[['Lunes a viernes','8:00 a 18:00'],['Sábado','9:00 a 13:00']],P=0;
+const usd=n=>'US$'+n,esc=s=>String(s).replace(/[<>&"]/g,'');
+function web(){$('gt').innerHTML=T.map(t=>`<div class="card"><h3>${t[0]}</h3><p>${t[1]}</p><b>desde ${usd(t[2])}</b></div>`).join('');$('ge').innerHTML=E.map(e=>`<div class="card"><div class="av">${e[0]}</div><h3>${e[1]}</h3><p style="margin-bottom:0">${e[2]}</p></div>`).join('');$('tp').innerHTML=T.map(t=>`<tr><td>${t[0]}</td><td>${usd(t[2])}</td></tr>`).join('')}
+function abrir(){R={};P=0;chat(0);$('velo').classList.add('on');paso()}
+function paso(){const b=`<div style="display:flex;justify-content:space-between"><h3 style="font-size:26px">${P<3?'Agenda tu cita':'¡Cita confirmada!'}</h3><button onclick="$('velo').classList.remove('on')" style="background:none;font-size:24px" aria-label="Cerrar">×</button></div><div class="barra">${[0,1,2,3].map(i=>`<i class="${i<=P?'on':''}"></i>`).join('')}</div>`;let h='';
+if(P==0)h=T.map((t,i)=>`<button class="op ${R.t==i?'on':''}" onclick="R.t=${i};paso()"><span>${t[0]}</span><b>${usd(t[2])}</b></button>`).join('');
+if(P==1)h=`<p style="margin-bottom:8px">Día</p><div class="dias">${D.map((d,i)=>`<button class="h ${R.d==i?'on':''}" onclick="R.d=${i};paso()">${d}</button>`).join('')}</div><p style="margin-bottom:8px">Hora</p><div class="horas">${H.map((x,i)=>`<button class="h ${R.h==i?'on':''}" ${C.some(c=>c[0]==x&&c[3]!='x0')?'disabled':''} onclick="R.h=${i};paso()">${x}</button>`).join('')}</div>`;
+if(P==2)h=`<input id="nom" placeholder="Tu nombre" value="${R.n||''}" oninput="R.n=esc(this.value);$('sig').disabled=!R.n"><p style="color:var(--gr);font-size:14px;margin-bottom:12px">Es una demo: escribe un nombre inventado.</p>`;
+if(P==3)h=`<div class="ok">${ck}</div><div class="res"><div><span>Tratamiento</span><b>${T[R.t][0]}</b></div><div><span>Día</span><b>${D[R.d]} de enero</b></div><div><span>Hora</span><b>${H[R.h]}</b></div><div><span>Paciente</span><b>${R.n}</b></div></div><button class="btn" style="width:100%" onclick="$('velo').classList.remove('on');panel(1)">Verla en el panel de la clínica</button>`;
+else h+=`<button class="btn" id="sig" style="width:100%" ${[R.t!=null,R.d!=null&&R.h!=null,!!R.n][P]?'':'disabled'} onclick="sig()">${P==2?'Confirmar cita':'Continuar'}</button>`;$('modal').innerHTML=b+h}
+function sig(){P++;if(P==3){C.push([H[R.h],R.n,T[R.t][0],'n']);const o=x=>{const n=parseInt(x);return n<7?n+12+x.length/100:n+x.slice(-2)/100};C.sort((a,b)=>o(a[0])-o(b[0]))}paso()}
+function panel(v){document.body.classList.toggle('p',!!v);chat(0);if(v)tab('a');scrollTo(0,0)}
+function tab(k){['a','p','h'].forEach(x=>$('b'+x).classList.toggle('on',x==k));const N={c:'Confirmada',p:'Por confirmar',n:'Nueva',x0:'Cancelada'},n=k=>C.filter(c=>c[3]==k).length;
+$('cont').innerHTML=k=='a'?`<h2>Agenda del día</h2><div class="kpi"><div class="card">Citas<b>${C.length-n('x0')}</b></div><div class="card">Confirmadas<b>${n('c')}</b></div><div class="card">Por confirmar<b>${n('p')}</b></div><div class="card">Nuevas<b>${n('n')}</b></div></div>`+C.map((c,i)=>`<div class="cita ${c[3]}"><b>${c[0]}</b><div><b>${c[1]}</b><small>${c[2]}</small></div><span class="est">${N[c[3]]}</span><div class="ac"><button onclick="C[${i}][3]='c';tab('a')">Confirmar</button><button onclick="mover(${i})">Mover</button><button onclick="C[${i}][3]='x0';tab('a')">Cancelar</button></div></div>`).join(''):k=='p'?`<h2>Precios de la web</h2>`+T.map((t,i)=>`<div class="pre"><span>${t[0]}</span><input type="number" min="0" aria-label="Precio de ${t[0]}" value="${t[2]}" oninput="T[${i}][2]=+this.value;web()"></div>`).join('')+'<p style="color:var(--gr);margin-top:12px">Cambia un precio y mira la web: ya está actualizado.</p>':`<h2>Horarios de atención</h2>`+HO.map((t,i)=>`<div class="pre"><span>${t[0]}</span><input style="width:180px" aria-label="Horario ${t[0]}" value="${t[1]}" oninput="HO[${i}][1]=esc(this.value)"></div>`).join('')}
+function mover(i){const l=H.find(x=>!C.some(c=>c[0]==x));if(l){C[i][0]=l;C[i][3]='p'}tab('a')}
+const Q={'¿Cuánto cuesta un blanqueamiento?':()=>`El blanqueamiento cuesta desde ${usd(T[1][2])}. Antes hacemos una valoración para confirmar que es adecuado para ti.`,'¿Atienden niños?':()=>`Sí. La consulta de odontopediatría cuesta desde ${usd(T[5][2])} y la atiende Julián Prado.`,'¿Qué horario tienen?':()=>`Lunes a viernes de ${HO[0][1]} y sábado de ${HO[1][1]}.`,'Quiero agendar':()=>'¡Listo! Te abro la agenda para que elijas día y hora.'};
+function chat(v){$('chat').classList.toggle('on',!!v);if(v&&!$('msgs').children.length){di('Hola, soy el asistente de Olanube. Te ayudo con dudas, precios y citas a cualquier hora.');$('sug').innerHTML=Object.keys(Q).map(q=>`<button onclick="preg('${q}')">${q}</button>`).join('')}}
+function di(t,y){const m=document.createElement('div');m.className='m'+(y?' yo':'');m.textContent=t;$('msgs').append(m);$('msgs').scrollTop=1e6}
+function preg(q){di(q,1);setTimeout(()=>{di(Q[q]());if(q=='Quiero agendar')setTimeout(abrir,900)},window.RAPIDO?0:700)}
+web();if(location.hash=='#panel')panel(1);
+</script></body></html>
