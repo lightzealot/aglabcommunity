@@ -1,6 +1,6 @@
-¿Editar te está quitando todas las noches? En este reel no usé ningún generador de video: los personajes, la oficina y los textos son **código que escribió Claude Code** y que mi computadora convirtió en video con **raea**. Aquí tienes las herramientas y los prompts listos para copiar.
+¿Editar te está quitando todas las noches? En estos reels no usé ningún generador de video: los personajes, los lugares y los textos son **código que escribió Claude Code** y que mi computadora convirtió en video con **raea**. Aquí tienes las herramientas y los prompts listos para copiar.
 
-> Los 46 reels del video son los que registré en mi control de producción entre el 26 de noviembre y el 23 de diciembre de 2026. «Cero tokens de video» se refiere a **este** reel: Claude sí gasta tokens de texto para escribir el código, y la voz sale de ElevenLabs.
+> **De dónde salen las cifras.** Reel de la oficina: los 46 reels son los que registré entre el 26 de noviembre y el 23 de diciembre de 2026. Reel del gimnasio: el 26 de diciembre de 2026 tenía 27 reels programados, y el de Navidad llegó a 76.510 vistas en unas 16 horas y media. «Cero tokens» y «ni un crédito de video» se refieren a **estos dos** reels: Claude sí gasta tokens de texto para escribir el código, y la voz sale de ElevenLabs.
 
 ## Las herramientas
 
@@ -11,7 +11,7 @@
 | **ElevenLabs** | Pone las voces de los dos personajes | Según tu plan |
 | **ffmpeg** | Une el audio y deja el archivo listo para Instagram | Gratis |
 | **Transcriptor local (Whisper)** | Da el segundo exacto de cada palabra | Gratis |
-| **Panel de publicación** | Programa el reel y contesta los comentarios | El mío es propio; usa la herramienta de automatización de Instagram que prefieras |
+| **Panel de publicación** | Programa el reel y contesta los comentarios | El mío es propio; abajo te explico cómo conectar Zernio, con 2 cuentas gratis |
 
 => [Ver raea en GitHub](https://github.com/shinyobjectz/raea)
 
@@ -95,9 +95,59 @@ Revisa el video terminado como si no lo hubieras hecho tú y dame una lista de f
 Corrige lo que falle y dime también lo que no pudiste comprobar.
 ```
 
+## Conecta tu Instagram a Claude
+
+Así Claude puede leer tus números y, si tú lo apruebas, programar tus reels. Yo publico con un panel propio y uso **Zernio** para leer las métricas. Zernio es el camino que puedes copiar sin programar nada.
+
+1. Pasa tu Instagram a cuenta **profesional** (de creador o de empresa). Con una cuenta personal no funciona.
+2. Crea tu cuenta en Zernio y conecta ahí tu Instagram. Las 2 primeras cuentas son gratis (precio visto el 26 de diciembre de 2026).
+3. Abre la terminal y pega este comando:
+
+```
+claude mcp add --transport http zernio https://mcp.zernio.com/v2/mcp
+```
+
+4. Abre Claude Code, escribe `/mcp`, elige **zernio** y aprueba el acceso en el navegador. No tienes que pegar ninguna clave.
+5. Pega este prompt para comprobar que todo quedó bien:
+
+```
+Usa el conector de Instagram que acabo de instalar. En esta primera sesión solo vas a leer: no publiques, no respondas y no borres nada.
+1. Dime qué cuenta quedó conectada y confirma que es [@tucuenta].
+2. Muéstrame mis últimos 5 reels con fecha, vistas, me gusta, comentarios, guardados y compartidos.
+3. Haz una lista de lo que puedes hacer con este conector y de lo que no.
+4. Escribe estas reglas en REGLAS.md:
+   - Antes de publicar, programar o responder, muéstrame el video, el texto, la fecha y la hora, y espera mi sí.
+   - Un sí vale para una sola publicación.
+   - Nunca escribas mis claves en un archivo ni en el chat.
+   - Si falta un dato, dilo. No lo inventes.
+```
+
+Para responder comentarios con un mensaje automático, Zernio tiene una función que se llama **Comments to DM**: eliges la palabra y el mensaje que recibe quien la comente.
+
+=> [Crear cuenta en Zernio](https://zernio.com/signup)
+
+=> [Documentación oficial del conector](https://docs.zernio.com/mcp)
+
+## Analiza tus propios reels
+
+Este es el paso que decide cómo abre el siguiente video. Con el conector listo, pega esto:
+
+```
+Analiza mis últimos 15 reels de Instagram que tengan más de 24 horas publicados.
+1. Haz una tabla con fecha, primera frase, duración, vistas, tiempo medio visto, guardados y compartidos. Marca cuáles son reels de prueba y compáralos aparte. Si falta un dato, escribe «sin dato».
+2. Ordénalos por vistas y toma los 3 primeros.
+3. Dime qué comparten esos 3 que no tengan los demás: cómo abren, de qué hablan, cuánto duran y qué se ve en el primer segundo.
+4. Dime qué se repite en los 5 últimos.
+5. Son 15 videos, no una prueba: escribe cada patrón como hipótesis y di qué dato la apoya.
+6. Termina con tres listas cortas: qué repito, qué dejo de hacer y qué pruebo en el próximo reel.
+Guarda todo en analisis.md con la fecha de hoy y léelo antes de escribir mi próximo guion.
+```
+
+**Lo que salió en mi cuenta el 26 de diciembre de 2026:** los tres reels más vistos tenían 76.510, 10.491 y 6.736 vistas, y los tres abrían con una molestia cotidiana: videos que no encuentras, cinco aplicaciones cada mañana, horas perdidas. Por eso el reel del gimnasio empieza con un celular que no para de vibrar. Es una pista de 15 videos, no una regla: el siguiente análisis la puede cambiar.
+
 ## Lo que debes saber
 
-- **La primera vez es lenta.** Crear los personajes y la oficina es lo que más tarda; después se reutilizan.
+- **La primera vez es lenta.** Crear los personajes y los lugares es lo que más tarda; después se reutilizan.
 - **Necesitas una tarjeta gráfica** con DirectX 12 o Vulkan, o un Mac con Apple Silicon.
 - **No publiques sin mirar.** Yo apruebo el guion y veo cada video antes de que salga.
 - **Los reels de prueba** se muestran primero a personas que no te siguen. Si tu cuenta no tiene la opción, publica solo la versión A.

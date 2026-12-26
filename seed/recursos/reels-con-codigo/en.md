@@ -1,10 +1,10 @@
 ---
-title: "Reels made with code: the tools and the 6 prompts"
-summary: "How I make 3D reels with Claude Code and raea without spending video tokens. Full guide to read here; the PDF is in Spanish and downloads with your free account."
+title: "Reels made with code: tools, 6 prompts and how to connect Instagram"
+summary: "How I make 3D reels with Claude Code and raea without spending video credits, how to connect your Instagram and how to analyze your own reels. Full guide to read here; the PDF is in Spanish and downloads with your free account."
 ---
-Is editing taking all your nights? I didn't use any video generator in this reel: the characters, the office and the text are **code written by Claude Code** that my computer turned into video with **raea**. Here are the tools and the prompts, ready to copy.
+Is editing taking all your nights? I didn't use any video generator in these reels: the characters, the places and the text are **code written by Claude Code** that my computer turned into video with **raea**. Here are the tools and the prompts, ready to copy.
 
-> The 46 reels in the video are the ones I logged in my production record between November 26 and December 23, 2026. "Zero video tokens" refers to **this** reel: Claude does spend text tokens to write the code, and the voice comes from ElevenLabs.
+> **Where the figures come from.** Office reel: the 46 reels are the ones I logged between November 26 and December 23, 2026. Gym reel: on December 26, 2026 I had 27 reels scheduled, and the Christmas one reached 76,510 views in about 16 and a half hours. "Zero tokens" and "not one video credit" refer to **these two** reels: Claude does spend text tokens to write the code, and the voice comes from ElevenLabs.
 
 ## The tools
 
@@ -15,7 +15,7 @@ Is editing taking all your nights? I didn't use any video generator in this reel
 | **ElevenLabs** | Provides both characters' voices | Depends on your plan |
 | **ffmpeg** | Joins the audio and gets the file ready for Instagram | Free |
 | **Local transcriber (Whisper)** | Gives the exact second of every word | Free |
-| **Publishing panel** | Schedules the reel and answers the comments | Mine is my own; use whichever Instagram automation tool you prefer |
+| **Publishing panel** | Schedules the reel and answers the comments | Mine is my own; below I explain how to connect Zernio, with 2 free accounts |
 
 => [See raea on GitHub](https://github.com/shinyobjectz/raea)
 
@@ -99,9 +99,59 @@ Review the finished video as if you hadn't made it and give me a list of faults:
 Fix what fails and also tell me what you could not check.
 ```
 
+## Connect your Instagram to Claude
+
+This lets Claude read your numbers and, if you approve it, schedule your reels. I publish with my own panel and use **Zernio** to read the metrics. Zernio is the route you can copy without coding anything.
+
+1. Switch your Instagram to a **professional** account (creator or business). It doesn't work with a personal account.
+2. Create your Zernio account and connect your Instagram there. The first 2 accounts are free (price checked on December 26, 2026).
+3. Open the terminal and paste this command:
+
+```
+claude mcp add --transport http zernio https://mcp.zernio.com/v2/mcp
+```
+
+4. Open Claude Code, type `/mcp`, pick **zernio** and approve access in the browser. You don't have to paste any key.
+5. Paste this prompt to check that everything works:
+
+```
+Use the Instagram connector I just installed. In this first session you will only read: don't publish, reply to or delete anything.
+1. Tell me which account got connected and confirm that it is [@youraccount].
+2. Show me my last 5 reels with date, views, likes, comments, saves and shares.
+3. List what you can do with this connector and what you can't.
+4. Write these rules in RULES.md:
+   - Before publishing, scheduling or replying, show me the video, the text, the date and the time, and wait for my yes.
+   - One yes covers a single post.
+   - Never write my keys in a file or in the chat.
+   - If a figure is missing, say so. Don't make it up.
+```
+
+To answer comments with an automatic message, Zernio has a feature called **Comments to DM**: you choose the word and the message people get when they comment it.
+
+=> [Create a Zernio account](https://zernio.com/signup)
+
+=> [Official connector documentation](https://docs.zernio.com/mcp)
+
+## Analyze your own reels
+
+This is the step that decides how the next video opens. With the connector ready, paste this:
+
+```
+Analyze my last 15 Instagram reels that have been up for more than 24 hours.
+1. Make a table with date, first line, length, views, average watch time, saves and shares. Mark which ones are trial reels and compare them separately. If a figure is missing, write "no data".
+2. Sort them by views and take the top 3.
+3. Tell me what those 3 share that the others don't: how they open, what they talk about, how long they are and what is on screen in the first second.
+4. Tell me what the bottom 5 have in common.
+5. These are 15 videos, not proof: write each pattern as a hypothesis and say which figure supports it.
+6. End with three short lists: what I repeat, what I stop doing and what I test in the next reel.
+Save everything in analysis.md with today's date and read it before writing my next script.
+```
+
+**What came out for my account on December 26, 2026:** the three most viewed reels had 76,510, 10,491 and 6,736 views, and all three opened with an everyday annoyance: videos you can't find, five apps every morning, lost hours. That's why the gym reel starts with a phone that won't stop buzzing. It is a clue from 15 videos, not a rule: the next analysis may change it.
+
 ## What you should know
 
-- **The first time is slow.** Building the characters and the office takes the longest; after that you reuse them.
+- **The first time is slow.** Building the characters and the places takes the longest; after that you reuse them.
 - **You need a graphics card** with DirectX 12 or Vulkan, or a Mac with Apple Silicon.
 - **Don't publish without looking.** I approve the script and watch every video before it goes out.
 - **Trial reels** are shown first to people who don't follow you. If your account doesn't have the option, publish only version A.

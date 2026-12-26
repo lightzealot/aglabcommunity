@@ -1082,15 +1082,16 @@
   },
   {
     "slug": "reels-con-codigo",
-    "title": "Reels hechos con código: las herramientas y los 6 prompts",
-    "summary": "Cómo hago reels en 3D con Claude Code y raea sin gastar tokens de video. Guía completa para leer aquí; el PDF y los prompts se descargan con tu cuenta gratis.",
+    "title": "Reels hechos con código: herramientas, 6 prompts y cómo conectar Instagram",
+    "summary": "Cómo hago reels en 3D con Claude Code y raea sin gastar créditos de video, cómo conectar tu Instagram y cómo analizar tus propios reels. Guía completa para leer aquí; el PDF y los prompts se descargan con tu cuenta gratis.",
     "position": 96,
     "cover": "/recursos/covers/reels-con-codigo.webp",
     "files": [
       "Reels-con-codigo-guia.pdf",
       "prompts-reels.md"
     ],
-    "extra": true
+    "extra": true,
+    "revision": 2
   },
   {
     "slug": "windows-3-ajustes-privacidad",

@@ -68,3 +68,38 @@ Revisa el video terminado como si no lo hubieras hecho tú y dame una lista de f
 - ¿Cada cifra que aparece tiene fuente?
 Corrige lo que falle y dime también lo que no pudiste comprobar.
 ```
+
+## 7. Conecta tu Instagram
+
+Primero, en la terminal:
+
+```
+claude mcp add --transport http zernio https://mcp.zernio.com/v2/mcp
+```
+
+Luego, en Claude Code, escribe /mcp, elige zernio y aprueba. Después pega:
+
+```
+Usa el conector de Instagram que acabo de instalar. En esta primera sesión solo vas a leer: no publiques, no respondas y no borres nada.
+1. Dime qué cuenta quedó conectada y confirma que es [@tucuenta].
+2. Muéstrame mis últimos 5 reels con fecha, vistas, me gusta, comentarios, guardados y compartidos.
+3. Haz una lista de lo que puedes hacer con este conector y de lo que no.
+4. Escribe estas reglas en REGLAS.md:
+   - Antes de publicar, programar o responder, muéstrame el video, el texto, la fecha y la hora, y espera mi sí.
+   - Un sí vale para una sola publicación.
+   - Nunca escribas mis claves en un archivo ni en el chat.
+   - Si falta un dato, dilo. No lo inventes.
+```
+
+## 8. Analiza tus propios reels
+
+```
+Analiza mis últimos 15 reels de Instagram que tengan más de 24 horas publicados.
+1. Haz una tabla con fecha, primera frase, duración, vistas, tiempo medio visto, guardados y compartidos. Marca cuáles son reels de prueba y compáralos aparte. Si falta un dato, escribe «sin dato».
+2. Ordénalos por vistas y toma los 3 primeros.
+3. Dime qué comparten esos 3 que no tengan los demás: cómo abren, de qué hablan, cuánto duran y qué se ve en el primer segundo.
+4. Dime qué se repite en los 5 últimos.
+5. Son 15 videos, no una prueba: escribe cada patrón como hipótesis y di qué dato la apoya.
+6. Termina con tres listas cortas: qué repito, qué dejo de hacer y qué pruebo en el próximo reel.
+Guarda todo en analisis.md con la fecha de hoy y léelo antes de escribir mi próximo guion.
+```

@@ -1,10 +1,10 @@
 ---
-title: "Reels feitos com código: as ferramentas e os 6 prompts"
-summary: "Como faço reels em 3D com Claude Code e raea sem gastar tokens de vídeo. Guia completo para ler aqui; o PDF está em espanhol e é baixado com a sua conta grátis."
+title: "Reels feitos com código: ferramentas, 6 prompts e como conectar o Instagram"
+summary: "Como faço reels em 3D com Claude Code e raea sem gastar créditos de vídeo, como conectar o seu Instagram e como analisar os seus próprios reels. Guia completo para ler aqui; o PDF está em espanhol e é baixado com a sua conta grátis."
 ---
-Editar está tirando todas as suas noites? Neste reel eu não usei nenhum gerador de vídeo: os personagens, o escritório e os textos são **código que o Claude Code escreveu** e que o meu computador transformou em vídeo com o **raea**. Aqui estão as ferramentas e os prompts prontos para copiar.
+Editar está tirando todas as suas noites? Nestes reels eu não usei nenhum gerador de vídeo: os personagens, os lugares e os textos são **código que o Claude Code escreveu** e que o meu computador transformou em vídeo com o **raea**. Aqui estão as ferramentas e os prompts prontos para copiar.
 
-> Os 46 reels do vídeo são os que registrei no meu controle de produção entre 26 de novembro e 23 de dezembro de 2026. "Zero tokens de vídeo" se refere a **este** reel: o Claude gasta, sim, tokens de texto para escrever o código, e a voz vem do ElevenLabs.
+> **De onde vêm os números.** Reel do escritório: os 46 reels são os que registrei entre 26 de novembro e 23 de dezembro de 2026. Reel da academia: em 26 de dezembro de 2026 eu tinha 27 reels agendados, e o de Natal chegou a 76.510 visualizações em cerca de 16 horas e meia. "Zero tokens" e "nem um crédito de vídeo" se referem a **estes dois** reels: o Claude gasta, sim, tokens de texto para escrever o código, e a voz vem do ElevenLabs.
 
 ## As ferramentas
 
@@ -15,7 +15,7 @@ Editar está tirando todas as suas noites? Neste reel eu não usei nenhum gerado
 | **ElevenLabs** | Faz as vozes dos dois personagens | Conforme o seu plano |
 | **ffmpeg** | Junta o áudio e deixa o arquivo pronto para o Instagram | Grátis |
 | **Transcritor local (Whisper)** | Dá o segundo exato de cada palavra | Grátis |
-| **Painel de publicação** | Agenda o reel e responde aos comentários | O meu é próprio; use a ferramenta de automação do Instagram que preferir |
+| **Painel de publicação** | Agenda o reel e responde aos comentários | O meu é próprio; abaixo explico como conectar o Zernio, com 2 contas grátis |
 
 => [Ver raea no GitHub](https://github.com/shinyobjectz/raea)
 
@@ -99,9 +99,59 @@ Revise o vídeo pronto como se não tivesse sido você e me dê uma lista de fal
 Corrija o que falhar e diga também o que não conseguiu verificar.
 ```
 
+## Conecte o seu Instagram ao Claude
+
+Assim o Claude pode ler os seus números e, se você aprovar, agendar os seus reels. Eu publico com um painel próprio e uso o **Zernio** para ler as métricas. O Zernio é o caminho que você pode copiar sem programar nada.
+
+1. Mude o seu Instagram para uma conta **profissional** (de criador ou de empresa). Com uma conta pessoal não funciona.
+2. Crie a sua conta no Zernio e conecte o seu Instagram ali. As 2 primeiras contas são grátis (preço visto em 26 de dezembro de 2026).
+3. Abra o terminal e cole este comando:
+
+```
+claude mcp add --transport http zernio https://mcp.zernio.com/v2/mcp
+```
+
+4. Abra o Claude Code, digite `/mcp`, escolha **zernio** e aprove o acesso no navegador. Você não precisa colar nenhuma chave.
+5. Cole este prompt para conferir se tudo ficou certo:
+
+```
+Use o conector do Instagram que acabei de instalar. Nesta primeira sessão você só vai ler: não publique, não responda e não apague nada.
+1. Diga qual conta ficou conectada e confirme que é [@suaconta].
+2. Mostre os meus últimos 5 reels com data, visualizações, curtidas, comentários, salvamentos e compartilhamentos.
+3. Faça uma lista do que você pode fazer com este conector e do que não pode.
+4. Escreva estas regras em REGRAS.md:
+   - Antes de publicar, agendar ou responder, mostre o vídeo, o texto, a data e a hora, e espere o meu sim.
+   - Um sim vale para uma única publicação.
+   - Nunca escreva as minhas senhas ou chaves em um arquivo nem no chat.
+   - Se faltar um dado, diga. Não invente.
+```
+
+Para responder comentários com uma mensagem automática, o Zernio tem uma função chamada **Comments to DM**: você escolhe a palavra e a mensagem que a pessoa recebe ao comentar.
+
+=> [Criar conta no Zernio](https://zernio.com/signup)
+
+=> [Documentação oficial do conector](https://docs.zernio.com/mcp)
+
+## Analise os seus próprios reels
+
+Este é o passo que decide como o próximo vídeo abre. Com o conector pronto, cole isto:
+
+```
+Analise os meus últimos 15 reels do Instagram com mais de 24 horas no ar.
+1. Faça uma tabela com data, primeira frase, duração, visualizações, tempo médio assistido, salvamentos e compartilhamentos. Marque quais são reels de teste e compare-os à parte. Se faltar um dado, escreva "sem dado".
+2. Ordene por visualizações e pegue os 3 primeiros.
+3. Diga o que esses 3 têm em comum que os outros não têm: como abrem, do que falam, quanto duram e o que aparece no primeiro segundo.
+4. Diga o que se repete nos 5 últimos.
+5. São 15 vídeos, não uma prova: escreva cada padrão como hipótese e diga qual dado a apoia.
+6. Termine com três listas curtas: o que repito, o que paro de fazer e o que testo no próximo reel.
+Salve tudo em analise.md com a data de hoje e leia antes de escrever o meu próximo roteiro.
+```
+
+**O que saiu na minha conta em 26 de dezembro de 2026:** os três reels mais vistos tinham 76.510, 10.491 e 6.736 visualizações, e os três abriam com um incômodo do dia a dia: vídeos que você não encontra, cinco aplicativos toda manhã, horas perdidas. Por isso o reel da academia começa com um celular que não para de vibrar. É uma pista de 15 vídeos, não uma regra: a próxima análise pode mudá-la.
+
 ## O que você precisa saber
 
-- **A primeira vez é lenta.** Criar os personagens e o escritório é o que mais demora; depois você reutiliza.
+- **A primeira vez é lenta.** Criar os personagens e os lugares é o que mais demora; depois você reutiliza.
 - **Você precisa de uma placa de vídeo** com DirectX 12 ou Vulkan, ou de um Mac com Apple Silicon.
 - **Não publique sem olhar.** Eu aprovo o roteiro e vejo cada vídeo antes de sair.
 - **Os reels de teste** aparecem primeiro para pessoas que não seguem você. Se a sua conta não tiver a opção, publique só a versão A.
