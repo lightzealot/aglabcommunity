@@ -1172,5 +1172,17 @@
       "prompts-colab-claude-code.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "editores-video-claude",
+    "title": "3 editores de video gratis para dejar de editar a ciegas con Claude",
+    "summary": "Cómo conectar OpenChatCut, OpenFilm e HyperFrames con Claude Code para ver cada corte antes de exportar y arreglarlo a mano. Guía completa para leer aquí; el PDF y los prompts se descargan con tu cuenta gratis.",
+    "position": 104,
+    "cover": "/recursos/covers/editores-video-claude.webp",
+    "files": [
+      "3-editores-gratis-para-Claude.pdf",
+      "prompts-cortes.md"
+    ],
+    "extra": true
   }
 ]
