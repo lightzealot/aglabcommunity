@@ -1,6 +1,6 @@
 ---
 title: "E se hoje roubassem o seu WhatsApp? 6 ajustes para blindá-lo"
-summary: "Os seis ajustes de segurança do WhatsApp, passo a passo, para iPhone e Android, com base na ajuda oficial. Guia completo para ler aqui; o PDF está em espanhol e é baixado com a sua conta grátis."
+summary: "ESCUDO: os seis ajustes de segurança do WhatsApp, passo a passo, para iPhone e Android, com base na ajuda oficial. Guia completo para ler aqui; o PDF está em espanhol e é baixado com a sua conta grátis."
 ---
 E se hoje roubassem o seu WhatsApp? Com um código roubado, outra pessoa pode tentar entrar na sua conta e escrever para os seus contatos como se fosse você. Estes **seis ajustes** fecham a porta. Você faz tudo pelo celular, no **iPhone ou no Android**.
 

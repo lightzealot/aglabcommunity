@@ -1,6 +1,6 @@
 ---
 title: "What if your WhatsApp got stolen today? 6 settings to lock it down"
-summary: "WhatsApp's six security settings, step by step, for iPhone and Android, based on the official help pages. Full guide to read here; the PDF is in Spanish and downloads with your free account."
+summary: "ESCUDO: WhatsApp's six security settings, step by step, for iPhone and Android, based on the official help pages. Full guide to read here; the PDF is in Spanish and downloads with your free account."
 ---
 What if someone stole your WhatsApp today? With a stolen code, another person can try to get into your account and message your contacts as if they were you. These **six settings** shut the door. You do them from your phone, on **iPhone or Android**.
 
