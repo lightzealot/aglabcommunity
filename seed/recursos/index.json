@@ -1184,5 +1184,16 @@
       "prompts-cortes.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "claude-en-tu-iphone",
+    "title": "Ponle Claude a tu iPhone: por voz, con un botón o con dos toques",
+    "summary": "Cómo crear el atajo «Cerebro» para que Siri escuche y Claude responda, abrir Claude con el botón de acción y lanzarlo con dos toques atrás. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 105,
+    "cover": "/recursos/covers/claude-en-tu-iphone.webp",
+    "files": [
+      "Claude-en-tu-iPhone-guia.pdf"
+    ],
+    "extra": true
   }
 ]
