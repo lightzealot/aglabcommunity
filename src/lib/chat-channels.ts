@@ -52,3 +52,6 @@ export type RoomData = {
   unread: Record<string, number>;
   online: OnlinePerson[];
 };
+
+/** Los emojis a un toque del chat grande y del flotante. */
+export const EMOJIS = ["👍", "❤️", "😂", "🔥", "🎉", "👏", "🙌", "🤔", "😍", "😅", "🚀", "💡", "✅", "🙏", "👋", "🤖"];

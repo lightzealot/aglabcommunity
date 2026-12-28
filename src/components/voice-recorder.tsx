@@ -17,9 +17,11 @@ export function useVoiceRecorder() {
   const recorder = useRef<MediaRecorder | null>(null);
   const keep = useRef(true);
   const starting = useRef(false);
+  const cancels = useRef(0);
 
   const stop = (save = true) => {
     keep.current = save;
+    if (!save) cancels.current++;
     if (recorder.current?.state === "recording") recorder.current.stop();
   };
 
@@ -27,8 +29,11 @@ export function useVoiceRecorder() {
     if (starting.current || recording) return;
     starting.current = true;
     setError("");
+    const before = cancels.current;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      // Se cerró el chat mientras el navegador pedía permiso: no se graba.
+      if (cancels.current !== before) return stream.getTracks().forEach((t) => t.stop());
       const type = FORMATS.find((t) => MediaRecorder.isTypeSupported(t));
       const rec = new MediaRecorder(stream, { ...(type ? { mimeType: type } : {}), audioBitsPerSecond: 64_000 });
       const chunks: Blob[] = [];

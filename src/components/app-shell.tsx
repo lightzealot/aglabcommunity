@@ -102,7 +102,7 @@ export async function AppShell({ user, children }: { user: ShellUser; children: 
         {children}
       </main>
       <CommunityMascot startUrl="/classroom" resourcesUrl="/recursos" chatUrl="/chat" />
-      <ChatDock meId={user.id} initialUnread={roomUnread} />
+      <ChatDock meId={user.id} isAdmin={user.role === "admin"} initialUnread={roomUnread} />
     </div>
   );
 }
