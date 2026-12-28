@@ -37,6 +37,7 @@ export type CommunityMsg = {
   admin: boolean;
   body: string;
   imageUrl: string | null;
+  audioUrl: string | null;
   pinned: boolean;
   at: string;
   reply: MsgReply | null;

@@ -5,9 +5,9 @@ import { db, schema } from "@/db";
 import { getSession } from "@/lib/session";
 import { TYPE_BY_EXT, uploadDir } from "@/lib/uploads";
 
-export async function GET(_req: Request, ctx: { params: Promise<{ file: string }> }) {
+export async function GET(req: Request, ctx: { params: Promise<{ file: string }> }) {
   const { file } = await ctx.params;
-  const m = /^[0-9a-f-]{36}\.(jpg|png|webp|gif)$/.exec(file);
+  const m = /^[0-9a-f-]{36}\.(jpg|png|webp|gif|m4a|weba|ogg)$/.exec(file);
   if (!m) return new Response("No encontrado", { status: 404 });
 
   // Las portadas de recursos y cursos publicados son públicas (se ven en páginas abiertas a visitantes).
@@ -39,13 +39,22 @@ export async function GET(_req: Request, ctx: { params: Promise<{ file: string }
   }
   try {
     const data = await readFile(path.join(/*turbopackIgnore: true*/ uploadDir(), file));
-    return new Response(data, {
-      headers: {
-        "Content-Type": TYPE_BY_EXT[m[1]],
-        "Cache-Control": publicCover ? "public, max-age=86400" : "private, max-age=31536000, immutable",
-        "X-Content-Type-Options": "nosniff",
-      },
-    });
+    const headers: Record<string, string> = {
+      "Content-Type": TYPE_BY_EXT[m[1]],
+      "Cache-Control": publicCover ? "public, max-age=86400" : "private, max-age=31536000, immutable",
+      "X-Content-Type-Options": "nosniff",
+      "Accept-Ranges": "bytes",
+    };
+    // El iPhone solo reproduce audio si puede pedirlo por partes.
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") ?? "");
+    if (range && (range[1] || range[2])) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, data.length - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(Number(range[2]), data.length - 1) : data.length - 1;
+      if (start > end) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${data.length}` } });
+      headers["Content-Range"] = `bytes ${start}-${end}/${data.length}`;
+      return new Response(data.subarray(start, end + 1), { status: 206, headers });
+    }
+    return new Response(data, { headers });
   } catch {
     return new Response("No encontrado", { status: 404 });
   }

@@ -15,10 +15,12 @@ const columns = {
   replyName: originalAuthor.name,
   replyBody: original.body,
   replyImage: original.imageUrl,
+  replyAudio: original.audioUrl,
   id: m.id,
   authorId: m.authorId,
   body: m.body,
   imageUrl: m.imageUrl,
+  audioUrl: m.audioUrl,
   pinnedAt: m.pinnedAt,
   createdAt: m.createdAt,
   name: user.name,
@@ -31,6 +33,7 @@ type Row = {
   authorId: string;
   body: string;
   imageUrl: string | null;
+  audioUrl: string | null;
   pinnedAt: Date | null;
   createdAt: Date;
   replyId: string | null;
@@ -38,6 +41,7 @@ type Row = {
   replyName: string | null;
   replyBody: string | null;
   replyImage: string | null;
+  replyAudio: string | null;
   name: string;
   image: string | null;
   role: "admin" | "member";
@@ -51,10 +55,11 @@ const toMsg = (r: Row): CommunityMsg => ({
   admin: r.role === "admin",
   body: r.body,
   imageUrl: r.imageUrl,
+  audioUrl: r.audioUrl,
   pinned: !!r.pinnedAt,
   at: r.createdAt.toISOString(),
   reply: r.replyId
-    ? { id: r.replyId, authorId: r.replyAuthorId!, name: r.replyName ?? "", text: r.replyBody?.slice(0, 140) || (r.replyImage ? "📷 Imagen" : "") }
+    ? { id: r.replyId, authorId: r.replyAuthorId!, name: r.replyName ?? "", text: r.replyBody?.slice(0, 140) || (r.replyAudio ? "🎤 Mensaje de voz" : r.replyImage ? "📷 Imagen" : "") }
     : null,
 });
 

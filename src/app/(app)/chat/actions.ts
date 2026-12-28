@@ -6,7 +6,7 @@ import { db, schema } from "@/db";
 import { channelOf, CHANNELS } from "@/lib/chat-channels";
 import { notify } from "@/lib/notify";
 import { requireMember } from "@/lib/session";
-import { saveImage } from "@/lib/uploads";
+import { saveAudio, saveImage } from "@/lib/uploads";
 
 export type RoomState = { error?: string; ok?: boolean };
 
@@ -22,7 +22,10 @@ export async function sendCommunityMessage(formData: FormData): Promise<RoomStat
   if (body.length > 1000) return { error: "Máximo 1000 caracteres." };
   const file = formData.get("image");
   const hasImage = file instanceof File && file.size > 0;
-  if (!body && !hasImage) return { error: "Escribe un mensaje." };
+  const audio = formData.get("audio");
+  const hasAudio = audio instanceof File && audio.size > 0;
+  if (hasAudio && user.role !== "admin") return { error: "Solo el equipo puede enviar audios." };
+  if (!body && !hasImage && !hasAudio) return { error: "Escribe un mensaje." };
 
   // Freno anti-spam: máximo 5 mensajes cada 30 segundos por persona.
   const [{ n }] = await db
@@ -45,6 +48,15 @@ export async function sendCommunityMessage(formData: FormData): Promise<RoomStat
     }
   }
 
+  let audioUrl: string | null = null;
+  if (hasAudio) {
+    try {
+      audioUrl = await saveAudio(audio);
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : "No pudimos subir el audio." };
+    }
+  }
+
   // La respuesta solo puede citar un mensaje de este mismo canal.
   const replyTo = z.uuid().safeParse(formData.get("replyTo"));
   const [original] = replyTo.success
@@ -54,13 +66,13 @@ export async function sendCommunityMessage(formData: FormData): Promise<RoomStat
         .where(and(eq(schema.communityMessage.id, replyTo.data), eq(schema.communityMessage.channel, channel.data)))
     : [];
 
-  await db.insert(schema.communityMessage).values({ authorId: user.id, channel: channel.data, body, imageUrl, replyToId: original?.id ?? null });
+  await db.insert(schema.communityMessage).values({ authorId: user.id, channel: channel.data, body, imageUrl, audioUrl, replyToId: original?.id ?? null });
 
   if (original && original.authorId !== user.id) {
     await notify(original.authorId, {
       type: "chat_reply",
       title: `${user.name} te respondió en el chat`,
-      body: body.slice(0, 200) || "📷 Imagen",
+      body: body.slice(0, 200) || (audioUrl ? "🎤 Mensaje de voz" : "📷 Imagen"),
       href: `/chat?canal=${channel.data}`,
     });
   }

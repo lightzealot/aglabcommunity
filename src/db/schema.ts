@@ -421,6 +421,8 @@ export const communityMessage = pgTable(
     channel: text("channel").notNull().default("general"),
     body: text("body").notNull(),
     imageUrl: text("image_url"),
+    // Nota de voz (solo la puede enviar un administrador).
+    audioUrl: text("audio_url"),
     pinnedAt: timestamp("pinned_at"),
     // Mensaje al que responde (la cita). Si se borra el original, la respuesta queda sin cita.
     replyToId: uuid("reply_to_id").references((): AnyPgColumn => communityMessage.id, { onDelete: "set null" }),

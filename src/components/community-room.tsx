@@ -1,5 +1,6 @@
 "use client";
 
+import { useVoiceRecorder, VoiceButton, VoiceStatus } from "@/components/voice-recorder";
 import { SocialLinks } from "@/components/social-links";
 import { useIsPhone } from "@/components/use-is-phone";
 import Link from "next/link";
@@ -87,6 +88,7 @@ export function CommunityRoom({
   const [limit, setLimit] = useState(60);
   const [text, setText] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const voice = useVoiceRecorder();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [query, setQuery] = useState<string | null>(null);
@@ -157,7 +159,7 @@ export function CommunityRoom({
 
   async function send() {
     const body = text.trim();
-    if ((!body && !file) || sending) return;
+    if ((!body && !file && !voice.clip) || sending || voice.recording) return;
     setSending(true);
     setError("");
     const fd = new FormData();
@@ -165,12 +167,14 @@ export function CommunityRoom({
     fd.set("body", body);
     if (replyTo) fd.set("replyTo", replyTo.id);
     if (file) fd.set("image", file);
+    if (voice.clip) fd.set("audio", voice.clip.file);
     try {
       const res = await sendCommunityMessage(fd);
       if (res.error) setError(res.error);
       else {
         setText("");
         setFile(null);
+        voice.discard();
         setReplyTo(null);
         if (fileInput.current) fileInput.current.value = "";
         stick.current = true;
@@ -381,6 +385,7 @@ export function CommunityRoom({
                       </p>
                     )}
                     {m.reply && <Quote reply={m.reply} meId={meId} onClick={() => jumpTo(`msg-${m.reply!.id}`)} />}
+                    {m.audioUrl && <audio controls preload="metadata" src={m.audioUrl} aria-label={`Mensaje de voz de ${m.name}`} className="mt-1 block h-11 w-72 max-w-[calc(100vw-9rem)]" />}
                     {m.imageUrl && (
                       <a href={m.imageUrl} target="_blank" rel="noopener noreferrer">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -437,6 +442,7 @@ export function CommunityRoom({
               </button>
             </p>
           )}
+          {isAdmin && <VoiceStatus voice={voice} />}
           {showEmojis && (
             <div className="mb-2 flex flex-wrap gap-1">
               {EMOJIS.map((e) => (
@@ -486,7 +492,8 @@ export function CommunityRoom({
                   }
                 }}
               />
-              <button className="btn btn-primary !px-3.5 !py-2" disabled={sending || (!text.trim() && !file)} aria-label="Enviar">
+              {isAdmin && <VoiceButton voice={voice} />}
+              <button className="btn btn-primary !px-3.5 !py-2" disabled={sending || voice.recording || (!text.trim() && !file && !voice.clip)} aria-label="Enviar">
                 {sending ? "…" : "➤"}
               </button>
             </form>
