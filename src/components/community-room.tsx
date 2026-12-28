@@ -15,11 +15,10 @@ import { Avatar } from "@/components/avatar";
 import { jumpTo, onReplyContext, Quote, ReplyBar } from "@/components/chat-reply";
 import { EmptyState } from "@/components/mobi";
 import { MentionList, MentionText, useMentions, useResourceIndex, type ResourceRef } from "@/components/resource-mentions";
-import { CHANNELS, channelOf, type CommunityMsg, type OnlinePerson, type RoomData } from "@/lib/chat-channels";
+import { CHANNELS, channelOf, type CommunityMsg, type OnlinePerson, type RoomData, EMOJIS } from "@/lib/chat-channels";
 
 const hour = (iso: string) => new Date(iso).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
 const dayLabel = (iso: string) => new Date(iso).toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
-const EMOJIS = ["👍", "❤️", "😂", "🔥", "🎉", "👏", "🙌", "🤔", "😍", "😅", "🚀", "💡", "✅", "🙏", "👋", "🤖"];
 const groups = [...new Set(CHANNELS.map((c) => c.group))];
 
 /** Convierte los enlaces del texto en enlaces clicables. */

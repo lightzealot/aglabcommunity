@@ -8,8 +8,9 @@ import { markChannelRead, sendCommunityMessage } from "@/app/(app)/chat/actions"
 import { Avatar } from "@/components/avatar";
 import { jumpTo, onReplyContext, Quote, ReplyBar } from "@/components/chat-reply";
 import { Mobi } from "@/components/mobi";
+import { useVoiceRecorder, VoiceButton, VoiceStatus } from "@/components/voice-recorder";
 import { MentionList, MentionText, useMentions, useResourceIndex } from "@/components/resource-mentions";
-import { DEFAULT_CHANNEL, type CommunityMsg, type RoomData } from "@/lib/chat-channels";
+import { DEFAULT_CHANNEL, EMOJIS, type CommunityMsg, type RoomData } from "@/lib/chat-channels";
 
 const hour = (iso: string) => new Date(iso).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" });
 
@@ -20,7 +21,7 @@ const setBadge = (n: number) => {
 };
 
 /** Chat flotante: vista rápida del canal General para leer y escribir sin salir de la página. */
-export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread: number }) {
+export function ChatDock({ meId, isAdmin, initialUnread }: { meId: string; isAdmin: boolean; initialUnread: number }) {
   const pathname = usePathname();
   const inChat = pathname.startsWith("/chat");
   const phone = useIsPhone();
@@ -29,6 +30,8 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [showEmojis, setShowEmojis] = useState(false);
+  const voice = useVoiceRecorder();
   const box = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const resourceIndex = useResourceIndex();
@@ -53,6 +56,13 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
   // Con el chat abierto se esconde el botón de Mobi para que no tape los mensajes.
   useEffect(() => {
     document.querySelector("community-mascot")?.toggleAttribute("chat-open", open && !inChat);
+  }, [open, inChat]);
+  // Si el panel se cierra a mitad de una grabación, se apaga el micrófono.
+  const { stop: stopVoice } = voice;
+  useEffect(() => {
+    if (!open || inChat) stopVoice(false);
+    // stopVoice solo usa referencias: basta con mirar si el panel sigue a la vista.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, inChat]);
   useEffect(() => setBadge(initialUnread), [initialUnread]);
 
@@ -98,12 +108,13 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
 
   async function send() {
     const body = text.trim();
-    if (!body || sending) return;
+    if ((!body && !voice.clip) || sending || voice.recording) return;
     setSending(true);
     setError("");
     const fd = new FormData();
     fd.set("channel", DEFAULT_CHANNEL);
     fd.set("body", body);
+    if (voice.clip) fd.set("audio", voice.clip.file);
     if (replyTo) fd.set("replyTo", replyTo.id);
     try {
       const res = await sendCommunityMessage(fd);
@@ -111,6 +122,8 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
       else {
         setText("");
         setReplyTo(null);
+        voice.discard();
+        setShowEmojis(false);
         await load();
       }
     } catch {
@@ -207,14 +220,31 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
           <ReplyBar to={replyTo} meId={meId} onCancel={() => setReplyTo(null)} />
         </div>
       )}
+      {isAdmin && (
+        <div className="px-2">
+          <VoiceStatus voice={voice} />
+        </div>
+      )}
+      {showEmojis && (
+        <div className="flex flex-wrap gap-0.5 px-2 pb-1">
+          {EMOJIS.map((e) => (
+            <button key={e} type="button" onClick={() => setText((t) => (t + e).slice(0, 1000))} className="rounded-md p-1 text-xl hover:bg-veil">
+              {e}
+            </button>
+          ))}
+        </div>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           void send();
         }}
-        className="relative flex items-center gap-2 border-t border-hairline p-2"
+        className="relative flex items-center gap-1 border-t border-hairline p-2"
       >
         <MentionList m={mentions} />
+        <button type="button" onClick={() => setShowEmojis((v) => !v)} aria-label="Emojis" aria-expanded={showEmojis} className="shrink-0 rounded-lg p-1.5 text-lg">
+          😊
+        </button>
         <input
           ref={field}
           value={text}
@@ -230,10 +260,11 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
           autoFocus
           placeholder={phone ? "Escribe un mensaje…" : "Escribe… (# para citar un recurso)"}
           aria-label="Mensaje"
-          className="input !rounded-full !py-2"
+          className="input min-w-0 flex-1 !rounded-full !py-2"
         />
-        <button className="btn btn-primary !rounded-full !px-4 !py-2" disabled={sending || !text.trim()}>
-          {sending ? "…" : "Enviar"}
+        {isAdmin && <VoiceButton voice={voice} />}
+        <button className="btn btn-primary shrink-0 !rounded-full !px-3.5 !py-2" disabled={sending || voice.recording || (!text.trim() && !voice.clip)} aria-label="Enviar">
+          {sending ? "…" : "➤"}
         </button>
       </form>
     </section>
