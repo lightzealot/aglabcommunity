@@ -1,7 +1,8 @@
 import type { CommunityMsg, MsgReply } from "@/lib/chat-channels";
 
 /** Resumen de un mensaje para la cita. */
-export const quoteText = (m: { body: string; imageUrl: string | null }) => m.body || (m.imageUrl ? "📷 Imagen" : "");
+export const quoteText = (m: { body: string; imageUrl: string | null; audioUrl: string | null }) =>
+  m.body || (m.audioUrl ? "🎤 Mensaje de voz" : m.imageUrl ? "📷 Imagen" : "");
 
 /** Clic derecho sobre un mensaje = responder (salvo en enlaces, imágenes o texto seleccionado). */
 export function onReplyContext(e: React.MouseEvent, reply: () => void) {

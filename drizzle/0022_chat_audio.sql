@@ -1,0 +1,1 @@
+ALTER TABLE "community_message" ADD COLUMN "audio_url" text;

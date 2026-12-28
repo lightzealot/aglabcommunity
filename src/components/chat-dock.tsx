@@ -183,6 +183,7 @@ export function ChatDock({ meId, initialUnread }: { meId: string; initialUnread:
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={m.imageUrl} alt="Imagen compartida" className="my-1 max-h-40 rounded-lg" />
                 )}
+                {m.audioUrl && <audio controls preload="metadata" src={m.audioUrl} aria-label={`Mensaje de voz de ${m.name}`} className="my-1 h-10 w-56 max-w-full" />}
                 <MentionText text={m.body} index={resourceIndex} mine={mine} />
                 <span className={`block text-right text-[10px] ${mine ? "text-white/70" : "text-hollow"}`}>{hour(m.at)}</span>
               </div>
