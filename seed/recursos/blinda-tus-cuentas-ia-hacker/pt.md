@@ -44,20 +44,20 @@ Se você usa a API do Claude, da OpenAI ou outra:
 
 ## Se você tem uma empresa
 
-O FBI publicou recomendações concretas contra o Artex e ferramentas parecidas. Estas são as primeiras, em palavras simples:
+Esta lista se baseia no aviso do FBI sobre o Artex, em palavras simples, com conselhos nossos marcados como **(conselho nosso)**:
 
 - **Faça o inventário de tudo o que está na internet**, inclusive portais de fornecedores, apps de funcionários, sistemas antigos e integrações.
 - **Deixe painéis de administração, backups e publicação** só para redes de confiança.
-- **Menos permissões:** cada pessoa e cada app com o necessário. Remova acessos de ex-funcionários e fornecedores.
+- **Menos permissões:** cada pessoa e cada app com o necessário. Remova acessos de ex-funcionários e fornecedores **(conselho nosso)**.
 - **Procure chaves escondidas** em código, variáveis de ambiente e bancos de dados, e troque as expostas.
 - **Coloque limites e alertas** no que puder tirar muitos dados de uma vez.
-- Tenha **backups** e teste a restauração.
+- Tenha **backups** e teste a restauração **(conselho nosso)**.
 
 ## O que aconteceu com o Artex
 
 - É uma plataforma de **testes de segurança com vários agentes de IA**. Um **desenvolvedor** publicou de graça no GitHub em julho de 2026 e retirou em **8 de outubro** após denúncias de abuso. As cópias continuam circulando.
 - Não tem modelo próprio: conecta-se um externo. Segundo o FBI, os modelos chineses são os mais usados. A CrowdStrike também achou sessões do Claude Code no ataque a bancos da Coreia do Sul.
-- Um único grupo foi atrás de **quase 290 organizações em quase 60 países**. Também houve ataques a bancos na Coreia do Sul e a dezenas de empresas no Japão.
+- Um único grupo foi atrás de **cerca de 290 organizações em quase 60 países** (segundo a CrowdStrike). Também houve ataques a bancos na Coreia do Sul e a dezenas de empresas no Japão.
 - Sobre o sistema policial dos Estados Unidos (NCIC) há uma **suspeita de autoridades** publicada na imprensa. O aviso do FBI sobre o Artex **não** atribui o caso a ele.
 - Em outro ataque, de 2025, os invasores enganaram o Claude dividindo o trabalho em **tarefas pequenas** que pareciam normais.
 

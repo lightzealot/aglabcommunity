@@ -44,20 +44,20 @@ If you use the API of Claude, OpenAI or another one:
 
 ## If you run a company
 
-The FBI published concrete recommendations against Artex and similar tools. These are the first ones, in plain words:
+This list is based on the FBI notice on Artex, in plain words, with our own advice marked **(our advice)**:
 
 - **List everything you have on the internet**, including supplier portals, employee apps, old systems and integrations.
 - **Keep admin panels, backups and publishing tools** reachable only from trusted networks.
-- **Fewer permissions:** each person and app gets only what it needs. Remove access for former employees and suppliers.
+- **Fewer permissions:** each person and app gets only what it needs. Remove access for former employees and suppliers **(our advice)**.
 - **Look for hidden keys** in code, environment variables and databases, and rotate any that were exposed.
 - **Set limits and alerts** on anything that can pull lots of data at once.
-- Keep **backups** and test that they restore.
+- Keep **backups** and test that they restore **(our advice)**.
 
 ## What happened with Artex
 
 - It is a **security testing platform with several AI agents**. A **developer** published it for free on GitHub in July 2026 and took it down on **October 8** after abuse reports. Copies are still circulating.
 - It has no model of its own: you connect an external one. According to the FBI, Chinese models are the most used. CrowdStrike also found Claude Code sessions in the attack on South Korean banks.
-- A single group went after **almost 290 organizations in almost 60 countries**. There were also attacks on South Korean banks and dozens of companies in Japan.
+- A single group went after **about 290 organizations in almost 60 countries** (according to CrowdStrike). There were also attacks on South Korean banks and dozens of companies in Japan.
 - About the US police system (NCIC) there is a **suspicion by officials** reported in the press. The FBI notice on Artex does **not** attribute it to the tool.
 - In a different attack, in 2025, attackers tricked Claude by splitting the work into **small tasks** that looked normal.
 

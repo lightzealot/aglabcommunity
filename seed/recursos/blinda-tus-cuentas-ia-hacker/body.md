@@ -40,20 +40,20 @@ Si usas la API de Claude, OpenAI u otra:
 
 ## Si tienes una empresa
 
-El FBI publicó recomendaciones concretas contra Artex y herramientas parecidas. Estas son las primeras, en palabras sencillas:
+Esta lista se basa en el aviso del FBI sobre Artex, resumido en palabras sencillas y con consejos nuestros marcados como **(consejo nuestro)**:
 
 - **Haz el inventario de todo lo que está en internet**, también los portales de proveedores, apps de empleados, sistemas viejos e integraciones.
 - **Deja los paneles de administración, copias de seguridad y publicación** solo para redes de confianza.
-- **Menos permisos:** cada persona y cada app con lo justo. Quita los accesos de exempleados y proveedores que ya no trabajan contigo.
+- **Menos permisos:** cada persona y cada app con lo justo. Quita los accesos de exempleados y proveedores que ya no trabajan contigo **(consejo nuestro)**.
 - **Busca claves escondidas** en código, variables de entorno y bases de datos, y cambia las que hayan quedado expuestas.
 - **Pon límites y alertas** a lo que pueda sacar muchos datos de golpe.
-- Ten **copias de seguridad** y prueba que se puedan restaurar.
+- Ten **copias de seguridad** y prueba que se puedan restaurar **(consejo nuestro)**.
 
 ## Qué pasó con Artex
 
 - Es una plataforma de **pruebas de seguridad con varios agentes de IA**. Un **desarrollador** la publicó gratis en GitHub en julio de 2026 y la retiró el **8 de octubre** tras reportes de abuso. Las copias siguen circulando.
 - No trae modelo propio: se le conecta uno externo. Según el FBI, los modelos chinos son los más usados. CrowdStrike también halló sesiones de Claude Code en el ataque a bancos de Corea del Sur.
-- Un solo grupo fue contra **casi 290 organizaciones en casi 60 países**. También hubo ataques a bancos en Corea del Sur y a decenas de empresas en Japón.
+- Un solo grupo fue contra **unas 290 organizaciones en casi 60 países** (según CrowdStrike). También hubo ataques a bancos en Corea del Sur y a decenas de empresas en Japón.
 - Sobre el sistema policial de Estados Unidos (NCIC) hay una **sospecha de funcionarios** publicada en prensa. El aviso del FBI sobre Artex **no** se lo atribuye.
 - En otro ataque, de 2025, atacantes engañaron a Claude partiendo el trabajo en **tareas pequeñas** que parecían normales.
 
