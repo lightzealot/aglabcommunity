@@ -1,5 +1,6 @@
 "use server";
 
+import { isOn } from "@/lib/outgoing";
 import { and, eq, isNull } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db, schema } from "@/db";
@@ -47,6 +48,6 @@ export async function replyToNotice(_prev: ReplyState, formData: FormData): Prom
   await db.insert(schema.chatMessage).values({ senderId: user.id, recipientId: admin.id, body: `Sobre «${n.title}»:\n${body}` });
   revalidatePath("/mensajes");
   const link = `${process.env.BETTER_AUTH_URL ?? ""}/mensajes/${user.id}`;
-  await sendTelegram(`💬 ${user.name} respondió a «${n.title}»:\n\n${body}\n\nResponder: ${link}`);
+  if (await isOn("telegram_reply")) await sendTelegram(`💬 ${user.name} respondió a «${n.title}»:\n\n${body}\n\nResponder: ${link}`);
   return { ok: true };
 }

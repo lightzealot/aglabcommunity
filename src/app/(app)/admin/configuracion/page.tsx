@@ -4,13 +4,14 @@ import { requireAdmin } from "@/lib/session";
 import { getRequireApproval, getSetting } from "@/lib/settings";
 import { approveAllPending, saveApprovalSetting } from "./actions";
 import { CommunityForm } from "./community-form";
+import { OutgoingCard } from "./outgoing-card";
 import { TelegramCard } from "./telegram-card";
 
 export const metadata = { title: "Configuración" };
 
-export default async function ConfiguracionPage({ searchParams }: { searchParams: Promise<{ telegram?: string }> }) {
+export default async function ConfiguracionPage({ searchParams }: { searchParams: Promise<{ telegram?: string; envios?: string }> }) {
   await requireAdmin();
-  const { telegram } = await searchParams;
+  const { telegram, envios } = await searchParams;
   const requireApproval = await getRequireApproval();
   const [description, coverUrl] = await Promise.all([getSetting("description"), getSetting("cover_url")]);
   const [{ pending }] = await db
@@ -30,6 +31,8 @@ export default async function ConfiguracionPage({ searchParams }: { searchParams
         <p className="mt-1 text-sm text-ash">Se muestran en la tarjeta lateral y en la pestaña “Acerca de”.</p>
         <CommunityForm description={description ?? ""} coverUrl={coverUrl} />
       </section>
+
+      <OutgoingCard state={envios} />
 
       <TelegramCard state={telegram} />
 

@@ -1,3 +1,4 @@
+import { isOn } from "@/lib/outgoing";
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { announceToMembers } from "@/lib/announce";
@@ -27,7 +28,7 @@ export async function announceNewCourses() {
   let sent = 0;
   for (const a of NEWS) {
     const claimed = await db.insert(schema.jobLog).values({ key: a.key }).onConflictDoNothing().returning();
-    if (claimed.length) sent += await announceToMembers({ title: a.title, body: a.body, href: a.href, email: a.email });
+    if (claimed.length) sent += await announceToMembers({ title: a.title, body: a.body, href: a.href, email: a.email && (await isOn("course_email")) });
   }
   for (const a of NEW_COURSES) {
     const [course] = await db
@@ -37,7 +38,7 @@ export async function announceNewCourses() {
     if (!course) continue;
     const claimed = await db.insert(schema.jobLog).values({ key: `announce:course:${a.slug}` }).onConflictDoNothing().returning();
     if (!claimed.length) continue;
-    sent += await announceToMembers({ title: a.title, body: a.body, href: `/cursos/${a.slug}`, email: a.email });
+    sent += await announceToMembers({ title: a.title, body: a.body, href: `/cursos/${a.slug}`, email: a.email && (await isOn("course_email")) });
   }
   return sent;
 }

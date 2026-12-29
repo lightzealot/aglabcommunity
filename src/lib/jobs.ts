@@ -1,3 +1,4 @@
+import { isOn } from "@/lib/outgoing";
 import { and, desc, eq, gt, gte, isNull, lte, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { announceNewCourses } from "@/lib/course-announcements";
@@ -49,7 +50,8 @@ export async function sendEventReminders(now = new Date()) {
       rsvps.map((r) => r.id),
       { type: "event_reminder", title: `Empieza pronto: ${ev.title}`, body: fmtDateTime(ev.startsAt), href: `/calendario/${ev.id}` },
     );
-    for (const r of rsvps.filter((r) => r.wants)) {
+    const emailOn = await isOn("event_reminder");
+    for (const r of rsvps.filter((r) => emailOn && r.wants)) {
       await sendMail({
         to: r.email,
         subject: `Hoy: ${ev.title}`,
@@ -75,6 +77,8 @@ export async function sendWeeklyDigest(now = new Date()) {
       .map((p) => [p.type, p.value]),
   );
   if (parts.weekday !== "Mon" || Number(parts.hour) % 24 < 8) return 0;
+  // Antes de reclamar la semana: apagado no deja rastro.
+  if (!(await isOn("weekly_digest"))) return 0;
 
   const key = `digest:${dateKey(now)}`;
   const claimed = await db.insert(schema.jobLog).values({ key }).onConflictDoNothing().returning();

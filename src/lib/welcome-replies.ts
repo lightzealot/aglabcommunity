@@ -1,3 +1,4 @@
+import { isOn } from "@/lib/outgoing";
 import { and, asc, eq, gte, lte, ne, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { notify } from "@/lib/notify";
@@ -48,6 +49,7 @@ export function welcomeText(index: number, name: string) {
 }
 
 export async function sendWelcomeReplies() {
+  if (!(await isOn("welcome_replies"))) return 0;
   const [admin] = await db
     .select({ id: schema.user.id, name: schema.user.name })
     .from(schema.user)
