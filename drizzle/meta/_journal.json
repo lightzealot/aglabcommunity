@@ -162,6 +162,13 @@
       "when": 1798422109883,
       "tag": "0022_chat_audio",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798578293735,
+      "tag": "0023_vistas_noticias",
+      "breakpoints": true
     }
   ]
 }

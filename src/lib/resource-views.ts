@@ -1,30 +1,63 @@
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
-import { sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { dateKey } from "@/lib/streak";
 
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|curl|wget|python|headless|lighthouse/i;
 
+/** Quién está mirando: el miembro, o una huella anónima. Los robots devuelven null. */
+async function viewerOf(memberId?: string) {
+  const h = await headers();
+  const ua = h.get("user-agent") ?? "";
+  if (!ua || BOT.test(ua)) return null;
+  if (memberId) return { viewer: memberId, kind: "member" };
+  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "";
+  const salt = process.env.BETTER_AUTH_SECRET ?? "views";
+  return { viewer: createHash("sha256").update(`${salt}|${ip}|${ua}`).digest("hex").slice(0, 24), kind: "visitor" };
+}
+
 /** Cuenta una visita por persona y día (los robots y las recargas no suman). */
 export async function recordResourceView(resourceId: string, memberId?: string) {
   try {
-    const h = await headers();
-    const ua = h.get("user-agent") ?? "";
-    if (!ua || BOT.test(ua)) return;
-    let viewer = memberId;
-    if (!viewer) {
-      const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "";
-      const salt = process.env.BETTER_AUTH_SECRET ?? "views";
-      viewer = createHash("sha256").update(`${salt}|${ip}|${ua}`).digest("hex").slice(0, 24);
-    }
-    await db
-      .insert(schema.resourceView)
-      .values({ resourceId, viewer, kind: memberId ? "member" : "visitor", day: dateKey() })
-      .onConflictDoNothing();
+    const who = await viewerOf(memberId);
+    if (who) await db.insert(schema.resourceView).values({ resourceId, ...who, day: dateKey() }).onConflictDoNothing();
   } catch (e) {
     console.error("[views] no se pudo registrar", e);
   }
+}
+
+export async function recordNewsView(newsId: string, memberId?: string) {
+  try {
+    const who = await viewerOf(memberId);
+    if (who) await db.insert(schema.newsView).values({ newsId, ...who, day: dateKey() }).onConflictDoNothing();
+  } catch (e) {
+    console.error("[views] no se pudo registrar", e);
+  }
+}
+
+/** Personas distintas que han visto cada noticia. */
+export async function newsViewCounts() {
+  const rows = await db
+    .select({ newsId: schema.newsView.newsId, people: sql<number>`count(distinct ${schema.newsView.viewer})::int` })
+    .from(schema.newsView)
+    .groupBy(schema.newsView.newsId);
+  return new Map(rows.map((r) => [r.newsId, r.people]));
+}
+
+/** Para el administrador: nombres de los miembros que la vieron y cuántos visitantes sin cuenta. */
+export async function newsViewers(newsId: string) {
+  const members = await db
+    .selectDistinct({ id: schema.user.id, name: schema.user.name })
+    .from(schema.newsView)
+    .innerJoin(schema.user, eq(schema.user.id, schema.newsView.viewer))
+    .where(eq(schema.newsView.newsId, newsId))
+    .orderBy(schema.user.name);
+  const [{ visitors }] = await db
+    .select({ visitors: sql<number>`count(distinct ${schema.newsView.viewer})::int` })
+    .from(schema.newsView)
+    .where(and(eq(schema.newsView.newsId, newsId), eq(schema.newsView.kind, "visitor")));
+  return { members, visitors };
 }
 
 /** Personas distintas que han visto cada recurso. */

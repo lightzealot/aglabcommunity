@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
 import { NewsCover } from "@/components/news-cover";
+import { EyeCount } from "@/components/eye-count";
+import { newsViewCounts } from "@/lib/resource-views";
 import { dayLabel, excerpt } from "@/lib/news-format";
 import { listNews } from "@/lib/news";
 import { abs, orgRef, siteUrl } from "@/lib/site";
@@ -41,7 +43,7 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
     },
   };
 
-  const viewer = await getViewer();
+  const [viewer, views] = await Promise.all([getViewer(), newsViewCounts()]);
 
   return (
     <div className="mx-auto max-w-6xl">
@@ -74,6 +76,7 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
                   Leer la noticia →
                 </Link>
                 <ShareMenu kind="noticia" itemKey={featured.day} path={`/noticias/${featured.day}`} title={featured.title} member={viewer.kind === "member"} />
+                <EyeCount n={views.get(featured.id) ?? 0} className="ml-auto text-sm text-hollow" />
               </div>
             </div>
           </article>
@@ -89,6 +92,7 @@ export default async function NoticiasPage({ searchParams }: { searchParams: Pro
                       <span className="flex flex-1 flex-col p-4">
                         <span className="block text-lg leading-snug font-semibold group-hover:text-accent">{n.title}</span>
                         <span className="mt-1 block text-sm text-ash">{excerpt(n.summary, 120)}</span>
+                        <EyeCount n={views.get(n.id) ?? 0} className="mt-auto self-end pt-3 text-xs text-hollow" />
                       </span>
                     </Link>
                   </li>

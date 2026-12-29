@@ -485,6 +485,22 @@ export const resourceView = pgTable(
   (t) => [unique("resource_view_unique").on(t.resourceId, t.viewer, t.day), index("resource_view_day_idx").on(t.resourceId, t.day)],
 );
 
+// Quién vio cada noticia (una fila por persona y día), igual que en los recursos.
+export const newsView = pgTable(
+  "news_view",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    newsId: uuid("news_id")
+      .notNull()
+      .references(() => news.id, { onDelete: "cascade" }),
+    viewer: text("viewer").notNull(),
+    kind: text("kind").notNull(), // "member" | "visitor"
+    day: text("day").notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [unique("news_view_unique").on(t.newsId, t.viewer, t.day)],
+);
+
 // Embudo de ventas: miembros que pidieron hablar de su empresa (una fila por persona).
 export const lead = pgTable("lead", {
   userId: text("user_id")
