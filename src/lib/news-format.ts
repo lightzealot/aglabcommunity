@@ -12,7 +12,8 @@ export const paragraphs = (t: string) => {
     .map((p) => p.trim())
     .filter(Boolean);
   if (blocks.length > 1) return blocks;
-  const sentences = t.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)?.map((x) => x.trim()) ?? [t];
+  // Solo corta donde tras el punto hay un espacio: "5.6" y los enlaces quedan enteros.
+  const sentences = t.trim().split(/(?<=[.!?])\s+/);
   const out: string[] = [];
   for (let i = 0; i < sentences.length; i += 2) out.push(sentences.slice(i, i + 2).join(" "));
   return out;
