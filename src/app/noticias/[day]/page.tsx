@@ -4,6 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { NewsCover } from "@/components/news-cover";
+import { EyeCount } from "@/components/eye-count";
+import { newsViewCounts, newsViewers, recordNewsView } from "@/lib/resource-views";
 import { getNewsByDay, getNewsNeighbours } from "@/lib/news";
 import { dayLabel, excerpt, isDayKey, paragraphs } from "@/lib/news-format";
 import { getViewer } from "@/lib/resources";
@@ -41,6 +43,10 @@ export default async function NoticiaPage({ params }: Props) {
   const [{ prev, next }, viewer] = await Promise.all([getNewsNeighbours(day), getViewer()]);
   const isAdmin = viewer.kind === "member" && viewer.user.role === "admin";
   const url = `${siteUrl()}/noticias/${n.day}`;
+  // Las visitas del administrador no cuentan: interesa saber si la vio alguien más.
+  if (!isAdmin) await recordNewsView(n.id, viewer.kind === "member" ? viewer.user.id : undefined);
+  const views = (await newsViewCounts()).get(n.id) ?? 0;
+  const seenBy = isAdmin ? await newsViewers(n.id) : null;
 
   const jsonLd = [
     {
@@ -86,6 +92,26 @@ export default async function NoticiaPage({ params }: Props) {
             <time dateTime={n.day}>{dayLabel(n.day)}</time>
           </p>
           <h1 className="mt-2 text-2xl leading-snug font-bold sm:text-4xl">{n.title}</h1>
+          <EyeCount n={views} className="mt-2 text-sm text-ash" />
+          {seenBy && (
+            <p className="mt-2 rounded bg-veil p-3 text-sm text-ash">
+              {seenBy.members.length || seenBy.visitors ? (
+                <>
+                  La vieron {seenBy.members.length} miembro{seenBy.members.length === 1 ? "" : "s"} y {seenBy.visitors} visitante{seenBy.visitors === 1 ? "" : "s"} sin cuenta.
+                  {seenBy.members.map((u, i) => (
+                    <span key={u.id}>
+                      {i ? ", " : " "}
+                      <Link href={`/u/${u.id}`} className="text-accent">
+                        {u.name}
+                      </Link>
+                    </span>
+                  ))}
+                </>
+              ) : (
+                "Todavía no la ha visto nadie."
+              )}
+            </p>
+          )}
           <div className="mt-5 max-w-prose space-y-4 text-[17px] leading-8 text-ink">
             {paragraphs(n.summary).map((p, i) => (
               <p key={i}>{p}</p>
