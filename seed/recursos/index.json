@@ -1219,5 +1219,17 @@
       "Vende-en-Marketplace-con-Claude-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "blinda-tus-cuentas-ia-hacker",
+    "title": "Blinda tus cuentas: la IA que hackea en horas busca tu clave vieja",
+    "summary": "La lista para cerrar hoy tus cuentas: verificación en dos pasos, actualizaciones, claves viejas, accesos olvidados y claves de API. Y qué es Artex, con fuentes. La guía se lee aquí; el PDF y la checklist se descargan con tu cuenta gratis.",
+    "position": 108,
+    "cover": "/recursos/covers/blinda-tus-cuentas-ia-hacker.webp",
+    "files": [
+      "Blindaje-lista-para-cerrar-tus-cuentas.pdf",
+      "checklist-blindaje.md"
+    ],
+    "extra": true
   }
 ]
