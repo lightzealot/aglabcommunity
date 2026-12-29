@@ -1,5 +1,5 @@
 import { isOn } from "@/lib/outgoing";
-import { and, desc, eq, gt, gte, isNull, lte, sql } from "drizzle-orm";
+import { and, desc, eq, gt, gte, isNull, lt, lte, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { announceNewCourses } from "@/lib/course-announcements";
 import { runFunnel } from "@/lib/funnel";
@@ -111,7 +111,14 @@ export async function sendWeeklyDigest(now = new Date()) {
     .from(schema.user)
     .where(and(eq(schema.user.status, "approved"), gte(schema.user.createdAt, since), eq(schema.user.role, "member")));
 
-  if (!topPosts.length && !events.length) return 0;
+  // Una noticia por día: las de los 7 días anteriores a hoy, de la más antigua a la más reciente.
+  const weekNews = await db
+    .select({ day: schema.news.day, title: schema.news.title, source: schema.news.source })
+    .from(schema.news)
+    .where(and(gte(schema.news.day, dateKey(since)), lt(schema.news.day, dateKey(now))))
+    .orderBy(schema.news.day);
+
+  if (!topPosts.length && !events.length && !weekNews.length) return 0;
 
   const snippet = (s: string) => (s.length > 120 ? `${s.slice(0, 117)}…` : s);
   const postsHtml = topPosts.length
@@ -130,8 +137,16 @@ export async function sendWeeklyDigest(now = new Date()) {
         )
         .join("")}</ul>`
     : "";
+  const newsHtml = weekNews.length
+    ? `<h3 style="margin:24px 0 8px">Las noticias de IA de la semana</h3><ul style="padding-left:18px;line-height:1.6">${weekNews
+        .map(
+          (n) =>
+            `<li style="margin-bottom:6px"><a href="${esc(base())}/noticias/${n.day}" style="color:#1961d5">${esc(n.title)}</a> <span style="color:#8f8f8f">· ${esc(n.source)}</span></li>`,
+        )
+        .join("")}</ul>`
+    : "";
   const intro = newMembers > 0 ? `Esta semana se unieron ${newMembers} miembro${newMembers === 1 ? "" : "s"} nuevo${newMembers === 1 ? "" : "s"}.` : "";
-  const html = emailLayout("Tu resumen semanal", intro, { label: "Entrar a AG Lab", url: base() }, postsHtml + eventsHtml, "hola").replace(
+  const html = emailLayout("Tu resumen semanal", intro, { label: "Entrar a AG Lab", url: base() }, newsHtml + postsHtml + eventsHtml, "hola").replace(
     "AG Lab · comunidad.andresgomez.store",
     `AG Lab · <a href="${esc(base())}/perfil" style="color:#8f8f8f">Dejar de recibir estos correos</a>`,
   );
