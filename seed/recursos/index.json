@@ -1196,5 +1196,17 @@
       "Claude-en-tu-iPhone-guia.pdf"
     ],
     "extra": true
+  },
+  {
+    "slug": "seis-prompts-diseno-app-claude",
+    "title": "Seis prompts para que tu app con Claude no parezca plantilla",
+    "summary": "Jerarquía, cuadrícula de 8, escala tipográfica, imagen completa, vidrio y luz ambiental. Los seis prompts para copiar, con el antes y después de cada uno. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 106,
+    "cover": "/recursos/covers/seis-prompts-diseno-app-claude.webp",
+    "files": [
+      "Seis-prompts-de-diseno-guia.pdf",
+      "seis-prompts.md"
+    ],
+    "extra": true
   }
 ]
