@@ -1232,5 +1232,17 @@
     ],
     "extra": true,
     "revision": 2
+  },
+  {
+    "slug": "spec-kit-planea-antes-de-programar",
+    "title": "Spec Kit: haz que tu IA planee antes de programar",
+    "summary": "Tu IA programa a lo loco y a la hora tienes algo que nadie pidió. Cómo instalar Spec Kit, la herramienta gratis de GitHub, y usar sus comandos con un ejemplo completo. La guía se lee aquí; el PDF y el prompt se descargan con tu cuenta gratis.",
+    "position": 109,
+    "cover": "/recursos/covers/spec-kit-planea-antes-de-programar.webp",
+    "files": [
+      "Spec-Kit-guia.pdf",
+      "prompt-instalar-spec-kit.md"
+    ],
+    "extra": true
   }
 ]
