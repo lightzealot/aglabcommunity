@@ -1,3 +1,4 @@
+import { FAQ } from "@/lib/faq";
 import { Cover, COVER_GRID } from "@/components/cover";
 import Link from "next/link";
 import { ArrowRightIcon, CalendarIcon, CommentIcon, FileIcon, UserIcon } from "@/components/icons";
@@ -191,6 +192,11 @@ export function Landing({ data, viewer }: { data: LandingData; viewer: Viewer })
               </Link>
             ))}
           </div>
+          <p className="mt-4 text-sm">
+            <Link href="/cursos" className="font-semibold text-accent">
+              Ver todos los cursos de IA →
+            </Link>
+          </p>
         </section>
       )}
 
@@ -212,6 +218,21 @@ export function Landing({ data, viewer }: { data: LandingData; viewer: Viewer })
           <p className="mt-2 text-xs text-hollow">El enlace para entrar lo ven los miembros.</p>
         </section>
       )}
+
+      {/* Preguntas frecuentes */}
+      <section>
+        <h2 className="display text-4xl sm:text-5xl">
+          Preguntas frecuentes<span className="text-accent">.</span>
+        </h2>
+        <div className="card mt-5 divide-y divide-hairline">
+          {FAQ.map((f) => (
+            <details key={f.q} className="p-4">
+              <summary className="cursor-pointer font-semibold">{f.q}</summary>
+              <p className="mt-2 max-w-prose text-sm text-ash">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       {/* Cierre */}
       <section className="card border-accent bg-accent-soft/40 p-8 text-center sm:p-12">

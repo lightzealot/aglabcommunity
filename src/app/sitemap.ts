@@ -30,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 1,
     },
+    { url: `${base}/cursos`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/noticias`, lastModified: newest(news.map((n) => n.createdAt)), changeFrequency: "daily", priority: 0.9 },
     {
       url: `${base}/recursos`,
