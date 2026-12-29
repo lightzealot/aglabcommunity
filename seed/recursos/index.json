@@ -1208,5 +1208,16 @@
       "seis-prompts.md"
     ],
     "extra": true
+  },
+  {
+    "slug": "vende-en-marketplace-con-claude",
+    "title": "Vende en Marketplace con Claude: anuncio, precio, fotos y respuestas",
+    "summary": "Cómo instalar 13 skills gratis para vender en Facebook Marketplace con Claude, con prompts listos y lo que debes cuidar. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 107,
+    "cover": "/recursos/covers/vende-en-marketplace-con-claude.webp",
+    "files": [
+      "Vende-en-Marketplace-con-Claude-guia.pdf"
+    ],
+    "extra": true
   }
 ]
