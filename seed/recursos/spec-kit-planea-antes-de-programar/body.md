@@ -58,7 +58,7 @@ Estos van en el **chat del agente**, **uno a la vez**, revisando lo que entrega 
 | 4 | `/speckit-plan` | Con qué tecnología se construye. |
 | 5 | `/speckit-tasks` | Divide el plan en tareas. |
 | 6 | `/speckit-implement` | Construye. |
-| 7 | `/speckit-converge` | Compara el código con lo pedido y añade lo que falte. |
+| 7 | `/speckit-converge` | Compara el código con lo pedido y anota como tareas lo que falte. |
 
 Repite **implement** y **converge** hasta que converge diga `Converged`.
 
@@ -96,6 +96,10 @@ Una app para anotar los pedidos de un negocio pequeño:
 
 ```
 /speckit-implement
+```
+
+```
+/speckit-converge
 ```
 
 ## Consejos

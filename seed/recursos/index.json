@@ -1243,6 +1243,7 @@
       "Spec-Kit-guia.pdf",
       "prompt-instalar-spec-kit.md"
     ],
-    "extra": true
+    "extra": true,
+    "revision": 2
   }
 ]

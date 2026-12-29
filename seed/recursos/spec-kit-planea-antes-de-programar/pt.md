@@ -62,7 +62,7 @@ Estes vão no **chat do agente**, **um de cada vez**, revisando o resultado de c
 | 4 | `/speckit-plan` | Com qual tecnologia será construído. |
 | 5 | `/speckit-tasks` | Divide o plano em tarefas. |
 | 6 | `/speckit-implement` | Constrói. |
-| 7 | `/speckit-converge` | Compara o código com o pedido e acrescenta o que faltar. |
+| 7 | `/speckit-converge` | Compara o código com o pedido e anota como tarefas o que faltar. |
 
 Repita **implement** e **converge** até o converge dizer `Converged`.
 
@@ -100,6 +100,10 @@ Um app para anotar os pedidos de um pequeno negócio:
 
 ```
 /speckit-implement
+```
+
+```
+/speckit-converge
 ```
 
 ## Dicas

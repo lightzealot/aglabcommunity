@@ -62,7 +62,7 @@ These go in the **agent's chat**, **one at a time**, reviewing each result befor
 | 4 | `/speckit-plan` | Which technology it is built with. |
 | 5 | `/speckit-tasks` | Splits the plan into tasks. |
 | 6 | `/speckit-implement` | Builds it. |
-| 7 | `/speckit-converge` | Compares the code with what you asked and adds what is missing. |
+| 7 | `/speckit-converge` | Compares the code with what you asked and writes down what is missing as tasks. |
 
 Repeat **implement** and **converge** until converge reports `Converged`.
 
@@ -100,6 +100,10 @@ An app to keep track of a small business's orders:
 
 ```
 /speckit-implement
+```
+
+```
+/speckit-converge
 ```
 
 ## Tips
