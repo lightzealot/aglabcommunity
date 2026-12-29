@@ -1,3 +1,4 @@
+import { isOn } from "@/lib/outgoing";
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { emailMember } from "@/lib/announce";
@@ -32,7 +33,7 @@ async function deliver(step: keyof typeof FUNNEL_MESSAGES, m: Member) {
   const msg = FUNNEL_MESSAGES[step];
   const title = msg.title(m.name.trim().split(/\s+/)[0]);
   await notify(m.id, { type: "announcement", title, body: msg.body, href: msg.href });
-  if (m.wants) await emailMember(m.email, title, msg.body, msg.href);
+  if (m.wants && (await isOn("funnel_email"))) await emailMember(m.email, title, msg.body, msg.href);
   return 1;
 }
 
@@ -75,7 +76,7 @@ async function nudges() {
 
 /** Avisa al administrador por Telegram. Si falla queda pendiente y se reintenta en la siguiente pasada. */
 export async function alertLead(userId: string) {
-  if (!telegramToken() || !(await telegramChatId())) return false;
+  if (!telegramToken() || !(await telegramChatId()) || !(await isOn("telegram_lead"))) return false;
   // Se reclama primero para que no salga dos veces.
   const [l] = await db
     .update(schema.lead)

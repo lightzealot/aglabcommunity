@@ -1,3 +1,4 @@
+import { adminRecipients, isOn } from "@/lib/outgoing";
 import { eq } from "drizzle-orm";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -120,8 +121,9 @@ export const auth = betterAuth({
           const text = joined
             ? `${user.name} (${user.email}) se unió a AG Lab.`
             : `${user.name} (${user.email}) pidió acceso a AG Lab.`;
+          if (!(await isOn("admin_new_member"))) return;
           await Promise.all(
-            adminEmails.map((to) =>
+            (await adminRecipients(adminEmails)).map((to) =>
               sendMail({
                 to,
                 subject,

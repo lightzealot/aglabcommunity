@@ -1,3 +1,4 @@
+import { isOn } from "@/lib/outgoing";
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { ensureJoinCard } from "@/lib/join-card";
@@ -32,6 +33,7 @@ export async function approveUser(target: { id: string; email: string; status: s
     href: "/",
   });
   const url = process.env.BETTER_AUTH_URL ?? "";
+  if (!(await isOn("approval"))) return;
   sendMail({
     to: target.email,
     subject: "Ya tienes acceso a AG Lab",

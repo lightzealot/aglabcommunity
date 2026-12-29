@@ -17,6 +17,7 @@ const ADMIN_LINKS = [
   { href: "/admin/eventos", label: "Eventos" },
   { href: "/admin/boards", label: "Boards" },
   { href: "/admin/configuracion", label: "Configuración" },
+  { href: "/admin/configuracion#envios", label: "Correos y avisos" },
 ];
 
 export function UserMenu({ user }: { user: U }) {
