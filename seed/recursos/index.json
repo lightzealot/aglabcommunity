@@ -1245,5 +1245,16 @@
     ],
     "extra": true,
     "revision": 2
+  },
+  {
+    "slug": "airdrop-en-windows",
+    "title": "AirDrop en Windows: pasa archivos entre tu iPhone y tu PC, gratis",
+    "summary": "Cómo instalar nekodrop en Windows, qué tarjetas Wi-Fi son compatibles, cómo recibir y enviar desde el iPhone y cómo volver atrás si algo falla. Guía completa para leer aquí; el PDF se descarga con tu cuenta gratis.",
+    "position": 110,
+    "cover": "/recursos/covers/airdrop-en-windows.webp",
+    "files": [
+      "AirDrop-en-Windows-guia.pdf"
+    ],
+    "extra": true
   }
 ]
